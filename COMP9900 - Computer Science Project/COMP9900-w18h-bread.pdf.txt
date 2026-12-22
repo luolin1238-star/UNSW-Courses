@@ -1,0 +1,1410 @@
+COMP9900 Computer Science Project
+Project 124 GraphAmplify Robustness Testing for 
+GNN-Based Vulnerability Detection
+Team name: BREAD
+Team alias: 9900-w18h-bread
+Proposal submission date: 3 October 2026
+Team member Student ID and email Proposed delivery role
+Xinyi Ge [redacted]
+[redacted]
+Team lead, client contact, experiment design and 
+metrics
+Rui Chen [redacted]
+[redacted]
+Dashboard, visualisation and graph comparison 
+review
+Zichun Guo [redacted]
+[redacted]
+Experiment execution, robustness evaluation, and 
+sprint planning
+Geng-Jia Huang [redacted]
+[redacted] Source transformations and transformation rules
+Luolin Guo student
+[redacted] Detector reproduction and inference integration
+Yi Lu [redacted]
+[redacted] Dataset curation and validation support
+1 Background and project objectives 1
+1.1	Problem	definition	and	impact ...................................................................................................................1
+1.1.1	Problem	domain................................................................................................................................................................................. 1
+1.1.2	The	specific	problem........................................................................................................................................................................ 1
+1.1.3	Impact..................................................................................................................................................................................................... 1
+1.1.4	Proposed	solution ............................................................................................................................................................................. 1
+1.1.5	Research	questions	and	objectives............................................................................................................................................ 2
+1.2	Review	of	existing	systems ...........................................................................................................................2
+1.2.1	Devign..................................................................................................................................................................................................... 2
+1.2.2	Coca ......................................................................................................................................................................................................... 3
+1.2.3	NatGVD................................................................................................................................................................................................... 3
+1.2.4	Selecting	a	GNN	detector	for	the	PDG	workflow.................................................................................................................. 3
+2	User	Stories	and	Sprints ............................................................................................................................. 4
+2.1	Scope	statement ...............................................................................................................................................4
+2.1.1	Client	review	and	approval	evidence........................................................................................................................................ 4
+2.2	Sprint	1	User	Stories .......................................................................................................................................6
+2.2.1	Sprint	goal	and	proposed	delivery............................................................................................................................................. 6
+2.2.2	Allocation	and	workload ................................................................................................................................................................ 7
+2.2.3	Detailed	Sprint	1	stories................................................................................................................................................................. 7
+2.3	Product	Backlog ............................................................................................................................................ 12
+2.3.1	Detailed	backlog	stories ...............................................................................................................................................................12
+2.4	Sprint	Timeline	and	Milestones ............................................................................................................... 17
+3	Technical	design	and	system	architecture ........................................................................................18
+3.1	Architecture	and	responsibilities............................................................................................................ 18
+3.1.1	Records	and	storage.......................................................................................................................................................................20
+3.1.2	Alignment	and	graph	differences .............................................................................................................................................22
+3.1.3	Source	edit	size	and	amplification ...........................................................................................................................................23
+3.2	Literature	review	representations	and	robustness ....................................................................23
+3.2.1	Devign	and	typed	program	representations.................................................................................... 23
+3.2.2	Coca	and	robustness	informed	explanation..................................................................................... 24
+3.2.3	NatGVD	and	source	level	perturbations ............................................................................................ 24
+3.2.4	CFExplainer	and	bounded	counterfactual	reasoning.................................................................... 25
+3.3	Design	justification.................................................................................................................................27
+3.3.1	Problem	decomposition.......................................................................................................................... 27
+3.3.2	Samples,	code	edits	and	validation ..................................................................................................... 27
+3.3.3	Graphs	and	detector ................................................................................................................................. 28
+3.3.4	Experiments	and	analysis....................................................................................................................... 29
+3.3.5	Software	and	interface............................................................................................................................. 30
+3.3.6	Novelty	and	impact	on	users ................................................................................................................. 30
+3.4	Functionality	mapping	and	completion	criteria..........................................................................31
+3.4.1	Definition	of	done...................................................................................................................................... 32
+3.4.2	Expected	delivery...................................................................................................................................... 32
+References.........................................................................................................................................................33
+Bread 1
+1 Background and project objectives
+1.1 Problem definition and impact
+1.1.1 Problem domain
+Software vulnerabilities are weaknesses in code that attackers may use to steal data, crash a 
+system or run commands. Across all software, 48,185 CVE records were published in 2025, 20.6% 
+more than the 39,962 records published in 2024 (Gamblin, 2026). These totals are not specific to 
+C/C++. However, memory safety weaknesses relevant to C/C++ remain serious: out-of-bounds 
+write, use after free, out-of-bounds read and NULL pointer dereference ranked 5th, 7th, 8th and 
+13th in the 2025 CWE Top 25 (MITRE, 2025).
+Manual review of large amounts of code takes time, so researchers also use automated 
+vulnerability detectors. Graph neural network (GNN) detectors convert source code into program 
+graphs and learn from their structure. A Program Dependence Graph (PDG) represents control and 
+data dependencies between parts of a function (Chu et al., 2024). Joern can extract these graphs 
+from C/C++ source code (Yamaguchi et al., 2014).
+1.1.2 The specific problem
+A detector should ideally give the same assessment when a valid edit preserves both program 
+behaviour and the original vulnerability. For example, a carefully checked local-variable rename 
+may leave an out-of-bounds write in place, while changing node attributes or dependencies in the 
+extracted PDG. If a GNN then labels the transformed function as safe, the vulnerability has not 
+disappeared; only the model input and its prediction have changed.
+NatGVD provides evidence of this risk. Its authors applied semantics-preserving transformations to 
+vulnerable functions that three GNN-based detectors had first classified correctly. With one rule at 
+one location, the reported evasion rates ranged from 17.73% to 39.34%. A tested combination of 
+rules and locations reached 53.04% for ReVeal (Rath et al., 2025, Table 3). This is because the 
+statistics refer to the testing environment of the experiment, and not to the prevalence of missed 
+vulnerabilities in the software in use or the results of GraphAmplify.
+A prediction flip shows instability in a particular pairing but does not help in understanding how the 
+input edit changed the graph or even whether there was an additional change in the graph apart 
+from the flip. All the papers mentioned below have to do with detecting, robust training, or 
+adversarial edits. However, none of them have given a single consistent record per-pair that links 
+the validated edit, the PDG differences typed, and the predictions made by the detector. Without 
+such a record, graph amplification cannot be linked to instability.
+1.1.3 Impact
+This leads to the possibility of a false negative in the automated code check process. A developer 
+can see a warning in the vulnerable function at the first point but not at the second one, despite the 
+defect still being there. In case the second option is used for deciding the priority of the code check, 
+then the vulnerable piece can be overlooked. As a result, just F1-score on a standard test set 
+cannot be used to measure the reliability. It is necessary for researchers to find out what types of 
+edits lead to changes in the graphs and predictions, even though the change in the graph doesn’t 
+mean anything yet.
+1.1.4 Proposed solution
+Bread 2
+GraphAmplify is a proposed Python framework for testing an existing GNN vulnerability detector 
+compatible with a PDG workflow on C/C++ functions (Wang and Jiang, n.d.). For each pair, it will 
+record the source edit and validation result, generate two PDGs with the same Joern settings, and 
+run both versions through one fixed detector checkpoint. It will compare typed nodes and 
+dependencies to the changes in score and label, while keeping failed or inconclusive combinations 
+in the coverage report. A results viewer will show paired code, graphs, and outputs from the models, 
+allowing for exporting in JSON or CSV format. These checks will be used to prove the edit is valid 
+but do not prove equivalent behavior formally.
+The client meeting carried out on 26 September made the decision that it is not to be looking into 
+vulnerabilities or to improve the detector, but rather to explore the relation and measure it (BREAD, 
+2026a). PDGs will be the main tool, while ASTs could come in handy to carry out the source code 
+transformation process, although Code Property Graph analysis does not fall into the scope initially 
+planned. Sprint 1 begins with a pilot on a single dataset, one pre-existing pure GNN detector, and 
+local variables renaming. Future developments could be including further validated edits, larger 
+scale studies, and search of smaller edits that change predictions.
+1.1.5 Research questions and objectives
+RQ1: How does the graph’s nodes, edges, dependence type, and subgraph depend on application 
+of different and valid source edits to the Program Dependence Graph (PDG)?
+RQ2: Are there any large-scale changes or specific changes to the graph which will result in 
+decreased vulnerability score or prediction flips?
+RQ3: Within a fixed search budget, what is the smallest valid edit that changes a detector’s 
+prediction?
+O1: Build traceable samples and valid transformed variants. O2: Generate and compare the PDGs 
+of each original and transformed pair. O3: Evaluate a fixed, pure GNN detector on both versions. 
+O4: Measure source-to-graph amplification and its link to prediction changes. O5: Search a limited 
+set of edits for the smallest change that flips a prediction. O6: Display, explain and export the results 
+through a simple interface.
+Success means a tested workflow and a clear analysis. A weak link or no prediction flips is still a 
+valid finding if coverage and limitations are reported. We do not promise higher detector accuracy or 
+a particular attack success rate.
+1.2 Review of existing systems
+This section reviews three systems that are closely related to GraphAmplify and explains how a 
+compatible detector will be selected. A more detailed review of methods and evaluation metrics is 
+given in the literature review (Section 3.2).
+1.2.1 Devign
+Problem solved. Devign detects vulnerable C functions (Zhou et al., 2019). It turns each function 
+into a combined graph of abstract syntax, control flow, data flow and natural code order, and then 
+uses a gated graph neural network to classify the whole function.
+Strengths. Devign combines abstract syntax, control flow, data flow and code-order relations in one 
+graph, showing the value of keeping relation types rather than flattening code into tokens (Zhou et 
+al., 2019). We will therefore preserve typed PDG edges and node attributes, and compare each 
+relation type separately. This can reveal changed dependencies even when two graphs have the 
+same total number of nodes and edges.
+Weaknesses. Devign evaluates whether whole functions are classified correctly, but its reported 
+results do not trace a valid source edit through graph changes to a changed prediction (Zhou et al., 
+2019). GraphAmplify will use paired functions, one extractor configuration and a fixed detector to 
+Bread 3
+record these stages together. Devign is a related system, not the model selected for our PDG￾based pilot.
+1.2.2 Coca
+Problem solved. Coca aims to make GNN vulnerability detectors more robust and easier to explain 
+(Cao et al., 2024). Its Trainer uses contrastive learning on functionally equivalent code variants, and 
+its Explainer uses causal inference to find a small set of statements that support a prediction.
+Strengths. Coca generates functionally equivalent variants and uses them in contrastive training 
+(Cao et al., 2024). This supports our use of paired source versions, but we will also record each edit 
+rule and its validation evidence. Coca's explanation work shows why a visual highlight should not be 
+treated as proof of a vulnerability's cause; our interface will label graph differences as observations.
+Weaknesses. Coca aims to improve a detector by changing its learned representation and to 
+explain its predictions (Cao et al., 2024). That goal differs from measuring the response of one 
+unchanged detector to a code edit. GraphAmplify will keep preprocessing, checkpoint and threshold 
+fixed within each pair, then report PDG differences beside the score and label changes. We will not 
+reimplement Coca's training or explanation methods.
+1.2.3 NatGVD
+Problem solved. NatGVD is an attack method against graph-based vulnerability detectors (Rath et 
+al., 2025). It rewrites vulnerable code with natural-looking, semantics-preserving transformations, 
+such as splitting an assignment or changing the form of a loop, so that the detector misses the 
+vulnerability.
+Strengths. NatGVD defines constrained, semantics-preserving transformation rules and tests single 
+rules separately from combined rules (Rath et al., 2025). We will begin with one rule at a time, save 
+its preconditions and edited location, and record compilation or other available validation evidence. 
+This makes rejected edits visible instead of silently dropping them from the experiment.
+Weaknesses. NatGVD reports evasion rates and some graph-complexity measures, including CPG￾level measures (Rath et al., 2025). It does not provide the systematic per-pair typed PDG 
+differences and their association with score changes or flips that we propose. GraphAmplify will 
+report node and typed-edge changes, the size of the source edit, score change, flip outcome and 
+the number of pairs for which each measure is available. These are associations, not proof that a 
+particular edge caused a prediction.
+Table 1. Summary of reviewed systems and the gaps addressed by GraphAmplify.
+System Main goal Design lesson Gap addressed
+Devign Detect vulnerable 
+functions
+Compare typed PDG 
+edges
+Link edits, graphs and 
+predictions
+Coca Improve robustness 
+and explanations
+Use validated pairs Keep the checkpoint fixed
+NatGVD Evade detectors with 
+valid edits
+Record rule checks Relate PDG differences to 
+flips
+1.2.4 Selecting a GNN detector for the PDG workflow
+The detector has not yet been selected. IVDetect is one published example that uses PDGs with a 
+graph convolutional network (Li, Wang and Nguyen, 2021), but mentioning it here does not make it 
+our planned baseline. GraphAmplify will use an existing pure GNN detector only after confirming 
+that its input can be produced consistently from the PDG workflow.
+Bread 4
+Sprint 1 commits to one working detector. A short reproduction check will examine graph format, 
+node features, prediction level, checkpoint availability and model-specific preprocessing. Any 
+processing after PDG extraction will be recorded separately. A second compatible detector is 
+optional after the first pipeline works. The paired records will link validated edits, PDG differences 
+and fixed-detector predictions, including failed cases and coverage.
+2 User Stories and Sprints
+2.1 Scope statement
+GraphAmplify will deliver a reproducible framework for robustness testing of vulnerable C/C++ code. 
+Core deliverables include traceable samples, validated source transformations, PDG generation 
+and comparison, integration with an existing pure GNN detector, source-to-graph amplification 
+measures, and analysis of their relationship with detector scores and predictions. A results 
+dashboard, JSON/CSV exports, versioned experiment records and reproduction instructions are 
+included. Searches for smaller prediction-flipping edits and a flip-prediction model are optional 
+extensions. Vulnerability repair, LLM-based detection, new detector architectures and full CPG 
+analysis are excluded.
+2.1.1 Client review and approval evidence
+The team requested written scope confirmation by email on 1 October 2026, following the client 
+meeting that day. Lily Wang replied by email on 2 October 2026, stating that the proposed scope 
+looked appropriate overall. She requested that searches for smaller prediction-flipping edits be 
+treated as an optional extension and confirmed that the flip-prediction model could also remain 
+optional. She identified source-to-graph amplification and its relationship with detector 
+confidence/prediction changes as the core focus.
+Bread 5
+Bread 6
+2.2 Sprint 1 User Stories
+2.2.1 Sprint goal and proposed delivery
+Sprint 1 will deliver a reproducible pilot connecting sample selection, a validated source 
+transformation, graph extraction, basic change measures, fixed-model inference, JSON/CSV export 
+and a working results dashboard.
+The pilot uses one dataset, one existing pure GNN detector and one validated transformation 
+rule/version. PrimeVul and controlled local-variable renaming are provisional choices for the dataset 
+and transformation. The detector will be selected based on graph compatibility, reproducibility and 
+baseline performance. The team will check dataset suitability against available CWE labels and 
+vulnerability-location information, including alternatives CVEfixes and BigVul, and verify that the 
+selected detector meets the intended pipeline requirements. The selected versions and 
+configuration will be recorded.
+At the meeting on 1 October, Lily agreed that 20 candidate vulnerable functions would be a feasible 
+starting point for the pilot. She suggested selecting samples from common CWE types where 
+possible. The team’s acceptance target is at least 10 complete, eligible pairs, each containing a 
+different original vulnerable function and its valid transformed version. To count towards this target, 
+a pair must meet the validation, graph, inference and artifact requirements in W18HBREAD-8. 
+Multiple variants of the same original function do not count as different functions.
+The pilot will report changes in detector scores and any prediction flips. Score changes will also be 
+recorded when the predicted label stays the same. The report will explain what the model scores 
+mean and will not describe them as calibrated confidence. No prediction flip or statistically 
+significant relationship is required for acceptance.
+Sprint 1 will build on the existing prototype. Story points estimate the remaining development, 
+integration and validation work required to meet each story’s acceptance criteria. 
+Bread 7
+2.2.2 Allocation and workload
+Sprint 1 contains nine product stories totalling 31 points. The required product scope totals 89 
+points, so Sprint 1 represents approximately 34.8% of the required work. Including the eight-point 
+optional search story, the current estimated total is 97 points, of which Sprint 1 represents 
+approximately 32.0%. W18HBREAD-1 is a coordination task and is excluded from these totals.
+As no completed-sprint velocity is available, initial estimates will be checked against each member’s 
+availability and the remaining work. Subsequent sprint planning will use completed story points, 
+dependencies and available capacity. Sprint 2 will carry the largest implementation workload, 
+excluding the flexibility week from capacity estimates. Sprint 3 will carry the least development work 
+to reserve time for verification, the final demonstration, report and software-quality submission.
+2.2.3 Detailed Sprint 1 stories
+W18HBREAD-2
+As a vulnerability researcher, I want comparable PDGs for original and validated transformed C/C++ 
+functions, so that I can inspect structural changes. 
+Acceptance criteria
+1. Use one recorded Joern version and extraction configuration for both members of each pilot pair.
+2. Export nodes, typed control/data-dependence edges and available source locations in a 
+documented format, retaining stable pair identifiers.
+3. Record attempted, successful and failed extractions with diagnostic reasons. Missing graphs are 
+represented explicitly.
+4. Investigate known graph-extraction failures and support at least 10 eligible complete pilot pairs. 
+Document exclusion or fallback handling for unsupported inputs. 
+Jira key Planned deliverable Point
+s
+Proposed 
+owner
+Internal 
+target
+W18HBREAD-2 Comparable program graphs 5 Yi Lu 8 October
+W18HBREAD-3 Reproducible GNN baseline 5 Geng-Jia 
+Huang
+8 October
+W18HBREAD-4 Controlled local-variable 
+renaming
+3 Luolin Guo 7 October
+W18HBREAD-5 Transformation validation 3 Luolin Guo 8 October
+W18HBREAD-6 Paired predictions and exports 3 Zichun Guo 10 October
+W18HBREAD-7 Pilot results dashboard 3 Rui Chen 11 October
+W18HBREAD-8 Reproducible integrated pilot 3 Rui Chen 12 October
+W18HBREAD-9 Traceable pilot samples 3 Yi Lu 6 October
+W18HBREAD-11 Basic source and graph 
+measures
+3 Xinyi Ge 9 October
+Bread 8
+5. Previously successful regression fixtures still produce valid outputs; intentional representation 
+changes are documented.
+Dependencies and handover: W18HBREAD-9 supplies the sample manifest; W18HBREAD-4 and 
+W18HBREAD-5 supply validated transformed inputs.Any additional graph representation or input 
+adaptation required by the selected detector will be documented during integration. 
+W18HBREAD-3
+As a vulnerability researcher, I want one callable existing GNN detector with a versioned checkpoint 
+and preprocessing configuration, so that prediction differences can be evaluated consistently.
+Acceptance criteria
+1. Record the selected detector, repository revision, checkpoint checksum, input schema, prediction 
+unit, preprocessing configuration and inference command. 
+2. Run inference on original/transformed pilot pairs using the same checkpoint, evaluation mode 
+and threshold. Record unavailable outputs and causes.
+3. Provide a held-out baseline performance summary with its dataset/split and limitations.
+4. Document repeated-inference behaviour and a numerical tolerance; another member can 
+execute the inference command.
+5. If reproduction is blocked after two working days, document the blocker and an explicit fallback 
+decision. Fixtures or mocked outputs are labelled and are not reported as genuine model results.
+Dependencies and handover: Requires compatible graph inputs and a documented decision on the 
+selected detector and checkpoint. Larger-scale training is tracked in W18HBREAD-10.
+W18HBREAD-4
+As a security researcher, I want a deterministic local-variable rename on eligible vulnerable 
+functions, so that I can inspect detector behaviour after a small constrained edit.
+Acceptance criteria
+1. Rename one eligible local variable and its bound uses, avoiding collisions, unsupported 
+constructs and externally visible interfaces.
+2. Record the rule, original and replacement name, source location, pair identifiers and 
+seed/configuration.
+3. The same input and configuration generate identical transformed sources.
+4. Send variants through W18HBREAD-5; failed or inconclusive variants are recorded and excluded 
+from the primary comparison.
+5. Applicable and deliberately ineligible examples demonstrate the rule boundaries.
+Dependencies and handover: Uses the W18HBREAD-9 manifest and the validation protocol in 
+W18HBREAD-5.
+W18HBREAD-5
+As a security researcher, I want documented validity checks for each pilot code pair, so that 
+robustness analysis uses only eligible transformations.
+Acceptance criteria
+1. Check rename binding consistency and rule preconditions, and parse each transformed sample.
+2. Attempt compilation where original context permits, using equivalent original/variant conditions; 
+record unavailable context.
+Bread 9
+3. Record evidence that relevant vulnerability-bearing operations and behaviour are preserved 
+under the rule assumptions, including rule preconditions and available compile or behavioural 
+checks. Compilation alone is not accepted as proof of semantic equivalence.
+4. Record passed, failed and inconclusive outcomes with evidence; failed/inconclusive pairs do not 
+enter the primary robustness denominator.
+5. Tests cover eligible, invalid and unsupported examples, and validation outcomes are exported 
+with pair IDs.
+Dependencies and handover: Uses the transformed pairs from W18HBREAD-4 and the pilot 
+manifest.
+W18HBREAD-6
+As a vulnerability researcher, I want original/transformed prediction records joined to pilot graph 
+metrics, so that I can inspect changes and export the experiment.
+Acceptance criteria
+1. Match structural and model outputs using consistent dataset, original-sample, transformation and 
+evaluation-unit identities, with stable result IDs. Do not join records by CVE alone or list order. Use 
+the frozen planned-pair manifest to retain exactly one result record for every planned pair, including 
+unsuccessful cases.
+2. Record both labels and vulnerability-class scores under the run's fixed checkpoint, preprocessing, 
+feature version and decision threshold. Calculate signed score change as transformed minus 
+original, its absolute value, any-label flips and vulnerable-to-non-vulnerable flips only when both 
+predictions are valid; otherwise record these derived values as null with reasons. Report score 
+changes even when the label stays the same. Scores are not described as calibrated confidence; 
+any threshold for a materially large change is defined before analysis.
+3. Join the basic metrics from W18HBREAD-11. Preserve eligibility separately from outcome, per￾stage statuses, failure or exclusion reasons, and model/data/metric provenance. Report attempted, 
+outcome and eligible-complete counts. Unavailable measurements remain null with reasons, never 
+zero changes.
+4. Export a documented v1.1.0 JSON result bundle conforming to the shared handover 
+specification, plus derived CSV records. Include the frozen manifest and its matching SHA-256 
+reference. Existing internal evaluation files may be retained if an exporter produces the agreed 
+bundle. Verify arithmetic and manifest coverage using hand-checked fixtures.
+5. Report genuine pilot outcomes without requiring a flip, score decrease or statistical significance. 
+Clearly separate synthetic fixtures from experimental runs and exclude fixtures from research 
+statistics. Larger-scale association analysis remains Backlog work.
+Dependencies and handover: Requires W18HBREAD-2, W18HBREAD-3, W18HBREAD-5, 
+W18HBREAD-9 and W18HBREAD-11. Zichun supplies the experiment command and producer-to￾bundle mapping for Rui's dashboard and integration. Required provenance comes from the 
+corresponding component owners; unavailable values are explicitly recorded.
+W18HBREAD-7
+As a vulnerability researcher, I want a dashboard for the pilot dataset, so that I can inspect 
+original/transformed code, graph summaries and detector outputs together.
+Acceptance criteria
+1. Import a documented v1.1.0 JSON result bundle through file upload or a same-origin URL, 
+without manually editing individual records or hard-coding the existing nine functions. Allow users to 
+select a planned sample/transformation pair and display available original/transformed source code 
+side by side.
+Bread 10
+2. Display basic graph measures, original/transformed predictions and vulnerability-class scores. 
+Display signed `score_delta = transformed - original`, `prediction_flip` and 
+`vulnerable_to_nonvulnerable_flip` only when both predictions are valid under the run's fixed model 
+checkpoint, preprocessing, feature version and decision threshold. Otherwise these derived values 
+must be null and displayed as unavailable. Scores must not be described as calibrated confidence.
+3. Display eligibility separately from outcome. Complete, failed, excluded, inconclusive and missing 
+records must remain selectable. Show the status and relevant reasons for each transformation, 
+validation, graph and inference stage. Explain why any later stages were skipped. Clearly mark 
+unavailable source code, graphs and metric values. A null measurement must not be shown as zero 
+change.
+4. Keep one result record for every entry in the frozen planned-pair manifest, using a stable result 
+ID. Show the number of attempted pairs and the counts for each outcome, together with the eligible￾complete count used as the denominator. Only real experiment records that meet the contract’s 
+eligibility and completeness rules count towards this denominator. Different variants of the same 
+original function must not be counted as different functions. 
+5. Demonstrate the system using real records from the integrated workflow. Put development 
+fixtures and intentional-failure fixtures in separate, clearly labelled runs and leave them out of 
+research statistics. Keep metric names and versions, including graph_amplification_legacy. Do not 
+label this legacy measure as the proposed normalised amplification index. 
+Dependencies and handover: W18HBREAD-6 provides paired model results, and W18HBREAD-11 
+provides basic source and graph measures. Rui and Zichun will confirm how the producer’s outputs 
+map to the result bundle under the shared specification. W18HBREAD-8 covers the final integrated 
+demonstration and reproducibility checks. This Sprint 1 story does not include interactive graph 
+highlighting, comparisons across datasets, normalised amplification, aligned structural differences 
+or statistical associations. 
+W18HBREAD-8
+As a vulnerability researcher, I want instructions and commands for running the experiment, 
+exporting results and loading the dashboard, so that I can rerun the pilot using its recorded inputs. 
+Acceptance criteria
+1. List the environment, dependencies and commands needed to run the pilot, export a v1.1.0 
+JSON result bundle and refresh the dashboard with the generated results. Include the actual model 
+ID and version, checkpoint hash, decision threshold, score meaning, preprocessing and feature 
+versions, and the provenance of the code, data, extractor and metrics. Leave unknown values as 
+null and explain why they are unavailable; do not fill them with guesses. 
+2. Before running the experiment, freeze the planned-pair manifest. Record the dataset and its 
+version, data split, selection rule, sampling seed, planned pair IDs, and transformation rule and 
+version. Include this manifest with the result bundle. Its SHA-256 must match 
+run.plan.manifest_sha256. Each planned ID must occur exactly once in results[], with no records 
+outside the plan. The value of results.length must equal run.plan.planned_pair_count. 
+3. Demonstrate at least 10 distinct original vulnerable functions within one dataset, one validated 
+transformation rule/version and one fixed model. Each counted pair must have 
+`record_type=experiment`, `eligibility.status=eligible`, `outcome.status=complete`, both source 
+sides, required graph metrics, two valid predictions, and successful transformation, validation, graph 
+and inference stages. Parsing alone is not proof of semantic equivalence. Multiple variants of the 
+same original function do not count as multiple functions. Retain all attempted records, including 
+excluded, failed, inconclusive and missing outcomes, with reasons.
+4. Show one valid pair from the real experiment and one clearly labelled intentional-failure fixture in 
+the dashboard. Give the fixture a separate run ID from the real pilot, set 
+record_type=intentional_failure_fixture and use the run status fixture. Exclude fixtures from research 
+Bread 11
+statistics. Check each delivered bundle against the v1.1.0 schema and contract rules. Confirm that 
+IDs are unique, all planned pairs are accounted for, scores are finite and within [0,1], and labels 
+follow the decision threshold. Recalculate score deltas and prediction flips to check the recorded 
+values, and ensure that unavailable metrics have an explanation. Derived model values must be 
+null unless both predictions are valid under the run's fixed model configuration. 
+5. A second member follows the documented rerun instructions, reproduces the planned manifest 
+and obtains numerical results within the documented tolerance. Deliver the JSON bundle, frozen 
+manifest, rerun instructions, demo checklist and known limitations. Shared source and graph 
+references must resolve on the second member's machine or be explicitly marked unavailable. 
+Required artifacts for the eligible-complete acceptance count must remain available.
+Dependencies and handover: Integrates W18HBREAD-2 through W18HBREAD-7, W18HBREAD-9 
+and W18HBREAD-11. Rui owns the integrated demonstration. Zichun supplies the experiment 
+command and confirms the producer-to-bundle mapping. The experiment owner freezes the
+manifest before execution, and a second member independently records the reproduction outcome.
+W18HBREAD-9
+As a vulnerability researcher, I want a reproducible manifest from one C/C++ vulnerability dataset, 
+so that pilot inputs can be traced and selected again.
+Acceptance criteria
+1. Select 20 candidate vulnerable functions from one versioned dataset. PrimeVul is the initial 
+option; compare its CWE and vulnerability-location metadata with CVEfixes and BigVul before 
+recording the pilot selection.
+2. Record dataset release, source identifier, available CWE label and vulnerability location, 
+vulnerability label, source hash and retrieval information for each sample.
+3. Record the sampling configuration and seed so the same candidate manifest can be 
+regenerated. Where sufficient data exist, aim for about two functions from each of the ten most 
+represented CWE types; document sparse categories and deviations.
+4. Preserve known train/validation/test boundaries and flag uncertain checkpoint-training overlap; 
+keep related variants together.
+5. Report missing context, duplicates, invalid inputs and other exclusions with reasons. At least 10 
+complete pairs from distinct eligible functions are the team's integrated pilot target, not a guarantee 
+that every candidate is usable.
+Dependencies and handover: Provides the candidate sample manifest, shared sample identifiers 
+and provenance. The experiment owner combines these with the selected transformation 
+rule/version to freeze the planned-pair manifest before execution under W18HBREAD-8. Candidate 
+exclusions and planned-pair outcomes remain traceable.
+W18HBREAD-11
+As a vulnerability researcher, I want documented basic source and graph measures for each eligible 
+pair, so that changes can be inspected alongside detector outputs.
+Acceptance criteria
+1. Record source lines added/deleted and original/transformed node and typed-edge counts, 
+including separate control/data-dependence counts where supported.
+2.State how each count difference is calculated, and export its signed value with the pair ID, raw 
+counts and metric version. Equal counts are not described as proof of identical graph structure.
+3. An identical-input control returns zero count differences; hand-checked fixtures verify arithmetic 
+and edge-type handling.
+Bread 12
+4. Missing or unsupported data are recorded as unavailable, with reasons, and the result fields are 
+documented for W18HBREAD-6 and the dashboard.
+5. Preserve metric names and versions, including any existing `graph_amplification_legacy` value; 
+do not relabel a legacy measure as the proposed normalised amplification index. Normalised 
+amplification, aligned structural differences and statistical associations remain separate Backlog 
+work.
+Dependencies and handover: Uses graphs from W18HBREAD-2 and the code-pair manifest; 
+provides measures to W18HBREAD-6.
+2.3 Product Backlog
+The product backlog contains nine required stories totalling 58 points and one optional search story, 
+W18HBREAD-19, estimated at eight points. Stories are prioritised according to project goals and 
+dependencies, with required delivery taking precedence over optional extensions. They remain 
+unassigned to Sprint 2 or Sprint 3 and will be selected during sprint planning using observed 
+velocity and capacity. The optional flip-prediction model is not included in the mandatory 
+acceptance criteria of W18HBREAD-17.
+2.3.1 Detailed backlog stories
+W18HBREAD-10
+As a vulnerability researcher, I want an existing GNN baseline reproduced on a larger documented 
+training subset, so that I can assess its detection quality before interpreting robustness outcomes.
+Acceptance criteria
+Jira key Planned deliverable Point
+s
+Proposed 
+owner
+Scope
+W18HBREAD-10 Larger-scale baseline reproduction 8 Geng-Jia Huang Required
+W18HBREAD-12 Equivalent-expression rewrites 8 Luolin Guo Required
+W18HBREAD-13 Validated dead-code insertion 5 Luolin Guo Required
+W18HBREAD-14 Resumable experiment execution 5 Zichun Guo Required
+W18HBREAD-15 Evaluation across datasets 8 Yi Lu Required
+W18HBREAD-16 Graph-amplification measures 8 Xinyi Ge Required
+W18HBREAD-17 Amplification and prediction 
+analysis
+8 Zichun Guo Required
+W18HBREAD-18 Linked code and graph views 5 Rui Chen Required
+W18HBREAD-20 Reproducible release package 3 Rui Chen Required
+W18HBREAD-19 Bounded search for smaller flipping 
+edits
+8 Luolin Guo Optional 
+extension
+Bread 13
+1. Configure training/validation/test counts and seeds, recording manifests and preventing related￾sample leakage.
+2. Record training configuration, checkpoint checksum, preprocessing and resource use; select the 
+threshold using validation data only.
+3. Report accuracy, precision, recall, F1 and class balance on the held-out data. Compare these 
+results with the current pilot without guaranteeing better performance. 
+4. Document client acceptance or limitations of the baseline and demonstrate paired inference using 
+the selected checkpoint.
+Dependencies and handover: W18HBREAD-3, compatible graph inputs and the client baseline 
+decision.
+W18HBREAD-12
+As a security researcher, I want at least two deterministic equivalent-expression rewrite rules, so 
+that I can test a different category of valid source modifications.
+Acceptance criteria
+1. Document type, overflow, evaluation-order and side-effect restrictions for each rule; reject 
+unsupported cases explicitly.
+2. Use syntactic context to select replacements and record rule, location, original/replacement 
+expression and configuration.
+3. For each of the two rules, include test cases where the rule can and cannot be applied, and show 
+that repeated runs with the same inputs produce the same outputs. 
+4. Follow the validation protocol to check that the relevant vulnerability behaviour is preserved under 
+the stated assumptions, then add the accepted pairs to the existing pipeline. 
+Dependencies and handover: W18HBREAD-4, W18HBREAD-5 and the shared pair format.
+W18HBREAD-13
+As a security researcher, I want constrained dead-code insertion with explicit validity checks, so that 
+I can examine its effect on graphs and predictions.
+Acceptance criteria
+1. Define allowed insertion sites and restrictions excluding observable side effects, name collisions 
+and changes to vulnerability-bearing operations.
+2. Reuse or extend existing prototype rules with deterministic generation and recorded provenance.
+3. Demonstrate eligible and ineligible examples; record passed, failed and inconclusive validation 
+outcomes.
+4. Process valid pairs through graph generation, inference and export with per-rule coverage 
+statistics.
+Dependencies and handover: W18HBREAD-4, W18HBREAD-5 and the shared pair format.
+W18HBREAD-14
+As a vulnerability researcher, I want stage-level experiment records and safe resumption, so that I 
+can recover from interruption without losing or duplicating completed results.
+Acceptance criteria
+1. Record run configuration, input/model/metric versions and per-pair stage outcomes.
+2. Resume an intentionally interrupted run without duplicating records or silently overwriting 
+versioned results.
+Bread 14
+3. Distinguish transformation, validation, extraction and inference failures and retain diagnostic 
+reasons.
+4. Reject or create a new run for incompatible configuration changes and document restart 
+instructions.
+Dependencies and handover: W18HBREAD-6 and W18HBREAD-8.
+W18HBREAD-15
+As a vulnerability researcher, I want larger, configurable samples from CVEfixes, BigVul and 
+PrimeVul, so that I can examine whether observations generalise across datasets.
+Acceptance criteria
+1. Record each dataset’s version, sample count, sampling rules and random seeds. Keep the 
+provenance, available CWE labels and vulnerability locations, and known data split boundaries. 
+Check for overlaps between datasets where possible.
+2. Regenerate the selected sample manifests and run the evaluation using the same protocol 
+version. Record compatibility exceptions separately. 
+3. For each dataset and transformation, report the numbers of attempted, eligible, excluded and 
+successful cases. 
+4. Export paired records that can be reproduced, and explain any unavailable datasets or resource 
+limits. Do not combine incomplete results without making those gaps clear. 
+Dependencies and handover: W18HBREAD-9, W18HBREAD-14, validated transformations and a 
+documented model baseline. Zichun supports execution and aggregation.
+W18HBREAD-16
+As a vulnerability researcher, I want aligned source and graph change measures with explicit 
+normalisation, so that I can quantify how small source edits affect graph structure.
+Acceptance criteria
+1. Define source-edit cost, node alignment, added/deleted typed edges, attribute changes and 
+normalisation denominators.
+2. Separate structural and attribute changes, report alignment coverage and flag ambiguous 
+mappings.
+3. Check the metrics using test cases with identical inputs, attribute-only changes and known 
+structural changes, and confirm that zero denominators and missing data are handled as specified. 
+4. Export raw values, normalised measures and metric versions; do not call simple count 
+differences an exact graph edit distance.
+Dependencies and handover: W18HBREAD-11, W18HBREAD-2 and transformation provenance.
+W18HBREAD-17
+As a vulnerability researcher, I want an analysis linking graph-change measures to score changes 
+and prediction flips, so that I can assess the observed relationship with its limitations.
+Acceptance criteria
+1. Report coverage and outcomes by dataset, transformation and available CWE type with explicit 
+denominators and a fixed evaluation protocol. CWE comparisons are exploratory and do not require 
+a discovered association.
+2. Analyse score changes whether or not labels flip. Distinguish any-label flips from vulnerable-to￾non-vulnerable flips among eligible initially detected vulnerable samples.
+Bread 15
+3. Group variants from the same original function when analysing relationships and account for 
+uncertainty. Report the findings even when the relationships are weak or absent. 
+4. Keep the held-out evaluation split intact and record the versions needed to reproduce the tables 
+and plots. Separate observations and measured associations from claims about cause and effect. 
+Use the documented meaning of detector scores when reporting them. 
+Dependencies and handover: This story requires W18HBREAD-10 or another accepted baseline, 
+together with W18HBREAD-15 and W18HBREAD-16. Xinyi helps interpret the metrics, and Geng￾Jia helps interpret the model results. 
+Optional extension: If selected later, the team may explore a separate model that predicts whether 
+an edit will change the detector’s label. This requires enough independent sample groups and 
+suitable outcome classes for a meaningful evaluation. The model is not required to complete this 
+story. The core experiments must still measure actual prediction flips. 
+W18HBREAD-18
+As a vulnerability researcher, I want to compare original and transformed code and graphs in an 
+interactive view, so that I can examine graph changes alongside the detector’s results. 
+Acceptance criteria
+1. Use the recorded alignment to highlight added and removed nodes and typed edges. Mark any 
+uncertain matches. 
+2. Link graph elements to their source-code locations where supported, and clearly mark 
+unavailable locations. 
+3. Let users filter results by dataset, transformation and outcome, while keeping sample counts and 
+failure coverage visible. 
+4. Check the displayed measures against the exported records, and let users export their selected 
+records. 
+Dependencies and handover: This story depends on W18HBREAD-7 and W18HBREAD-16. 
+Grouped analysis from W18HBREAD-17 can be added when available. 
+W18HBREAD-20
+As a vulnerability researcher, I want installation instructions, configurations with version information 
+and an example experiment package, so that I can rerun the submitted application and reproduce 
+its findings. 
+Acceptance criteria
+1. List the required dependencies and explain how to obtain external datasets and model 
+checkpoints, configure the application and run it. Keep restricted or oversized files out of ordinary 
+Git storage. 
+2. A member following the instructions from a clean supported environment can reproduce the 
+example within documented tolerances.
+3. Record release revision, result versions, known limitations and verification evidence; report 
+figures and demo use the same identified result bundle.
+4. Provide final demonstration instructions and export examples. Each component owner supplies 
+their component documentation.
+Dependencies and handover: The required functionality selected for release. Each component 
+owner supplies their documentation and verification evidence. Optional search and the optional flip￾prediction model are not release prerequisites; any included extension is identified separately.
+W18HBREAD-19
+Bread 16
+As a vulnerability researcher, I want to search over validated source edits under explicit budgets, so 
+that I can identify smaller edits associated with a detector prediction change.
+Scope status: Optional extension, following Lily’s email of 2 October 2026. The following 
+acceptance criteria apply only if this story is selected for implementation.
+Acceptance criteria
+1. Record allowed rules, edit cost, maximum transformations and model-query budget before 
+execution.
+2. Generate graphs from validated source variants and retain the search trace and evaluation 
+configuration.
+3. Return the smallest flipping edit found within the explored candidates, or a clear no-flip￾found outcome; do not claim a global minimum.
+4. Revalidate any selected example and reproduce its predictions; report search outcomes 
+separately from unbiased single-edit experiments.
+Dependencies and handover: Validated transformation rules, the fixed model interface and 
+W18HBREAD-16.
+Bread 17
+2.4 Sprint Timeline and Milestones
+Sprint Planned start Planned end Demo 
+window
+Intended outcome
+1 3 October, 21:05, after 
+proposal submission
+14 October, 
+17:59
+14 October, 
+18:00–20:00
+One reproducible pilot with 
+validated pairs, graphs, basic 
+measures, predictions, exports 
+and a results view.
+2 14 October, 20:00, following 
+the review and retrospective
+4 November, 
+17:59
+4 November, 
+18:00–20:00
+Main feature expansion and 
+integration: broader validated 
+transformations and evaluation, 
+amplification measures and 
+analysis.
+3 4 November, 20:00, following 
+the review and retrospective
+18 
+November, 
+17:59
+18 November, 
+18:00–20:00
+Remaining priority functionality, 
+an integrated release, verification 
+evidence and final demonstration 
+preparation.
+Milestone Sprint 1 Sprint 2 Sprint 3
+Intermediate checkpoint 6 October: sample 
+manifest; 8 October: 
+extraction, validation and 
+callable baseline; 10 
+October: paired results 
+and exports.
+21 October: 
+progress and 
+blocker checkpoint 
+for the selected 
+backlog; resolve 
+prerequisites for 
+larger experiments.
+11 November: final-release 
+scope and evidence 
+checkpoint; address 
+remaining integration and 
+reproduction issues.
+Integrated version and 
+recorded results ready
+12 October, 18:00 2 November, 18:00 16 November, 18:00
+Demonstration rehearsal 13 October, 18:00 3 November, 18:00 17 November, 18:00
+Demo 14 October, 18:00–20:00 4 November, 
+18:00–20:00
+18 November, 18:00–20:00
+Bread 18
+3 Technical design and system architecture
+3.1 Architecture and responsibilities
+The proposed architecture divides the system into modules for the researcher interface, request 
+controller, experiment orchestration, dataset intake, source transformation and validation, program￾graph extraction, detector inference, and evaluation. The current prototype uses a Python local 
+gallery to display experiment results. The planned React dashboard will allow users to inspect and 
+compare results and submit run configurations through an API without restarting the frontend. The 
+controller will check these requests and provide endpoints for job status and results. The 
+orchestrator will fix the dataset, rule, extractor, feature, checkpoint and metric versions for each run 
+and record the status of every stage. Dataset intake will select labelled vulnerable C/C++ functions. 
+Source transformation and validation will produce original and transformed source pairs with 
+validation evidence. Joern will be used for extracting program graphs from both versions, and an 
+adapter will convert them into detector-compatible inputs. The same fixed checkpoint will score both 
+of these two versions, then the evaluation will combine their predictions with the graph differences. 
+Each stage will produce an artifact reference or a structured failure record, so coverage reports will 
+include rejected transformations and graph-extraction failures. Figure 1 presents the main modules 
+and their data flows, while Figure 2 shows the paired graph-processing and inference workflow in 
+more detail.
+Figure 1. Proposed GraphAmplify system architecture. The diagram shows the researcher interface, application 
+services, experiment pipeline and persistent storage as separate parts, with labelled arrows showing the data flow 
+between core modules. Colours indicate functional groups rather than implementation status. Source 
+transformations aim to preserve program semantics. Validation checks provide supporting evidence, but they do not 
+formally prove semantic equivalence。
+Bread 19
+In the proposed system, a versioned model registry, detector input adapter and feature encoder will 
+define the configuration of the selected GNN vulnerability detector. The detector can be changed 
+between runs. But within each run, the original and transformed source will use the same graph￾conversion policy, preprocessing, feature version, checkpoint and decision threshold. A different 
+detector may need a different input adapter or feature encoder. Dataset intake and source 
+transformation can still be reused where compatible.
+Evaluation will combine the paired scores and labels with graph metrics, coverage and failure 
+reasons. Score change is calculated by subtracting the original vulnerability-class score from the 
+transformed score. Score changes and prediction flips will only be calculated when both predictions 
+are valid under the same fixed detector configuration. Otherwise, these values will remain null with 
+reasons. Model scores are not assumed to be calibrated probabilities.
+Figure 2 shows this paired workflow. A future bounded-search mode will send new candidates 
+through the same transformation, validation, extraction and inference stages. The proposed result￾query service will retrieve records, artefacts and failure logs by run and pair ID so that users can 
+inspect and reproduce experiments. In Figure 2, the frozen manifest contains the planned sample, 
+transformation and pair identities. Validation evidence, stage statuses and outcomes are recorded 
+during execution.
+Figure 2. Paired graph-processing and detector-inference workflow. Original source A and transformed candidate B 
+are processed separately using the same fixed detector configuration. The graph and prediction comparators send 
+their results to evaluation and aggregation. The result bundle includes every planned pair, including those with 
+unsuccessful outcomes.
+Bread 20
+3.1.1 Records and storage
+The proposed design uses the logical records in Table 2 to track identities and where they from 
+across the workflow. There is a specific run id and schema version for each run. Although the 
+execution is unsuccessful, the run id will still be assigned to the pair. The information which is 
+through the module is defined by the records and the export format follow the result-bundle contract. 
+Table 2. Proposed logical records and minimum metadata.
+Bread 21
+Record Responsibility Minimum metadata
+ExperimentSpec Defines and versions 
+a run configuration
+Run ID, schema version, dataset release 
+and split, selection policy and seed, 
+transformation version, extractor 
+configuration, detector configuration and 
+metric versions
+Planned-pair manifest Freezes the intended 
+evaluation population 
+before execution
+Manifest hash, planned pair count, dataset 
+and sample IDs, pair IDs, transformation 
+rule/version and applicable seeds
+DatasetSample Identifies an original 
+source function
+Dataset release, source-function ID, 
+vulnerability label, CWE when known, split, 
+source hash and available compilation 
+context
+PairRecord Links the original 
+function to a 
+transformation 
+attempt
+Run and pair IDs, sample ID, rule/version, 
+edit location, seed, available source hashes, 
+eligibility, outcome, stage statuses, 
+validation evidence and reasons
+GraphArtifact Identifies and 
+describes an 
+extracted graph
+Artefact ID, pair ID and source side, graph 
+kind, extractor version/configuration, typed 
+nodes and edges, source mappings, content 
+hash and storage reference
+PredictionRecord Records detector 
+output and its 
+configuration
+Pair ID and source side, model-input 
+reference, model/checkpoint identity, 
+preprocessing and feature versions, decision 
+threshold, vulnerability-class score, 
+predicted label and status/reason
+ComparisonRecord Joins available graph 
+and prediction 
+evidence
+Run and pair IDs, graph/prediction 
+references, metric versions, alignment 
+coverage, graph differences, score delta, 
+prediction flips and reasons for unavailable 
+values
+Bread 22
+We froze the planned-pair manifest before execution. During execution, PairRecords are used to 
+store validation evidence and outcomes. Parsing, compilation and tests is helpful for judging if the 
+transformation is validated, but they do not ensure semantic equivalence. And although a prediction 
+or graph is unusable, the comparison records contain the stage outcome of it.
+The proposed storage layer separates the experiment metadata and large artefacts. A lightweight 
+SQLite catalogue is planned to be used for index runs, planned pairs, stage statuses, reasons and 
+artefacts references. An unchangeable content-addressed file store holds source files, graph 
+exports, model-input artefacts, frozen manifests and logs. 
+Each exported result bundle contains the schema version, planned-pair manifest reference, 
+provenance and paired outcomes. JSON is the exchange format for nested records and validation 
+evidence. CSV used for supplement exports of values. Unavailable measurements remain null with 
+clear reasons. Eligibility, outcome and stage statuses are stored separately, while aggregate results 
+include the relevant coverage and denominators. The result-query service finds records in the 
+catalogue and retrieves the referenced artefacts from the file store. It then returns the requested 
+evidence through the API to the Dashboard. Large graphs are retrieved by artefact ID instead of 
+being copied into every result row.
+Every frozen planned pair has exactly one result record, including pairs with unsuccessful 
+outcomes. Export validation checks that pair identities are unique, every planned pair is included, 
+and the number of result records matches the planned pair count.
+3.1.2 Alignment and graph differences
+The following alignment procedure is part of the proposed design and has not been implemented in 
+the current pilot. The pilot currently compares node and edge label multisets. Let G = (V, E) and G′ 
+= (V′, E′) represent the original and transformed PDGs generated using the same extractor version 
+and configuration. Possible node matches are identified using transformation provenance, 
+statement type, symbol binding and nearby typed-edge context. Joern’s raw node IDs are not 
+assumed to remain stable across runs. The procedure separates matched nodes, confirmed 
+insertions or deletions, and the nodes which do not correspond with . The matching policy and 
+acceptance criteria are recorded. And the version, metric configuration as well. Node-alignment 
+coverage and unaligned counts are shown separately from experiment pair count with structural 
+measures. Changes in renamed attributes are shown separately from any possible insertion or 
+deletion of nodes.
+For a validated alignment, let Iᵥ and Dᵥ be the number of validated inserted and deleted nodes, 
+respectively. Matched terminals share identical identifiers for typed-edge matching, whereas 
+validated inserted and deleted nodes possess distinct identifiers. Each edge key includes the 
+source node identity, relationship type, and destination node identity. Let Iₑ and Dₑ be the number of 
+inserted and deleted typed edges, respectively, which include edges connected to the confirmed 
+inserted or deleted nodes.This is because the equality of node or edge number does not 
+automatically mean that there are no changes in topological structure in four such cases. 
+Uncertainty in correspondences is not assumed to be proven change. Partial counts are always 
+described as such.
+If all changes are allowed under the alignment, define dᵥ = (Iᵥ + Dᵥ) / max(1, |V| + |V′|), dₑ = (Iₑ + Dₑ) 
+/ max(1, |E| + |E′|), and dɢ = (dᵥ + dₑ) / 2. Where any correspondences are left open to resolve the 
+exact number of nodes or edges, the corresponding metrics and dɢ become zero with proper 
+explanation. The partially available data is kept aside. In aggregate reporting, one will learn how 
+many pairs have a computable metric among the frozen planned population.The change rate for 
+attributes will be determined on a separate basis using the documented attribute comparison 
+strategy. These can be considered operational definitions.They are not standard metrics and do not 
+prove semantic inequivalence.
+Bread 23
+3.1.3 Source edit size and amplification
+Token edit distance L is the Levenshtein distance between token sequences generated by a fixed, 
+versioned C/C++ lexer and normalisation policy. Let d_s = L / max(1, N, N′), where N and N′ are the 
+original and transformed token counts. When d_s > 0 and d_G is available under the alignment 
+conditions in Section 3.1.2, define the candidate amplification index A = d_G / d_s. If d_s = 0 or d_G
+is unavailable, A remains null with a reason. Normalisation means that identical token sequences do 
+not always come from byte-identical source files. A separate unchanged-source control checks 
+whether the same source produces zero structural differences under the same extractor 
+configuration. Unexpected differences are recorded so that extraction variability or reproducibility 
+problems can be investigated. Each comparison stores L, N, N′, available raw node and edge 
+changes, both normalised components, and the lexer and metric versions. The pilot metric, 
+graph_amplification_legacy, keeps its own name and version and must not be presented as the 
+normalised A defined here.
+A small d_s can produce a large A, so analysis reports both absolute and normalised changes, 
+together with function and graph sizes, transformation rules and datasets. Cases with unusually 
+large or small values are inspected and reported. Sensitivity checks vary node/edge weighting and 
+alignment acceptance criteria, recording the metric configurations and coverage for each case. PDG 
+measures may not capture changes introduced by detector-specific graph construction, 
+preprocessing or feature encoding. Detector-input differences are therefore recorded separately 
+when available. Associations between these measures and vulnerability-score decreases or 
+prediction flips are exploratory and do not establish a causal mechanism.
+3.2 Literature review representations and robustness
+Option 2 was chosen since the GraphAmplify project is concerned with a machine learning research
+whose objective is to develop a way of making vulnerability detection systems employing graphs 
+more robust. Consistent with the criteria stated in the research project’s specification document, this 
+review will look at four research articles closely related to the one at hand. We shall look at the 
+problem, methodology, results, remaining limitations as well as how GraphAmplify makes use of the 
+previous research findings. This review section differs from the background section in that the aim 
+here is to set out the design of the system being developed.
+3.2.1 Devign and typed program representations
+In their paper, Zhou et al. (2019) merged abstract syntax, control and data flows, and connections 
+that represent the natural code sequence into a single composite graph. Node initialization involved 
+code and type information; information propagation was done through the Gated Graph Recurrent 
+Network, and function-level classification – via a convolutional readout layer. Consequently, the 
+methodology novelty of the study is not only in the use of graph neural networks (GNNs) but in the 
+co-design of data representation and result readout techniques that capture complementary 
+program information.
+The study evaluates accuracy and F1-score using functions from Linux, QEMU, Wireshark, and 
+FFmpeg projects; it compares composite connections representation vs. single connection type 
+representation and analyzes the impact of data imbalance on the model performance. These 
+analyses show the need to evaluate specific data representation techniques. The authors do not 
+suggest that any change in the graph structure impacts the prediction results equally or that any 
+change in the node text content is as critical as in dependency edges.
+For the GraphAmplify system, this means that it is necessary to capture not only class labels but 
+also variations in typed dependencies, node attributes, and data preprocessing. In addition, the 
+Bread 24
+necessity of following the "fixed representation convention" has been set: if the graph structure 
+expected by the detector is replaced with any program dependency graph (PDG), then the object of 
+evaluation changes. Our approach, which focuses on PDG structure, is motivated by client needs 
+and not an attempt to reproduce all types of connections used in the Devign system. Accuracy and 
+the F1-score are still the common metrics for evaluating the binary classification model, but analysis 
+of pairwise score changes and conditional prediction flips are used to evaluate the robustness of the 
+model. The generalizability of the approach beyond the selected datasets and its implementation is 
+limited.
+3.2.2 Coca and robustness informed explanation
+Cao et al. (2024) produce relevant program representations using transformation techniques on 
+abstract syntax trees (ASTs) that do not change functional equivalence of the source code. Their 
+training module integrates the contrastive framework with self-supervised and supervised learning 
+objectives, and the explanation module uses causal analysis over these two representations to 
+construct a succinct statement corresponding to the prediction. It is important to clarify the 
+difference between a detector that is evaluated and the explanation of its predictions; in case the 
+detector depends on some unstable or spurious characteristics, it may lead to misleading 
+explanations.
+The performance of detectors is measured through several classification metrics including accuracy, 
+precision, recall, and the F1-score, while the quality of generated explanations is measured using 
+the average of precision, recall, and Intersection over Union (IoU) values of the statements. The 
+work by Cao et al. considers a wide range of GNN-based detectors, takes into account some 
+problems such as label noise, sample duplications, linguistic generalization, and metrics limitations 
+for explaining the quality of generated explanations. These aspects define different facets of 
+evaluation because classification metrics can hardly provide the information about explanation 
+quality.
+We adopt the idea of "pairwise variant analysis" as suggested in the work but consider the aspects 
+of data quality at the same time. While evaluating robustness, we fix the weights of the neural 
+network. GraphAmplify retains validation set information during the process of data splitting and 
+groups functions and variants related to them. The user interface of the tool visualizes changes in 
+the code and in the structure of the graph but does not guarantee that these changes lead to the 
+problem under discussion explicitly. Training improvement scheme of Coca is used just as a part of 
+the context but not as an intrinsic part of the GraphAmplify's functionality. In any further evaluation 
+of the detector that is trained in the robust mode, this model is considered as the baseline model 
+with the unique version number and unchangeable state (checkpoint).
+3.2.3 NatGVD and source level perturbations
+Rath et al. (2025) introduced source code transformation rules that generate readable code and 
+modify the graph structure while maintaining the original semantics. Rules included splitting 
+assignment, transforming loops, and modifying conditional constructs without violating constraints 
+(e.g., no side-effect expressions should be involved in re-ordering conditions). Different cases have 
+been studied, such as one or several modifications and rule combination. It is directly applicable to 
+our case, as source code transformations can be considered as the controlled interventions, and 
+changes in graph structure – the objects of further observation.
+The assessment has covered the cases of successful evasion of the detectors (vulnerability 
+concealment) for the functions initially correctly identified as vulnerable; it also studied the 
+applicability of transformations, extent of code modifications, and code execution performance. 
+Changes in graph structure and code complexity have been also investigated with the help of such 
+metrics as average node degree in CPG (Code Property Graph), number of lines of code, Halstead 
+volume, and cyclomatic complexity. While compiler checks and manual verification on selective 
+examples have provided empirical evidence, they do not represent a general proof of equivalence 
+Bread 25
+for any C/C++ code transformations. As the set of detectors involved does not belong to the scope 
+of our research (which is based solely on Graph Neural Networks (GNN)), their results cannot be 
+applied to our case.
+The GraphAmplify system will take advantage of explicit statistical information on applicability and a 
+mapping mechanism of the source code transformation that will be based on "functions initially 
+correctly identified as vulnerable" denominator to compute the detector evasion rate. Our novelties 
+include pair-level PDG (Program Dependence Graph) alignment, maintenance of "amplification 
+records" related to the above statistics and change in prediction results, and control of the scope of 
+source code modifications. At first, we will perform an assessment of the fixed rules containing 
+single-point modifications. Strategies of adaptive search that select samples based on model output 
+will be described in a separate section. We do not claim priority in the use of source code 
+perturbation, graph structure analysis, or minimization-based strategies.
+3.2.4 CFExplainer and bounded counterfactual reasoning
+Chu et al. (2024) studied counterfactual explanations through graph-perturbation of source code 
+graphs, affecting the prediction output of GNNs. It is based on learning the mask of edges which 
+tries to achieve two goals at once – modify the classification and make the change as small as 
+possible. It has tested four different kinds of GNN models and split the metrics into two main 
+categories: vulnerability-centric metrics (e.g., precision, recall, F1-score based on the evidential 
+code statement-level information) and metrics of the model "probability of necessity" (the proof of 
+changing prediction with removing the structure used as an explanation).
+It is important for the GraphAmplify method since "model flip" reflects the specificities of the model 
+and the preserving of vulnerability is another characteristic to be proved by evidence separately. 
+Authors pointed out the dependency of the method on detector quality and the limitations connected 
+with graph-perturbations which do not take into account vulnerability-specific properties, meaning 
+that changes of graphs structures don't mean valid source code changes.
+Taking into account the above-mentioned, our search algorithm finds different variations of the 
+source code and constructs new graphs rather than just removing any dependency edges assuming 
+the existence of a valid program. Thus, we get the minimal valid change which flips the prediction 
+(inside given budget) instead of the global one. At the same time, the interface of our tool clearly 
+indicates the original vulnerability label, its verification and predicted label from the model. All in all, 
+the outcome of the four papers has led us to use typed metrics, fixed model pairs and verification, 
+and be careful about explanation results.
+Cross-paper synthesis. In these four studies, such aspects as data representation design, the 
+validity of transformations, and quality of the detector and explanations are considered 
+independently. The Devign study shows how typed connections between program elements and 
+nodes provide the input for a model, but not some additional metadata. In turn, the Coca study 
+highlights that robustness and interpretability should be evaluated separately. The NatGVD paper 
+highlights the necessity of verification of transformations' applicability and correctness. Finally, the 
+CFExplainer shows the importance of finding differences which lead to prediction flips and the 
+limitations of counterfactual graph analysis method. In this way, in experiments with GraphAmplify
+the configuration of the detector stays unchanged, but graphs are reconstructed from different 
+source code variants based on valid source code variations, the differences in typed graphs and the 
+magnitude of changes are measured, changes in scores and cases of prediction flips are recorded, 
+but they are not considered as direct indication that the nature of vulnerability changed.
+Proof-of-concept scenario. Initial end-to-end proof-of-concept experiment starts with an identified 
+vulnerable C/C++ function, its semantics preserving transformation is applied, the generated source 
+code variant pair is verified, PDGs are generated using the same Joern tool configuration, typed 
+nodes and dependency relations are compared, the original and transformed code are processed 
+by a fixed checkpoint of GNN. Generated vulnerability scores, labels and metrics describing graphs 
+difference are stored. In this way, the final aim for the researcher is to produce a traceable record 
+Bread 26
+allowing researchers within the same workflow to compare the original and modified code, analyze 
+the differences in graph and cases of model uncertainty or prediction flips. This scenario provides 
+an opportunity to research the robustness of "code-graph-prediction" transformation chain described 
+in the project abstract (Wang and Jiang, n.d.) and implement a small-scale proof-of-concept in 
+accordance with the option 2.
+Expected outcome and limitations. There is no justification in the literature for assuming that 
+transformation's validity necessarily leads to large graph difference or prediction flip. A successful 
+experiment may demonstrate stable predictions, no relation or null effect, as long as the 
+transformation validity, coverage of the transformation and detection system configuration are 
+reported. The results will be valid only in respect to the selected datasets, graphs extraction 
+approach and detector's checkpoint.
+Bread 27
+3.3 Design justification 
+This section explains how the main research problem has been decomposed into subproblems, 
+methodologies that have been chosen for each subproblem, and why the preferred methodologies 
+should be used instead of alternative ones. All decisions have been made on the basis of
+background research (1.2), literature review (3.2), and BREAD decisions (BREAD, 2026a). In case 
+of each complicated subproblem, the section includes a decision, alternatives, explanation why 
+chosen methodology should be used, user impact assessment, and limitations as well as their 
+solutions. All parts describe work plan unless stated otherwise. Validation and association results 
+are provided empirically instead of being proven formally.
+3.3.1 Problem decomposition
+The primary question we consider is the effect of a small but legitimate code change on the program 
+graph and the impact of such a change on the stability of the detector. The problem can be further 
+divided into eight sub-problems (see the table below). Each sub-problem will have its own record 
+and failure status to ensure that a failed edit is not considered deceiving the detector.
+Subproblem Objective Planned solution Section
+SP1 Choosing traceable 
+vulnerable samples
+O1 Function-level samples from one agreed 
+dataset, tracked with versioned manifests
+3.3.2
+SP2 Making controlled code 
+edits
+O1 Syntax- and scope-aware rewriting rules, 
+each with stated preconditions
+3.3.2
+SP3 Checking that edits are 
+valid
+O1 Rule checks, compilation where possible, 
+tests and manual review
+3.3.2
+SP4 Building graphs that can 
+be compared
+O2 PDGs from Joern using one fixed version 
+and configuration
+3.3.3
+SP5 Measuring graph 
+differences
+O2, O4 Partial node matching based on edit 
+records, plus typed difference counts
+3.1.2, 3.3.3
+SP6 Getting comparable 
+predictions
+O3 One fixed pure GNN checkpoint, 
+accessed through a detector adapter
+3.3.3
+SP7 Linking graph change to 
+instability
+O4 Staged experiments, rank correlations and 
+an optional flip model
+3.3.4
+SP8 Finding smaller edits that 
+flip predictions
+O5 Budgeted search over validated source 
+edits (optional extension).
+3.3.4
+Objective O6 concerning inspection and exporting of the outcomes is solved through the use of the 
+interface and data storage solution outlined in Section 3.3.5. The subproblems SP2, SP4, SP6, and 
+SP8 are considered to be the most difficult ones and it is for them that alternative solutions are 
+being compared.
+3.3.2 Samples, code edits and validation
+The two datasets used for this work are those indicated by the client from the documents provided, 
+which are PrimeVul and CVEfixes. In Sprint 1, PrimeVul will be initially used as part of the pilot 
+(refer to Section 2.2). The alternative datasets that will be used in cross-dataset comparisons are 
+Bread 28
+CVEfixes and BigVul (W18HBREAD-15). The approach is based on single functions and not on 
+whole files.
+We start with scope-based renaming of local variables, and then follow up with dead code injection 
+and two equivalent expression transformations (W18HBREAD-12 and W18HBREAD-13). The client 
+came up with around four categories; therefore, a fourth category can be considered for addition in 
+case of capacity.
+Option Main issue Decision
+Plain text replacement Ignores scope; may rename the wrong variable Rejected
+Syntax- and scope-aware rewriting Each rule needs its own preconditions Selected
+Compiler-based rewriting (e.g., 
+Clang)
+Needs a full build setup, which most dataset 
+functions lack
+Used only for 
+validation
+LLM-generated variants (rewriting 
+only)
+Behaviour not guaranteed; hard to reproduce Rejected
+Scope-aware rewriting involves minor, controlled changes which can be easily audited, following the 
+precautionary strategy followed by NatGVD and Coca (Rath et al., 2025; Cao et al., 2024). Every 
+generated example records the origin rule and the location of the change, facilitating a link between 
+any change in the prediction to a certain change.
+Since there cannot be a formal way of ensuring the equivalence of behavior following a change, our 
+strategy involves validation of the rule, possible compilation, testing, and manual inspection to 
+ensure the presence of the vulnerability. The pairs are classified into passed, failed, or inconclusive 
+pairs. Only passed pairs are used for analysis, while all three types of pairs are reported.
+3.3.3 Graphs and detector
+We use Program Dependence Graphs (PDGs) generated by Joern, with one fixed version and 
+configuration (table below).
+Choice Options considered Decision
+Graph type AST, CFG, PDG, full CPG PDG: covers both control and data 
+dependence, as agreed with the client
+Extractor Custom extractor, Joern Joern: established open-source tool; avoids 
+building and validating our own extractor
+Node alignment Raw Joern IDs, exact graph edit 
+distance, partial matching using edit 
+records
+Partial matching: IDs change between runs; 
+exact edit distance is too costly
+PDGs for the cardiovascular domain take into account control and data dependency, which are the 
+most significant for vulnerability analysis. Joern is one of the well-known open-source tools used for 
+Bread 29
+the creation of such graphs (Yamaguchi et al., 2014). When comparing graphs, we use the edit logs 
+from Section 3.3.2 to correlate the nodes, because Joern node ids differ between sessions. In that 
+way, users can find out exactly where the changes have occurred in the graph.
+A pure Graph Neural Network (GNN) based detector is assessed in this case study. Detectors built 
+using large language models (LLM) fall outside the scope of the project definition. The model 
+interacts with the detector through an adapter, and thus the model is agnostic and allows for various 
+pure GNN-based detectors to be used. If a particular detector cannot be replicated in two days’ 
+time, then another one will be selected. The model configuration will remain the same during each 
+test, and hence the only change will be caused by modifications to the code.
+Risk Mitigation and trigger Owner
+Detector cannot be 
+reproduced
+Review after two working days; report the blocker and 
+agree a candidate fallback before dependent work 
+stalls.
+Luolin Guo
+Source context or labels are 
+inadequate
+Screen metadata early; record exclusions, retain 
+original context and review sample eligibility before 
+scaling.
+Yi Lu
+Transformation changes 
+behaviour or removes the 
+vulnerability
+Reject failed or inconclusive pairs; restrict the rule and 
+repeat applicable/ineligible fixture checks.
+Geng-Jia Huang
+Graph alignment or 
+extraction is unstable
+Use canonical controls and hand-checked fixtures; flag 
+ambiguity and report coverage before using topology 
+metrics.
+Rui Chen
+Too few flips for reliable 
+modelling
+Report distributions, uncertainty and null findings; do 
+not manufacture balanced outcomes or claim prediction 
+capability.
+Xinyi Ge
+Late integration or excessive 
+scope
+Freeze shared schemas early; integrate a small real 
+pilot, then reduce later commitments using observed 
+delivery capacity.
+Zichun Guo
+3.3.4 Experiments and analysis
+The pilot will use 20 vulnerable functions to check the feasibility of the method; this is not done in 
+order to determine the prevalence of instability. After the pilot, there will be a scaling-up to around 
+200 functions, and the final number will be decided in consultation with the client, and two datasets 
+will be used. In the first step, similar code will be taken and scored twice in order to confirm that the 
+differences that are observed are because of the edit, and not the tool being used. Thereafter, one 
+edit at a time will be tested while all other parameters including dataset, rules, extractor, checkpoint, 
+and threshold remain the same.
+Measure Definition and denominator
+Coverage Select Functions, Attempted Variants, Variants Ineligible Under Rules, 
+Validated Outcomes, Extraction Outcomes, and Pairs Evaluated.
+Bread 30
+Score change Δp = p(vulnerable | variant) − p(vulnerable | original), under the same model 
+and threshold.
+Any prediction flip The proportion of complete pairs whose labels are different to the total number 
+of complete eligible pairs.
+Conditional evasion Vulnerable original-positive pairs becoming negative divided by eligible 
+vulnerable original-positive pairs; report numerator and denominator.
+Source-level evasion With a fixed budget, the proportion of originals that have at least one valid 
+evader among the eligible vulnerable originals; present this as separate from 
+the pairing rate.
+Graph amplification Report A, d_s, d_G, typed differences, graph sizes, and alignment coverage 
+jointly without ranking based on A alone.
+The association between the alteration of graphs and the associated score alteration will be studied 
+using rank correlation, which makes use of resampling in terms of the original function so that no 
+single function could be dominating the results. In case of the optional use of the flip-prediction 
+model, the use of logistic regression will be done because of its interpretability and because it uses 
+a small number of flips.
+It should be stressed that the association does not imply causation and the results of zero flips are 
+shown. As an optional procedure, which is agreed upon by the client, we can look for the minimal 
+edit leading to the flipping of the prediction.
+3.3.5 Software and interface
+Pipeline is a Python package run by configuration files so that every experiment can be reproduced 
+under the same conditions. The interface is being built in two stages. In Sprint 1, a Python script 
+creates a simple local gallery of results. After formats become stable, the interface will be rebuilt 
+using React and Vite for the interactive comparison and filtering. Starting the development process 
+with a full web application would be an inefficient use of resources as long as the formats are still 
+changing. Results are saved in SQLite; large files are stored separately; this setup is easier to set 
+up locally rather than in the cloud or in a graph database. As the interface and analysis access the 
+same entries, the numbers in both are consistent.
+3.3.6 Novelty and impact on users
+In previous research, source edits have been investigated individually (Rath et al., 2025), as well as 
+graph edits (Chu et al., 2024), or robust training methods (Cao et al., 2024). However, by combining 
+the source edit, the graph edit, and the prediction edit into one single record for each pair, 
+GraphAmplify allows researchers to determine not just when the detector fails, but where in the 
+graph that has happened.
+Bread 31
+3.4 Functionality mapping and completion criteria
+Mappings below refer to full story text and acceptance criteria in Section 2. Each row states why the 
+item satisfies the objective. Supporting technical Tasks are listed where they provide necessary 
+evidence, rather than being treated as independent user benefits. 
+Objective and 
+functionality Stories and tasks Mapping justification
+O1 – Traceable 
+source samples
+W18HBREAD-9, 
+W18HBREAD-15
+W18HBREAD-9 creates a reproducible pilot manifest 
+containing dataset version, sample identifiers, CWE 
+metadata, source hashes, split information and sampling 
+configuration. W18HBREAD-15 extends the same 
+traceability approach to larger samples across CVEfixes, 
+BigVul and PrimeVul, allowing experiments to be repeated 
+and compared across datasets. 
+O1 – Valid 
+controlled source 
+transformations 
+W18HBREAD-4, 
+W18HBREAD-5, 
+W18HBREAD-12, 
+W18HBREAD-13 
+W18HBREAD-4 implements deterministic local-variable 
+renaming, while W18HBREAD-12 and W18HBREAD-13 
+add equivalent-expression rewriting and dead-code 
+insertion. W18HBREAD-5 provides the shared validation 
+protocol that checks rule preconditions, syntax, available 
+compilation evidence and preservation of relevant 
+vulnerability behaviour before transformed pairs are 
+included in robustness analysis. 
+O2 – Generate 
+comparable PDGs 
+for 
+original/transforme
+d pairs 
+W18HBREAD-2
+W18HBREAD-2 generates PDGs from both members of 
+each validated code pair using the same recorded Joern 
+version and configuration. It preserves typed control/data￾dependence edges, source locations and stable pair 
+identifiers, while explicitly recording unsuccessful 
+extractions and fallback decisions. 
+O2 / O4 – Measure 
+structural graph 
+differences and 
+amplification 
+W18HBREAD-11, 
+W18HBREAD-16 
+W18HBREAD-11 provides the pilot-level source and graph 
+count measures required for basic comparison. 
+W18HBREAD-16 extends this with aligned node and typed￾edge changes, source-edit cost, normalisation and explicit 
+alignment coverage, enabling the project to quantify source￾to-graph amplification rather than relying only on raw graph 
+sizes. 
+O3 – Fixed-model 
+GNN evaluation 
+W18HBREAD-3, 
+W18HBREAD-6, 
+W18HBREAD-10 
+W18HBREAD-3 establishes one callable existing pure-GNN 
+detector with fixed preprocessing, checkpoint and threshold 
+settings. W18HBREAD-6 joins original/transformed model 
+outputs and calculates score changes and prediction flips 
+under the same configuration. W18HBREAD-10 provides a 
+larger documented baseline reproduction so robustness 
+findings can be interpreted against the detector's held-out 
+performance. 
+O4 – Analyse the 
+relationship 
+between graph 
+amplification and 
+detector changes 
+W18HBREAD-16, 
+W18HBREAD-17 
+W18HBREAD-16 produces the normalised source and 
+graph-change measurements required for analysis. 
+W18HBREAD-17 links these measures to vulnerability￾score changes and prediction flips, reports uncertainty and 
+coverage by dataset/transformation, and distinguishes 
+measured associations from causal claims. 
+Bread 32
+Objective and 
+functionality Stories and tasks Mapping justification
+O5 – Search for 
+smaller validated 
+edits that change 
+predictions 
+W18HBREAD-19 
+W18HBREAD-19 implements the optional bounded search 
+over already validated source-transformation rules. It 
+records the search budget and candidate trace and returns 
+the smallest prediction-flipping edit found within the explored 
+candidates, or explicitly reports that no flip was found within 
+the budget. 
+O6 – Inspect code, 
+graph and detector 
+outcomes 
+W18HBREAD-7, 
+W18HBREAD-18 
+W18HBREAD-7 provides the pilot dashboard for side-by￾side code, graph summaries, predictions, eligibility status 
+and failure reasons. W18HBREAD-18 extends this interface 
+with linked source/graph views and highlights added or 
+removed nodes and typed edges, allowing users to inspect 
+structural changes associated with detector outcomes. 
+O6 – Reproducible 
+execution, export 
+and release 
+W18HBREAD-6, 
+W18HBREAD-8, 
+W18HBREAD-14, 
+W18HBREAD-20 
+W18HBREAD-6 provides JSON and CSV exports for 
+experiment results. W18HBREAD-8 records the steps for 
+running the pilot and running it again. W18HBREAD-14 
+allows an experiment to continue after it is interrupted and 
+keeps records for each stage. W18HBREAD-20 provides 
+installation instructions, configuration files and example 
+experiments for the final release. 
+3.4.1 Definition of done
+An item is done when its acceptance criteria are demonstrated, the implementation is reviewed, 
+relevant tests pass, failures are represented correctly and reproduction instructions are current. A 
+model result without its configuration or a dashboard populated only by fixtures does not satisfy the 
+integrated experiment stories. Unimplemented or unverified functionality remains open in Jira.
+3.4.2 Expected delivery
+The final release will include GraphAmplify, the transformation rules, the detector adapter, 
+experiment files, graph and prediction results, JSON/CSV files, and the final report. The report will 
+show what was tested, what results were found, and the main limits of the project. We will still report 
+the results if the link between graph changes and detector changes is weak or not clear. Optional 
+functionality, including the bounded search for smaller prediction-flipping edits, will only be included 
+if selected based on sprint progress and available capacity. Client feedback and sprint outcomes 
+may refine implementation choices, while any scope changes will remain explicit and traceable. 
+Bread 33
+References
+BREAD (2026a) Group 9900-W18H BREAD meeting minutes, Meeting 1, 26 September. Internal 
+client meeting record.
+BREAD (2026b) Jira Sprint 1 export. Jira_sprint_1.csv, supplied project planning record, accessed 
+29 September 2026.
+Cao, S., Sun, X., Wu, X., Lo, D., Bo, L., Li, B. and Liu, W. (2024) “Coca: Improving and Explaining 
+Graph Neural Network-Based Vulnerability Detection Systems”, Proceedings of the 46th IEEE/ACM 
+International Conference on Software Engineering (ICSE 2024). 
+https://doi.org/10.1145/3597503.3639168
+Chu, Z., Wan, Y., Li, Q., Wu, Y., Zhang, H., Sui, Y., Xu, G. and Jin, H. (2024) “Graph Neural 
+Networks for Vulnerability Detection: A Counterfactual Explanation”, Proceedings of the 33rd ACM 
+SIGSOFT International Symposium on Software Testing and Analysis (ISSTA 2024), pp. 389–401. 
+https://doi.org/10.1145/3650212.3652136
+Gamblin, J. (2026) 2025 CVE data review, 1 January. Available at:
+https://jerrygamblin.com/2026/01/01/2025-cve-data-review/ (accessed 2 October 2026).
+Li, Y., Wang, S. and Nguyen, T.N. (2021) “Vulnerability Detection with Fine-Grained Interpretations”, 
+Proceedings of the 29th ACM Joint European Software Engineering Conference and Symposium on 
+the Foundations of Software Engineering (ESEC/FSE 2021), pp. 292–303.
+https://doi.org/10.1145/3468264.3468597
+MITRE (2025) 2025 CWE Top 25 Most Dangerous Software Weaknesses. Available at:
+https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html (accessed 2 October 2026).
+Rath, A., Qi, W., Li, Y. and Wang, X. (2025) “NatGVD: Natural Adversarial Example Attack towards 
+Graph-based Vulnerability Detection”, arXiv preprint, arXiv:2510.04987v1. 
+https://doi.org/10.48550/arXiv.2510.04987
+UNSW (2026a) COMP3900/COMP9900 26T3 Project Proposal Assessment. Project Proposal 
+Specification, updated 27 September. Supplied course specification. Available at: 
+https://moodle.telt.unsw.edu.au/mod/page/view.php?id=9044314 (course access required).
+UNSW (2026b) Academic calendars, Term 3 2026. Available at: 
+https://www.unsw.edu.au/student/managing-your-studies/key-dates/academic-calendar (accessed 
+29 September 2026).
+Wang, L. and Jiang, J. (n.d.) Project 124 GraphAmplify: Robustness Testing for GNN-Based 
+Vulnerability Detection. Supplied UNSW project brief.
+Yamaguchi, F., Golde, N., Arp, D. and Rieck, K. (2014) "Modeling and Discovering Vulnerabilities 
+with Code Property Graphs", 2014 IEEE Symposium on Security and Privacy, pp. 590–604.
+https://doi.org/10.1109/SP.2014.44
+Zhou, Y., Liu, S., Siow, J., Du, X. and Liu, Y. (2019) “Devign: Effective Vulnerability Identification by 
+Learning Comprehensive Program Semantics via Graph Neural Networks”, Advances in Neural 
+Information Processing Systems, 32. Author preprint available at: https://arxiv.org/abs/1909.03496.
+The project brief and the client meeting jointly inform the scope. The local NatGVD copy contains 
+placeholder publisher metadata; this reference uses its verified arXiv version and publication year. 
+Research descriptions refer to the supplied papers rather than treating their benchmark outcomes 
+as GraphAmplify results.

@@ -1,0 +1,536 @@
+UNSW Course Outline
+COMP9900 Information Technology 
+Project - 2026
+Published on the 30 Aug 2026 
+General Course Information 
+Course Code : COMP9900 
+Year : 2026 
+Term : Term 3 
+Teaching Period : T3 
+Is a multi-term course? : No 
+Faculty : Faculty of Engineering 
+Academic Unit : School of Computer Science and Engineering 
+Delivery Mode : In Person 
+Delivery Format : Standard 
+Delivery Location : Kensington 
+Campus : Sydney 
+Study Level : Postgraduate 
+Units of Credit : 6 
+Useful Links
+Handbook Class Timetable
+Course Details & Outcomes 
+Course Description
+Welcome to the Information Technology/Computer Science Project Course, where theory meets 
+practice in a hands-on exploration of real-world projects. This course is designed to elevate your 
+programming skills by immersing you in the intricacies of coding, debugging, and optimizing 
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 1 of 17
+software solutions. As you apply your theoretical knowledge of information technology/
+computer science concepts, algorithms, and data structures, you will actively bridge the gap 
+between theoretical understanding and practical implementation. This course places a strong 
+emphasis on teamwork and effective collaboration. You will navigate the challenges of group 
+projects, learning to work seamlessly with peers, share responsibilities, and communicate ideas 
+effectively. Beyond coding and collaboration, the course offers a comprehensive exploration of 
+project management skills. From planning and scheduling to task prioritization, you will gain 
+insights into the entire project lifecycle, experiencing firsthand the evolution of a concept into a 
+completed solution. Furthermore, you will learn the art of crafting clear and concise project 
+reports, and the skills to deliver impactful presentations.
+You will work in teams of ideally five (5) members to define, implement and evaluate a real-world 
+project. Project teams meet weekly starting from Week 1 with project mentors to report on the 
+progress of the project. Assessment is based on a project proposal, progressive demonstrations 
+and retrospectives, a final project demonstration and report, and on the quality of the software 
+system itself. You will also get the chance to reflect on your own contributions and provide peer 
+assessments of your team members.
+Course Aims
+This course aims to help students enhance their programming skills by working on real-world 
+information technology/computer science projects. Students will gain hands-on experience in 
+coding, debugging, and optimizing software solutions. Students will apply their theoretical 
+knowledge of information technology/computer science concepts, algorithms, and data 
+structures to design and implement practical projects. They will bridge the gap between theory 
+and practice. Students will also learn to work effectively in teams, share responsibilities, and 
+communicate with other team members. This course also aims to teach students project 
+management skills, including planning, scheduling, and task prioritization. Students will 
+experience the entire project lifecycle, from concept to completion. Students will improve their 
+written and verbal communication skills, especially in the context of technical documentation. 
+They will learn to write clear and concise project reports and deliver presentations.
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 2 of 17
+Course Learning Outcomes
+Course Learning Outcomes
+CLO1 : Analyse a set of requirements, elaborate them, and produce a detailed specification.
+CLO2 : Design and develop a correct, efficient and robust software system from specification.
+CLO3 : Apply software development and software project management tools proficiently.
+CLO4 : Verify the correctness and robustness of software.
+CLO5 : Collaborate efficiently within a project team, assuming leadership responsibilities when 
+necessary.
+CLO6 : Optimise time management skills and make reasoned trade-offs over competing 
+demands.
+CLO7 : Articulate technical information clearly through both spoken and written 
+communication.
+Course Learning Outcomes Assessment Item
+CLO1 : Analyse a set of requirements, 
+elaborate them, and produce a detailed 
+specification.
+• Proposal
+• Final Project Deliverables
+CLO2 : Design and develop a correct, efficient 
+and robust software system from 
+specification.
+• Progressive Checkpoints
+• Final Project Deliverables
+CLO3 : Apply software development and 
+software project management tools 
+proficiently.
+• Proposal
+• Progressive Checkpoints
+• Final Project Deliverables
+CLO4 : Verify the correctness and robustness 
+of software.
+• Progressive Checkpoints
+• Final Project Deliverables
+CLO5 : Collaborate efficiently within a project 
+team, assuming leadership responsibilities 
+when necessary.
+• Proposal
+• Progressive Checkpoints
+• Participation & Peer Assessment
+• Final Project Deliverables
+CLO6 : Optimise time management skills and 
+make reasoned trade-offs over competing 
+demands.
+• Proposal
+• Progressive Checkpoints
+• Participation & Peer Assessment
+• Final Project Deliverables
+CLO7 : Articulate technical information clearly 
+through both spoken and written 
+communication.
+• Proposal
+• Progressive Checkpoints
+• Participation & Peer Assessment
+• Final Project Deliverables
+Learning and Teaching Technologies
+Moodle - Learning Management System | Echo 360 | Microsoft Teams
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 3 of 17
+Learning and Teaching in this course
+All resources are available and updated on Moodle
+Assessments 
+Assessment Structure
+Assessment Item Weight Relevant Dates
+Proposal
+Assessment Format: Group
+10% Due Date: Week 3 Saturday @ 9pm
+Progressive Checkpoints
+Assessment Format: Group
+15% Due Date: Demo A & Retro A: Week 5, 
+Demo B & Retro B: Week 8
+Participation & Peer Assessment
+Assessment Format: Individual
+20% Due Date: Week 3, Week 5, Week 8, and 
+Week 9
+Final Project Deliverables
+Assessment Format: Group
+55% Due Date: Week 10: 16 November - 22 
+November
+Assessment Details 
+Proposal 
+Assessment Overview
+Students identify, research, and analyse the problems given in an initial project description.
+They plan and specify a proposed solution to the identified problems, describe a product backlog 
+of functionality to be delivered for the end product, as well as an initial sprint backlog to describe 
+the functionality to be delivered in their first project iteration.
+Estimated report size: approx. 23 pages.
+Feedback will be given either in the lab sessions or online within 2 weeks.
+Course Learning Outcomes
+CLO1 : Analyse a set of requirements, elaborate them, and produce a detailed specification.
+CLO3 : Apply software development and software project management tools proficiently.
+CLO5 : Collaborate efficiently within a project team, assuming leadership responsibilities 
+when necessary.
+CLO6 : Optimise time management skills and make reasoned trade-offs over competing 
+demands.
+CLO7 : Articulate technical information clearly through both spoken and written 
+communication.
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 4 of 17
+Detailed Assessment Description
+Each group must meet with their client prior to submitting the proposal and discuss the project 
+scope, detailed requirements, access to resources (e.g., data, computing resources, software, 
+APIs), and reflect the required changes in their proposals. Students must also complete any 
+paperwork might be needed to work on the project (e.g., non-disclosure agreement (NDA), 
+student poll or agreement).
+Assignment submission Turnitin type
+This assignment is submitted through Turnitin and students do not see Turnitin similarity 
+reports.
+Assessment AI Mode
+Planning/Design Assistance
+You are permitted to use generative AI tools, software or services to generate initial ideas, 
+structures, or outlines. However, you must develop or edit those ideas to such a significant extent 
+that what is submitted is your own work, i.e., what is generated by the tool, software or service 
+should not be a part of your final submission. You should keep copies of your iterations to show 
+your Course Authority if there is any uncertainty about the originality of your work.
+If your Convenor has concerns that your answer contains passages of AI-generated text or media 
+that have not been sufficiently modified you may be asked to explain your work, but we recognise 
+that you are permitted to use AI generated text and media as a starting point and some traces 
+may remain. If you are unable to satisfactorily demonstrate your understanding of your 
+submission you may be referred to UNSW Conduct & Integrity Office for investigation for 
+academic misconduct and possible penalties.
+For more information on Generative AI and permitted use please see here.
+Progressive Checkpoints 
+Assessment Overview
+A number of in-class check points allow students to iteratively assess their project progress, and 
+work processes over the course of the term: through demonstrations/presentation of completed 
+work; and through the use of agile retrospectives to iteratively work on improving their skills and 
+strategies for working effectively in a team. The group mentor and the project stakeholder(s) 
+provide feedback on the project demonstration. The group mentor will provide feedback on the 
+retrospective check points. 
+Progressive Demo A 5%: In-lab group demonstration which should be recorded and submitted.
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 5 of 17
+Retrospective A 2.5%: short group report submission
+Progressive Demo B 5%: In-lab group demonstration which should be recorded and submitted. 
+Retrospective B 2.5%: short group report submission
+Estimated size for all (presentations + reports): approx. 26 pages.
+Course Learning Outcomes
+CLO2 : Design and develop a correct, efficient and robust software system from specification.
+CLO3 : Apply software development and software project management tools proficiently.
+CLO4 : Verify the correctness and robustness of software.
+CLO5 : Collaborate efficiently within a project team, assuming leadership responsibilities 
+when necessary.
+CLO6 : Optimise time management skills and make reasoned trade-offs over competing 
+demands.
+CLO7 : Articulate technical information clearly through both spoken and written 
+communication.
+Detailed Assessment Description
+Notes: each group should demo the completed work by these checkpoints to their stakeholder 
+(client) and collect and document feedback for future changes/improvements. The client 
+feedback (e.g., request for changes or improvements) should be addressed in by the group in the 
+subsequent Sprints, and documented and communicated with your client and tutor.
+Assessment AI Mode
+Planning/Design Assistance
+You are permitted to use generative AI tools, software or services to generate initial ideas, 
+structures, or outlines. However, you must develop or edit those ideas to such a significant extent 
+that what is submitted is your own work, i.e., what is generated by the tool, software or service 
+should not be a part of your final submission. You should keep copies of your iterations to show 
+your Course Authority if there is any uncertainty about the originality of your work.
+If your Convenor has concerns that your answer contains passages of AI-generated text or media 
+that have not been sufficiently modified you may be asked to explain your work, but we recognise 
+that you are permitted to use AI generated text and media as a starting point and some traces 
+may remain. If you are unable to satisfactorily demonstrate your understanding of your 
+submission you may be referred to UNSW Conduct & Integrity Office for investigation for 
+academic misconduct and possible penalties.
+For more information on Generative AI and permitted use please see here.
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 6 of 17
+Participation & Peer Assessment 
+Assessment Overview
+Each student is required to complete short tasks to learn and demonstrate understanding of 
+software engineering collaboration skills (10%). Additionally, students are evaluated based on 
+their team's overall development workflow, consistent use of required technology, and their 
+overall level of participation towards their team (10%). Each member’s contributions to the 
+project are evaluated both by the group mentor and the other members of the group. A rubric 
+determines how the member's participation is mapped into a mark.
+Estimated size (report): approx. 6 pages.
+Feedback will be given either in the lab sessions or online within 2 weeks.
+Course Learning Outcomes
+CLO5 : Collaborate efficiently within a project team, assuming leadership responsibilities 
+when necessary.
+CLO6 : Optimise time management skills and make reasoned trade-offs over competing 
+demands.
+CLO7 : Articulate technical information clearly through both spoken and written 
+communication.
+Detailed Assessment Description
+Note: this assessment will take into consideration individual contributions and group progress 
+through weekly oral presentation, demonstration, reflection and peer assessments. Each student 
+will need to concisely present and discuss their technical contributions (e.g., design & 
+development activities) to their mentor who will record them during the lab consultation time and 
+consider when assessing the individual contributions and peer assessments besides other 
+sources (e.g., GitHub/GitLab, Jira, and collaboration tools).
+Students should attempt to resolve any team dynamics and contribution issues among 
+themselves first. They should then report any issues to their mentor during the term and through 
+the peer evaluation assessments.
+Assessment AI Mode
+Planning/Design Assistance
+You are permitted to use generative AI tools, software or services to generate initial ideas, 
+structures, or outlines. However, you must develop or edit those ideas to such a significant extent 
+that what is submitted is your own work, i.e., what is generated by the tool, software or service 
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 7 of 17
+should not be a part of your final submission. You should keep copies of your iterations to show 
+your Course Authority if there is any uncertainty about the originality of your work.
+If your Convenor has concerns that your answer contains passages of AI-generated text or media 
+that have not been sufficiently modified you may be asked to explain your work, but we recognise 
+that you are permitted to use AI generated text and media as a starting point and some traces 
+may remain. If you are unable to satisfactorily demonstrate your understanding of your 
+submission you may be referred to UNSW Conduct & Integrity Office for investigation for 
+academic misconduct and possible penalties.
+For more information on Generative AI and permitted use please see here.
+Final Project Deliverables 
+Assessment Overview
+This assessment includes: 
+(1) a final presentation/demonstration of the completed software worth 20%, each team member 
+is required to speak, marks and feedback are provided via a rubric attached to the final 
+presentation feedback in the Learning Management System,
+(2) a report which documents the requirements, the progress, and strategies used during 
+development, and the final product description worth 15%, marks and feedback are provided via 
+a rubric attached to the report submission link in the Learning Management System, and
+(3) the project’s source code to assess the scale and technical depth, as well as the quality, 
+completeness and correctness of the end product worth 20%, marks and feedback are awarded 
+via a rubric attached to the source code submission link in the Learning Management System.
+Individual contributions to final assessments:
+1. Final presentation/demo: each student should be presenting the main technical work (user 
+stories) they were responsible. Each team should also demo their final software/application to 
+their client. The clients will provide feedback on the software/application which will be taken into 
+consideration by the tutor in the final demo/presentation assessment.
+2. Project report: all team members should contribute and revise the document to ensure fair 
+contributions and transparency among team members.
+3. Source code quality: each student should be responsible for implementing set of 
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 8 of 17
+functionalities (user stories) during the project. This should be documented in Jira (throughout 
+the Sprints) and in the code with inline comments with information including user story (or 
+issue), name of the team member who implement, team member who reviewed the code if 
+needed, and any useful information.
+Estimated size (report + presentation): approx. 50 pages.
+Course Learning Outcomes
+CLO1 : Analyse a set of requirements, elaborate them, and produce a detailed specification.
+CLO2 : Design and develop a correct, efficient and robust software system from specification.
+CLO3 : Apply software development and software project management tools proficiently.
+CLO4 : Verify the correctness and robustness of software.
+CLO5 : Collaborate efficiently within a project team, assuming leadership responsibilities 
+when necessary.
+CLO6 : Optimise time management skills and make reasoned trade-offs over competing 
+demands.
+CLO7 : Articulate technical information clearly through both spoken and written 
+communication.
+Detailed Assessment Description
+Additional notes: 
+1. Final presentation/demo: each student should be presenting the main technical work (user 
+stories) they were responsible. Each team should also demo their final software/application to 
+their client. The clients will provide feedback on the software/application which will be taken into 
+consideration by the tutor in the final demo/presentation assessment.   
+2. Project report: all team members should contribute and revise the document to ensure faire 
+contributions and transparencey among team members. All teams should include the details of 
+the project documentation and handover to their clients.
+3. Source code quality: each student should be responsible for implementing set of 
+functionalities (user stories) during the project. This should be documented in Jira (throughout 
+the Sprints) and in the code with inline comments with information including user story (or 
+issue), name of the team member who implement, team member who reviewed the code if 
+needed, and any useful information. 
+All groups must conduct the final client demonstration live, sign the student deed poll and any 
+other required agreements, and hand over all necessary project documentation to their client to 
+successfully complete the course.
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 9 of 17
+Assignment submission Turnitin type
+This assignment is submitted through Turnitin and students do not see Turnitin similarity 
+reports.
+Assessment AI Mode
+Planning/Design Assistance
+You are permitted to use generative AI tools, software or services to generate initial ideas, 
+structures, or outlines. However, you must develop or edit those ideas to such a significant extent 
+that what is submitted is your own work, i.e., what is generated by the tool, software or service 
+should not be a part of your final submission. You should keep copies of your iterations to show 
+your Course Authority if there is any uncertainty about the originality of your work.
+If your Convenor has concerns that your answer contains passages of AI-generated text or media 
+that have not been sufficiently modified you may be asked to explain your work, but we recognise 
+that you are permitted to use AI generated text and media as a starting point and some traces 
+may remain. If you are unable to satisfactorily demonstrate your understanding of your 
+submission you may be referred to UNSW Conduct & Integrity Office for investigation for 
+academic misconduct and possible penalties.
+For more information on Generative AI and permitted use please see here.
+General Assessment Information 
+Grading Basis
+Standard UNSW Grades
+Course Schedule 
+Attendance Requirements
+Students are strongly encouraged to attend all classes and review lecture recordings.
+General Schedule Information
+General schedule information 
+The following table outlines a provisional schedule for this course. The contents of the lectures 
+are described roughly and are subject to adjustments.
+The most up-to-date course schedule will be available on the course's learning management 
+platform. 
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 10 of 17
+_______________________________________________________________________________________
+Week  Lectures                                                                              Labs                                                          
+    
+_______________________________________________________________________________________
+1         Course Introduction, Projects, Working in Groups         Group formation, project selection, 
+mentorship
+_______________________________________________________________________________________
+2         Agile Software Development, Scrum Method                Project work, progress check with 
+mentors                                     
+           Project work                                                                         progress report
+_______________________________________________________________________________________
+3         Software Design, UI Design Principles, GitHub,          Project work, progress check with 
+mentors                                 
+            Projects work - Proposal                                               project proposal
+_______________________________________________________________________________________
+4         Agile Software Project Management                          Project work, progress check with 
+mentors                         
+           Projects work - Demo A, Retrospective A                  Demo A, Retrospective A
+_______________________________________________________________________________________
+5         Project work consultation                                            Project work, progress check with 
+mentors                                                
+           Progressive Demo A, Retrospective A                      Progressive Demo A, Retrospective A        
+            
+_______________________________________________________________________________________
+6         Flexibility Week                                                                     ---                                                              
+    
+_______________________________________________________________________________________
+7         Project work consultation                                           Project work, progress check with 
+mentors                        
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 11 of 17
+           Progressive Demo B, Retrospective B                       Progressive Demo B, Retrospective B 
+_______________________________________________________________________________________
+8         Project work consultation                                            Project work, progress check with 
+mentors                                               
+           Progressive Demo B, Retrospective B                        Progressive Demo B, Retrospective B         
+            
+_______________________________________________________________________________________
+9         Project work consultation                                             Project work, progress check with 
+mentors                             
+           Final Project Demo, Project handover                         Final Project Demo     
+_______________________________________________________________________________________
+10       Project work consultation                                             Project Final Demos                                    
+    
+          Final Demos, project handover                                    Final Demos, project handover                   
+                                                                                                                         
+Course Resources 
+Prescribed Resources
+All resources are available and updated on Moodle
+Course Evaluation and Development
+This course is evaluated each session using the myExperience system.
+Based on feedback from previous terms, and internal and industry reviews, the course has been 
+going through a number of improvements.
+Real-world projects will be offered by clients (e.g., academics and industry professionals) so 
+students can be exposed to project experiences similar to real-world projects. Students will 
+work and interact with their project client as well as their mentors.
+Student's weekly work and tasks will be focused on the relevant project work and alignment 
+with the assessments through mentorship and informal feedback which will be provided by 
+mentors. The mentoring will be specific to each group and considering the work involved in 
+the project.
+Students will receive feedback from their projet clients besides the ongoing feedback from 
+their mentors in the weekly labs as well as assessments. 
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 12 of 17
+All assessment specifications and marking criteria have been reviewed to better reflect the 
+nature of the projects, individual and group work. More checkpoints and guidelines are 
+provided to support the students.
+All materials are being reviewed and updated to cover related topics. Guidelines and 
+additional resources are provided to support student's learning. 
+Students are always welcome to provide feedback at any point in the term on their experience by 
+emailing the course account or their mentor, or completing a feedback form the course learning 
+management platform.
+Staff Details 
+Position Name Email Location Phone Availability Equitable Learning 
+Services Contact
+Primary 
+Contact
+Administrator COMP3900 Cou
+rse Admin
+No No
+Convenor Rachid Hamad
+i
+Yes Yes
+Administrator Louis Nguyen Yes No
+Peter Tran Yes No
+Other Useful Information 
+Academic Information 
+I. Special consideration and supplementary assessment
+If you have experienced an illness or misadventure beyond your control that will interfere with 
+your assessment performance, you are eligible to apply for Special Consideration prior to, or 
+within 3 working days of, submitting an assessment or sitting an exam.
+Please note that UNSW has a Fit to Sit rule, which means that if you sit an exam, you are 
+declaring yourself fit enough to do so and cannot later apply for Special Consideration.
+For details of applying for Special Consideration and conditions for the award of supplementary 
+assessment, please see the information on UNSW’s Special Consideration page.
+II. Administrative matters and links
+All students are expected to read and be familiar with UNSW guidelines and polices. In particular, 
+students should be familiar with the following:
+Attendance
+UNSW Email Address
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 13 of 17
+Special Consideration
+Exams
+Approved Calculators
+Academic Honesty and Plagiarism
+Equitable Learning Services
+III. Equity and diversity
+Those students who have a disability that requires some adjustment in their teaching or learning 
+environment are encouraged to discuss their study needs with the course convener prior to, or at 
+the commencement of, their course, or with the Equity Officer (Disability) in the Equitable 
+Learning Services. Issues to be discussed may include access to materials, signers or note￾takers, the provision of services and additional exam and assessment arrangements. Early 
+notification is essential to enable any necessary adjustments to be made.
+IV. Professional Outcomes and Program Design
+Students are able to review the relevant professional outcomes and program designs for their 
+streams by going to the following link: https://www.unsw.edu.au/engineering/student-life/
+student-resources/program-design.
+Note: This course outline sets out the description of classes at the date the Course Outline is 
+published. The nature of classes may change during the Term after the Course Outline is published.  
+Moodle or your primary learning management system (LMS) should be consulted for the up-to-date 
+class descriptions.  If there is any inconsistency in the description of activities between the 
+University timetable and the Course Outline/Moodle/LMS, the description in the Course Outline/
+Moodle/LMS applies.
+Academic Honesty and Plagarism 
+UNSW has an ongoing commitment to fostering a culture of learning informed by academic 
+integrity. All UNSW students have a responsibility to adhere to this principle of academic 
+integrity. Plagiarism undermines academic integrity and is not tolerated at UNSW. Plagiarism at 
+UNSW is defined as using the words or ideas of others and passing them off as your own.
+Plagiarism is a type of intellectual theft. It can take many forms, from deliberate cheating to 
+accidentally copying from a source without acknowledgement. UNSW has produced a website 
+with a wealth of resources to support students to understand and avoid plagiarism, visit: 
+student.unsw.edu.au/plagiarism. The Learning Centre assists students with understanding 
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 14 of 17
+academic integrity and how not to plagiarise. They also hold workshops and can help students 
+one-on-one.
+You are also reminded that careful time management is an important part of study and one of 
+the identified causes of plagiarism is poor time management. Students should allow sufficient 
+time for research, drafting and the proper referencing of sources in preparing all assessment 
+tasks.
+Repeated plagiarism (even in first year), plagiarism after first year, or serious instances, may also 
+be investigated under the Student Misconduct Procedures. The penalties under the procedures 
+can include a reduction in marks, failing a course or for the most serious matters (like plagiarism 
+in an honours thesis or contract cheating) even suspension from the university. The Student 
+Misconduct Procedures are available here:
+www.gs.unsw.edu.au/policy/documents/studentmisconductprocedures.pdf
+Submission of Assessment Tasks 
+Work submitted late without an approved extension by the course coordinator or delegated 
+authority is subject to a late penalty of five percent (5%) for that assessment item.
+The late penalty is applied per calendar day (including weekends and public holidays) that the 
+assessment is overdue. There is no pro-rata of the late penalty for submissions made part way 
+through a day. This is for all assessments where a penalty applies.
+Work submitted after five days (120 hours) will not be accepted and a mark of zero will be 
+awarded for that assessment item.
+For some assessment items, a late penalty may not be appropriate. These will be clearly 
+indicated in the course outline, and such assessments will receive a mark of zero if not 
+completed by the specified date. Examples include:
+Weekly online tests or laboratory work worth a small proportion of the subject mark;
+Exams, peer feedback and team evaluation surveys;
+Online quizzes where answers are released to students on completion;
+Professional assessment tasks, where the intention is to create an authentic assessment that 
+has an absolute submission date; and,
+Pass/Fail assessment tasks.
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 15 of 17
+Faculty-specific Information 
+Engineering Student Support Services – The Nucleus - enrolment, progression checks, clash 
+requests, course issues or program-related queries 
+Engineering Professional Practice – (previously known as Industrial Training) 
+UNSW Study Abroad – study abroad student enquiries (for inbound students) 
+UNSW Exchange – student exchange enquiries (for inbound students) 
+UNSW Future Students – potential student enquiries e.g. admissions, fees, programs, credit 
+transfer 
+Phone 
+(+61 2) 9385 8500 – Nucleus Student Hub 
+School Contact Information 
+CSE Help! - on the Ground Floor of K17
+For assistance with coursework assessments. 
+The Nucleus Student Hub - https://nucleus.unsw.edu.au/en/contact-us
+Course enrolment queries.
+Grievance Officer - [redacted]
+If the course convenor gives an inadequate response to a query or when the courses 
+convenor does not respond to a query about assessment. 
+Student Reps - [redacted]
+If some aspect of a course needs urgent improvement. (e.g. Nobody responding to forum 
+queries, cannot understand the lecturer)
+You should never contact any of the following people directly:
+- Vice Chancellor
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 16 of 17
+- Pro-vice Chancellor Education (PVCE)
+- Head of School
+- CSE administrative staff
+- CSE teaching support staff
+They will simply bounce the email to one of the above, thereby creating an unnecessary level of 
+indirection and a delay in the response.
+COMP9900 Information Technology Project - 2026 Printed: 13/9/2026 | 17 of 17

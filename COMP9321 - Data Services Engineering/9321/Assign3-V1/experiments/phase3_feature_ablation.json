@@ -1,0 +1,118 @@
+[
+  {
+    "name": "baseline_hgb_reg",
+    "task": "regression",
+    "features": "phase2",
+    "fit_seconds": 0.821,
+    "predict_seconds": 0.061,
+    "feature_count": 120,
+    "warnings": [],
+    "rmsle": 2.05087,
+    "mae": 20500761.43
+  },
+  {
+    "name": "hgb_reg_baseparams_extended",
+    "task": "regression",
+    "features": "extended",
+    "fit_seconds": 1.077,
+    "predict_seconds": 0.103,
+    "feature_count": 186,
+    "warnings": [],
+    "rmsle": 2.05306,
+    "mae": 20833111.5
+  },
+  {
+    "name": "baseline_hgb_cls",
+    "task": "classification",
+    "features": "phase2",
+    "fit_seconds": 0.843,
+    "predict_seconds": 0.058,
+    "feature_count": 119,
+    "warnings": [],
+    "macro_f1": 0.69119,
+    "per_class": {
+      "Low": {
+        "precision": 0.49631,
+        "recall": 0.7594,
+        "f1": 0.6003,
+        "support": 266
+      },
+      "Medium": {
+        "precision": 0.95631,
+        "recall": 0.84278,
+        "f1": 0.89596,
+        "support": 1870
+      },
+      "High": {
+        "precision": 0.45161,
+        "recall": 0.8,
+        "f1": 0.57732,
+        "support": 105
+      }
+    },
+    "confusion_matrix": [
+      [
+        202,
+        56,
+        8
+      ],
+      [
+        200,
+        1576,
+        94
+      ],
+      [
+        5,
+        16,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "hgb_cls_baseparams_extended",
+    "task": "classification",
+    "features": "extended",
+    "fit_seconds": 1.25,
+    "predict_seconds": 0.108,
+    "feature_count": 185,
+    "warnings": [],
+    "macro_f1": 0.69036,
+    "per_class": {
+      "Low": {
+        "precision": 0.47877,
+        "recall": 0.76316,
+        "f1": 0.58841,
+        "support": 266
+      },
+      "Medium": {
+        "precision": 0.95671,
+        "recall": 0.83904,
+        "f1": 0.89402,
+        "support": 1870
+      },
+      "High": {
+        "precision": 0.46893,
+        "recall": 0.79048,
+        "f1": 0.58865,
+        "support": 105
+      }
+    },
+    "confusion_matrix": [
+      [
+        203,
+        54,
+        9
+      ],
+      [
+        216,
+        1569,
+        85
+      ],
+      [
+        5,
+        17,
+        83
+      ]
+    ]
+  }
+]

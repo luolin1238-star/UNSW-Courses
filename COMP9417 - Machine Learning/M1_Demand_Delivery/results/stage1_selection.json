@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "selection_period": {
+    "training_target_market_days": "2010-01-02 through 2013-12-31",
+    "validation_target_market_days": "2014-01-01 through 2014-12-31",
+    "selection_metric": "2014 MAPE; MAE tie-break",
+    "latest_market_day_used_for_refit": "2014-12-31"
+  },
+  "selected_demand_model": "lightgbm_frozen_2010_2014",
+  "engineered_temperature_features_excluded_from_selected_lightgbm": [
+    "syd_temp_squared",
+    "syd_cooling_degrees_25",
+    "syd_heating_degrees_18",
+    "syd_temp_t_minus_d_same_period"
+  ],
+  "official_2014_baselines": {
+    "yesterday": {
+      "mape_percent": 4.934955172705048,
+      "mae_mw": 394.4223738584475
+    },
+    "last_week": {
+      "mape_percent": 4.9339058465640555,
+      "mae_mw": 401.2560936073059
+    }
+  },
+  "models": {
+    "ridge_frozen_2010_2014": {
+      "algorithm": "Ridge",
+      "feature_set": "full feature set",
+      "number_of_features": 34,
+      "feature_names": [
+        "nsw_demand_d_same_period",
+        "nsw_demand_d_minus_1_same_period",
+        "nsw_demand_d_minus_6_same_period",
+        "nsw_demand_same_period_mean_7d",
+        "nsw_demand_same_period_mean_28d",
+        "nsw_demand_d_mean",
+        "nsw_demand_d_max",
+        "nsw_demand_d_last_period",
+        "syd_temp",
+        "syd_rh",
+        "syd_cloud",
+        "syd_solar",
+        "mel_temp",
+        "mel_rh",
+        "mel_cloud",
+        "mel_solar",
+        "bne_temp",
+        "bne_rh",
+        "bne_cloud",
+        "bne_solar",
+        "target_halfhour",
+        "day_of_week",
+        "is_weekend",
+        "halfhour_sin",
+        "halfhour_cos",
+        "day_of_year_sin",
+        "day_of_year_cos",
+        "is_nsw_public_holiday",
+        "vic_demand_d_same_period",
+        "qld_demand_d_same_period",
+        "syd_temp_squared",
+        "syd_cooling_degrees_25",
+        "syd_heating_degrees_18",
+        "syd_temp_t_minus_d_same_period"
+      ],
+      "hyperparameters": {
+        "alpha": 100.0,
+        "preprocessing": "StandardScaler"
+      },
+      "training": {
+        "first_target_market_day": "2010-01-02",
+        "last_target_market_day": "2014-12-31",
+        "half_hour_rows": 87600
+      },
+      "validation_2014_before_refit": {
+        "mape_percent": 3.3131613333892656,
+        "mae_mw": 258.57624705348337
+      },
+      "artifact": {
+        "path": "artifacts/stage1_demand/ridge_frozen_2010_2014.joblib",
+        "file_size_bytes": 2993,
+        "load_time_seconds": 0.001828
+      }
+    },
+    "lightgbm_frozen_2010_2014": {
+      "algorithm": "LGBMRegressor",
+      "feature_set": "lag + weather + calendar + interstate",
+      "number_of_features": 30,
+      "feature_names": [
+        "nsw_demand_d_same_period",
+        "nsw_demand_d_minus_1_same_period",
+        "nsw_demand_d_minus_6_same_period",
+        "nsw_demand_same_period_mean_7d",
+        "nsw_demand_same_period_mean_28d",
+        "nsw_demand_d_mean",
+        "nsw_demand_d_max",
+        "nsw_demand_d_last_period",
+        "syd_temp",
+        "syd_rh",
+        "syd_cloud",
+        "syd_solar",
+        "mel_temp",
+        "mel_rh",
+        "mel_cloud",
+        "mel_solar",
+        "bne_temp",
+        "bne_rh",
+        "bne_cloud",
+        "bne_solar",
+        "target_halfhour",
+        "day_of_week",
+        "is_weekend",
+        "halfhour_sin",
+        "halfhour_cos",
+        "day_of_year_sin",
+        "day_of_year_cos",
+        "is_nsw_public_holiday",
+        "vic_demand_d_same_period",
+        "qld_demand_d_same_period"
+      ],
+      "hyperparameters": {
+        "n_estimators": 600,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "max_depth": 8,
+        "min_child_samples": 30,
+        "random_state": 9417,
+        "n_jobs": 2
+      },
+      "training": {
+        "first_target_market_day": "2010-01-02",
+        "last_target_market_day": "2014-12-31",
+        "half_hour_rows": 87600
+      },
+      "validation_2014_before_refit": {
+        "mape_percent": 1.9989471848826843,
+        "mae_mw": 160.62524046338245
+      },
+      "artifact": {
+        "path": "artifacts/stage1_demand/lightgbm_frozen_2010_2014.joblib",
+        "file_size_bytes": 1739042,
+        "load_time_seconds": 0.014713
+      }
+    },
+    "lightgbm_selected_2010_2013": {
+      "algorithm": "LGBMRegressor",
+      "feature_set": "lag + weather + calendar + interstate",
+      "number_of_features": 30,
+      "feature_names": [
+        "nsw_demand_d_same_period",
+        "nsw_demand_d_minus_1_same_period",
+        "nsw_demand_d_minus_6_same_period",
+        "nsw_demand_same_period_mean_7d",
+        "nsw_demand_same_period_mean_28d",
+        "nsw_demand_d_mean",
+        "nsw_demand_d_max",
+        "nsw_demand_d_last_period",
+        "syd_temp",
+        "syd_rh",
+        "syd_cloud",
+        "syd_solar",
+        "mel_temp",
+        "mel_rh",
+        "mel_cloud",
+        "mel_solar",
+        "bne_temp",
+        "bne_rh",
+        "bne_cloud",
+        "bne_solar",
+        "target_halfhour",
+        "day_of_week",
+        "is_weekend",
+        "halfhour_sin",
+        "halfhour_cos",
+        "day_of_year_sin",
+        "day_of_year_cos",
+        "is_nsw_public_holiday",
+        "vic_demand_d_same_period",
+        "qld_demand_d_same_period"
+      ],
+      "hyperparameters": {
+        "n_estimators": 600,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "max_depth": 8,
+        "min_child_samples": 30,
+        "random_state": 9417,
+        "n_jobs": 2
+      },
+      "training": {
+        "first_target_market_day": "2010-01-02",
+        "last_target_market_day": "2013-12-31",
+        "half_hour_rows": 70080
+      },
+      "validation_2014_before_refit": {
+        "mape_percent": 1.9989471848826843,
+        "mae_mw": 160.62524046338245
+      },
+      "artifact": {
+        "path": "artifacts/stage1_demand/lightgbm_selected_2010_2013.joblib",
+        "file_size_bytes": 1723290,
+        "load_time_seconds": 0.014284
+      }
+    }
+  },
+  "load_time_method": "joblib.load in the training process, imports already loaded",
+  "environment_versions": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0",
+    "holidays": "0.107"
+  }
+}

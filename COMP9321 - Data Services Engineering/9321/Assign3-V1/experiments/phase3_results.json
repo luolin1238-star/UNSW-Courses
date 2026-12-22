@@ -1,0 +1,665 @@
+{
+  "random_state": 42,
+  "secondary_partition_seed": 2026,
+  "partition_sizes": {
+    "regression": {
+      "development": 11202,
+      "fit": 8961,
+      "tune": 2241,
+      "holdout_a": 2401,
+      "holdout_b": 2401
+    },
+    "classification": {
+      "development": 11202,
+      "fit": 8961,
+      "tune": 2241,
+      "holdout_a": 2401,
+      "holdout_b": 2401
+    }
+  },
+  "tune_runs": [
+    {
+      "name": "baseline_hgb_reg",
+      "task": "regression",
+      "features": "phase2",
+      "fit_seconds": 0.798,
+      "predict_seconds": 0.054,
+      "feature_count": 120,
+      "warnings": [],
+      "rmsle": 2.05087,
+      "mae": 20500761.43
+    },
+    {
+      "name": "hgb_reg_extended_1",
+      "task": "regression",
+      "features": "extended",
+      "fit_seconds": 1.391,
+      "predict_seconds": 0.109,
+      "feature_count": 186,
+      "warnings": [],
+      "rmsle": 2.03971,
+      "mae": 19815277.12
+    },
+    {
+      "name": "hgb_reg_extended_2",
+      "task": "regression",
+      "features": "extended",
+      "fit_seconds": 1.28,
+      "predict_seconds": 0.116,
+      "feature_count": 186,
+      "warnings": [],
+      "rmsle": 2.05214,
+      "mae": 20789652.97
+    },
+    {
+      "name": "lightgbm_reg_1",
+      "task": "regression",
+      "features": "extended",
+      "fit_seconds": 0.631,
+      "predict_seconds": 0.105,
+      "feature_count": 186,
+      "warnings": [
+        "X does not have valid feature names, but LGBMRegressor was fitted with feature names"
+      ],
+      "rmsle": 2.00099,
+      "mae": 19099374.95
+    },
+    {
+      "name": "lightgbm_reg_2",
+      "task": "regression",
+      "features": "extended",
+      "fit_seconds": 0.556,
+      "predict_seconds": 0.104,
+      "feature_count": 186,
+      "warnings": [
+        "X does not have valid feature names, but LGBMRegressor was fitted with feature names"
+      ],
+      "rmsle": 2.02333,
+      "mae": 19932997.25
+    },
+    {
+      "name": "catboost_reg_1",
+      "task": "regression",
+      "features": "extended",
+      "fit_seconds": 1.831,
+      "predict_seconds": 0.099,
+      "feature_count": 186,
+      "warnings": [],
+      "rmsle": 2.0011,
+      "mae": 20254438.19
+    },
+    {
+      "name": "catboost_reg_2",
+      "task": "regression",
+      "features": "extended",
+      "fit_seconds": 1.617,
+      "predict_seconds": 0.097,
+      "feature_count": 186,
+      "warnings": [],
+      "rmsle": 2.01115,
+      "mae": 20233148.83
+    },
+    {
+      "name": "baseline_hgb_cls",
+      "task": "classification",
+      "features": "phase2",
+      "fit_seconds": 0.789,
+      "predict_seconds": 0.063,
+      "feature_count": 119,
+      "warnings": [],
+      "macro_f1": 0.69119,
+      "per_class": {
+        "Low": {
+          "precision": 0.49631,
+          "recall": 0.7594,
+          "f1": 0.6003,
+          "support": 266
+        },
+        "Medium": {
+          "precision": 0.95631,
+          "recall": 0.84278,
+          "f1": 0.89596,
+          "support": 1870
+        },
+        "High": {
+          "precision": 0.45161,
+          "recall": 0.8,
+          "f1": 0.57732,
+          "support": 105
+        }
+      },
+      "confusion_matrix": [
+        [
+          202,
+          56,
+          8
+        ],
+        [
+          200,
+          1576,
+          94
+        ],
+        [
+          5,
+          16,
+          84
+        ]
+      ]
+    },
+    {
+      "name": "hgb_cls_extended_1",
+      "task": "classification",
+      "features": "extended",
+      "fit_seconds": 1.268,
+      "predict_seconds": 0.114,
+      "feature_count": 185,
+      "warnings": [],
+      "macro_f1": 0.67739,
+      "per_class": {
+        "Low": {
+          "precision": 0.45618,
+          "recall": 0.76316,
+          "f1": 0.57103,
+          "support": 266
+        },
+        "Medium": {
+          "precision": 0.95758,
+          "recall": 0.82086,
+          "f1": 0.88396,
+          "support": 1870
+        },
+        "High": {
+          "precision": 0.4456,
+          "recall": 0.81905,
+          "f1": 0.57718,
+          "support": 105
+        }
+      },
+      "confusion_matrix": [
+        [
+          203,
+          54,
+          9
+        ],
+        [
+          237,
+          1535,
+          98
+        ],
+        [
+          5,
+          14,
+          86
+        ]
+      ]
+    },
+    {
+      "name": "hgb_cls_extended_2",
+      "task": "classification",
+      "features": "extended",
+      "fit_seconds": 1.983,
+      "predict_seconds": 0.126,
+      "feature_count": 185,
+      "warnings": [],
+      "macro_f1": 0.71992,
+      "per_class": {
+        "Low": {
+          "precision": 0.73514,
+          "recall": 0.51128,
+          "f1": 0.6031,
+          "support": 266
+        },
+        "Medium": {
+          "precision": 0.90868,
+          "recall": 0.96845,
+          "f1": 0.93761,
+          "support": 1870
+        },
+        "High": {
+          "precision": 0.8254,
+          "recall": 0.49524,
+          "f1": 0.61905,
+          "support": 105
+        }
+      },
+      "confusion_matrix": [
+        [
+          136,
+          130,
+          0
+        ],
+        [
+          48,
+          1811,
+          11
+        ],
+        [
+          1,
+          52,
+          52
+        ]
+      ]
+    },
+    {
+      "name": "lightgbm_cls_1",
+      "task": "classification",
+      "features": "extended",
+      "fit_seconds": 0.79,
+      "predict_seconds": 0.149,
+      "feature_count": 185,
+      "warnings": [
+        "X does not have valid feature names, but LGBMClassifier was fitted with feature names"
+      ],
+      "macro_f1": 0.7129,
+      "per_class": {
+        "Low": {
+          "precision": 0.50739,
+          "recall": 0.77444,
+          "f1": 0.6131,
+          "support": 266
+        },
+        "Medium": {
+          "precision": 0.95357,
+          "recall": 0.85668,
+          "f1": 0.90254,
+          "support": 1870
+        },
+        "High": {
+          "precision": 0.52258,
+          "recall": 0.77143,
+          "f1": 0.62308,
+          "support": 105
+        }
+      },
+      "confusion_matrix": [
+        [
+          206,
+          58,
+          2
+        ],
+        [
+          196,
+          1602,
+          72
+        ],
+        [
+          4,
+          20,
+          81
+        ]
+      ]
+    },
+    {
+      "name": "lightgbm_cls_2",
+      "task": "classification",
+      "features": "extended",
+      "fit_seconds": 1.329,
+      "predict_seconds": 0.148,
+      "feature_count": 185,
+      "warnings": [
+        "X does not have valid feature names, but LGBMClassifier was fitted with feature names"
+      ],
+      "macro_f1": 0.73047,
+      "per_class": {
+        "Low": {
+          "precision": 0.71658,
+          "recall": 0.50376,
+          "f1": 0.59161,
+          "support": 266
+        },
+        "Medium": {
+          "precision": 0.90941,
+          "recall": 0.96631,
+          "f1": 0.937,
+          "support": 1870
+        },
+        "High": {
+          "precision": 0.85075,
+          "recall": 0.54286,
+          "f1": 0.66279,
+          "support": 105
+        }
+      },
+      "confusion_matrix": [
+        [
+          134,
+          132,
+          0
+        ],
+        [
+          53,
+          1807,
+          10
+        ],
+        [
+          0,
+          48,
+          57
+        ]
+      ]
+    },
+    {
+      "name": "catboost_cls_1",
+      "task": "classification",
+      "features": "extended",
+      "fit_seconds": 3.309,
+      "predict_seconds": 0.103,
+      "feature_count": 185,
+      "warnings": [],
+      "macro_f1": 0.67248,
+      "per_class": {
+        "Low": {
+          "precision": 0.45339,
+          "recall": 0.80451,
+          "f1": 0.57995,
+          "support": 266
+        },
+        "Medium": {
+          "precision": 0.96389,
+          "recall": 0.79947,
+          "f1": 0.87401,
+          "support": 1870
+        },
+        "High": {
+          "precision": 0.41743,
+          "recall": 0.86667,
+          "f1": 0.56347,
+          "support": 105
+        }
+      },
+      "confusion_matrix": [
+        [
+          214,
+          46,
+          6
+        ],
+        [
+          254,
+          1495,
+          121
+        ],
+        [
+          4,
+          10,
+          91
+        ]
+      ]
+    }
+  ],
+  "selected_regression": "lightgbm_reg_1",
+  "selected_classification": "lightgbm_cls_2",
+  "selected_classification_threshold": {
+    "low": 1.1,
+    "high": 1.25,
+    "macro_f1": 0.73629
+  },
+  "holdouts": [
+    {
+      "name": "baseline_hgb_reg",
+      "task": "regression",
+      "holdout": "A",
+      "holdout_rows": 2401,
+      "fit_seconds": 0.832,
+      "predict_seconds": 0.062,
+      "multipliers": [
+        1.0,
+        1.0
+      ],
+      "rmsle": 1.90246,
+      "mae": 18944114.47
+    },
+    {
+      "name": "baseline_hgb_reg",
+      "task": "regression",
+      "holdout": "B",
+      "holdout_rows": 2401,
+      "fit_seconds": 0.832,
+      "predict_seconds": 0.067,
+      "multipliers": [
+        1.0,
+        1.0
+      ],
+      "rmsle": 2.00406,
+      "mae": 18434501.06
+    },
+    {
+      "name": "lightgbm_reg_1",
+      "task": "regression",
+      "holdout": "A",
+      "holdout_rows": 2401,
+      "fit_seconds": 0.751,
+      "predict_seconds": 0.121,
+      "multipliers": [
+        1.0,
+        1.0
+      ],
+      "rmsle": 1.88099,
+      "mae": 18593113.13
+    },
+    {
+      "name": "lightgbm_reg_1",
+      "task": "regression",
+      "holdout": "B",
+      "holdout_rows": 2401,
+      "fit_seconds": 0.751,
+      "predict_seconds": 0.129,
+      "multipliers": [
+        1.0,
+        1.0
+      ],
+      "rmsle": 1.98056,
+      "mae": 18188218.36
+    },
+    {
+      "name": "baseline_hgb_cls",
+      "task": "classification",
+      "holdout": "A",
+      "holdout_rows": 2401,
+      "fit_seconds": 0.867,
+      "predict_seconds": 0.063,
+      "multipliers": [
+        1.0,
+        1.0
+      ],
+      "macro_f1": 0.67091,
+      "per_class": {
+        "Low": {
+          "precision": 0.45455,
+          "recall": 0.78671,
+          "f1": 0.57618,
+          "support": 286
+        },
+        "Medium": {
+          "precision": 0.9645,
+          "recall": 0.8003,
+          "f1": 0.87476,
+          "support": 2003
+        },
+        "High": {
+          "precision": 0.40984,
+          "recall": 0.89286,
+          "f1": 0.5618,
+          "support": 112
+        }
+      },
+      "confusion_matrix": [
+        [
+          225,
+          50,
+          11
+        ],
+        [
+          267,
+          1603,
+          133
+        ],
+        [
+          3,
+          9,
+          100
+        ]
+      ]
+    },
+    {
+      "name": "baseline_hgb_cls",
+      "task": "classification",
+      "holdout": "B",
+      "holdout_rows": 2401,
+      "fit_seconds": 0.867,
+      "predict_seconds": 0.061,
+      "multipliers": [
+        1.0,
+        1.0
+      ],
+      "macro_f1": 0.66422,
+      "per_class": {
+        "Low": {
+          "precision": 0.45825,
+          "recall": 0.82807,
+          "f1": 0.59,
+          "support": 285
+        },
+        "Medium": {
+          "precision": 0.9627,
+          "recall": 0.7984,
+          "f1": 0.87289,
+          "support": 2004
+        },
+        "High": {
+          "precision": 0.39732,
+          "recall": 0.79464,
+          "f1": 0.52976,
+          "support": 112
+        }
+      },
+      "confusion_matrix": [
+        [
+          236,
+          45,
+          4
+        ],
+        [
+          273,
+          1600,
+          131
+        ],
+        [
+          6,
+          17,
+          89
+        ]
+      ]
+    },
+    {
+      "name": "lightgbm_cls_2",
+      "task": "classification",
+      "holdout": "A",
+      "holdout_rows": 2401,
+      "fit_seconds": 1.613,
+      "predict_seconds": 0.155,
+      "multipliers": [
+        1.1,
+        1.25
+      ],
+      "macro_f1": 0.72315,
+      "per_class": {
+        "Low": {
+          "precision": 0.71296,
+          "recall": 0.53846,
+          "f1": 0.61355,
+          "support": 286
+        },
+        "Medium": {
+          "precision": 0.91487,
+          "recall": 0.95507,
+          "f1": 0.93454,
+          "support": 2003
+        },
+        "High": {
+          "precision": 0.68085,
+          "recall": 0.57143,
+          "f1": 0.62136,
+          "support": 112
+        }
+      },
+      "confusion_matrix": [
+        [
+          154,
+          130,
+          2
+        ],
+        [
+          62,
+          1913,
+          28
+        ],
+        [
+          0,
+          48,
+          64
+        ]
+      ]
+    },
+    {
+      "name": "lightgbm_cls_2",
+      "task": "classification",
+      "holdout": "B",
+      "holdout_rows": 2401,
+      "fit_seconds": 1.613,
+      "predict_seconds": 0.156,
+      "multipliers": [
+        1.1,
+        1.25
+      ],
+      "macro_f1": 0.75018,
+      "per_class": {
+        "Low": {
+          "precision": 0.74059,
+          "recall": 0.62105,
+          "f1": 0.67557,
+          "support": 285
+        },
+        "Medium": {
+          "precision": 0.92605,
+          "recall": 0.95609,
+          "f1": 0.94083,
+          "support": 2004
+        },
+        "High": {
+          "precision": 0.69892,
+          "recall": 0.58036,
+          "f1": 0.63415,
+          "support": 112
+        }
+      },
+      "confusion_matrix": [
+        [
+          177,
+          108,
+          0
+        ],
+        [
+          60,
+          1916,
+          28
+        ],
+        [
+          2,
+          45,
+          65
+        ]
+      ]
+    }
+  ],
+  "leakage_probe": {
+    "same_vote_average_multiple_labels": 97,
+    "rows_with_ambiguous_vote_average": 7152,
+    "same_vote_average_and_vote_count_multiple_labels": 223,
+    "rating_counts_when_vote_average_zero": {
+      "Medium": 224,
+      "High": 71,
+      "Low": 59
+    }
+  },
+  "total_seconds": 24.666
+}

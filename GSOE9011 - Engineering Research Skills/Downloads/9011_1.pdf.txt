@@ -1,0 +1,118 @@
+9011 1.docx
+fiuu fios
+Document Details
+Submission ID
+trn:oid:::1:[redacted]
+Submission Date
+Jun 26, 2025, 10:35 AM CDT
+Download Date
+Jun 26, 2025, 10:39 AM CDT
+File Name
+9011_1.docx
+File Size
+15.7 KB
+3 Pages
+427 Words
+2,566 Characters
+Page 1 of 5 - Cover Page Submission ID trn:oid:::1:[redacted]
+Page 1 of 5 - Cover Page Submission ID trn:oid:::1:[redacted]
+0% detected as AI
+The percentage indicates the combined amount of likely AI-generated text as 
+well as likely AI-generated text that was also likely AI-paraphrased.
+Caution: Review required.
+It is essential to understand the limitations of AI detection before making decisions 
+about a student’s work. We encourage you to learn more about Turnitin’s AI detection 
+capabilities before using the tool.
+Detection Groups
+0 AI-generated only 0%
+Likely AI-generated text from a large-language model.
+0 AI-generated text that was AI-paraphrased 0%
+Likely AI-generated text that was likely revised using an AI-paraphrase tool 
+or word spinner.
+Disclaimer
+Our AI writing assessment is designed to help educators identify text that might be prepared by a generative AI tool. Our AI writing assessment may not always be accurate (it may misidentify 
+writing that is likely AI generated as AI generated and AI paraphrased or likely AI generated and AI paraphrased writing as only AI generated) so it should not be used as the sole basis for 
+adverse actions against a student. It takes further scrutiny and human judgment in conjunction with an organization's application of its specific academic policies to determine whether any 
+academic misconduct has occurred.
+Frequently Asked Questions
+How should I interpret Turnitin's AI writing percentage and false positives?
+The percentage shown in the AI writing report is the amount of qualifying text within the submission that Turnitin’s AI writing 
+detection model determines was either likely AI-generated text from a large-language model or likely AI-generated text that was 
+likely revised using an AI-paraphrase tool or word spinner.
+False positives (incorrectly flagging human-written text as AI-generated) are a possibility in AI models.
+AI detection scores under 20%, which we do not surface in new reports, have a higher likelihood of false positives. To reduce the 
+likelihood of misinterpretation, no score or highlights are attributed and are indicated with an asterisk in the report (*%).
+The AI writing percentage should not be the sole basis to determine whether misconduct has occurred. The reviewer/instructor 
+should use the percentage as a means to start a formative conversation with their student and/or use it to examine the submitted 
+assignment in accordance with their school's policies.
+What does 'qualifying text' mean?
+Our model only processes qualifying text in the form of long-form writing. Long-form writing means individual sentences contained in paragraphs that make up a 
+longer piece of written work, such as an essay, a dissertation, or an article, etc. Qualifying text that has been determined to be likely AI-generated will be 
+highlighted in cyan in the submission, and likely AI-generated and then likely AI-paraphrased will be highlighted purple.
+Non-qualifying text, such as bullet points, annotated bibliographies, etc., will not be processed and can create disparity between the submission highlights and the 
+percentage shown.
+Page 2 of 5 - AI Writing Overview Submission ID trn:oid:::1:[redacted]
+Page 2 of 5 - AI Writing Overview Submission ID trn:oid:::1:[redacted]
+Question
+Can a real-time, rule-based traffic-signal control strategy reduce average vehicle delay 
+and queue length more effectively than the existing fixed-time plan at typical suburban 
+intersections?
+Scope
+Concrete Action
+Test one low-cost rule-based controller (e.g., “extend green while queue ≥ 10 vehicles; 
+gap-out when flow < threshold”) against the current fixed-time schedule on a four-leg 
+suburban junction.
+Simple Validation
+Build a microscopic model in SIDRA or AIMSUN and script detector inputs in Python.
+Simulate both AM-peak and off-peak conditions, recording average delay (s) and 
+maximum queue (m) for every approach.
+(Optional) run a “garage-lab” hardware mock-up using a Raspberry Pi + relay board to 
+confirm real-time actuation.
+Phased Timeline
+Months Key tasks
+1–2 Calibrate baseline fixed-time model with local counts
+3–4 Code & tune rule-based logic
+5–6 Run 30 Monte-Carlo simulations per scenario; export CSVs
+7–8 Perform paired t-tests on delay/queue results
+Page 3 of 5 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 3 of 5 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+9 Draft report and outline field-deployment costs
+No Specialised Resources
+Free tools (SIDRA Demo, SUMO, Python, Excel) and publicly available loop-detector 
+data supplied by the local council.
+Gap
+Importance of the topic
+Traffic-efficiency perspective – Suburban commuters spend a sizeable share of their trip 
+time at minor intersections where premium adaptive systems (SCATS, SCOOT) are not 
+cost-effective. Cutting a few seconds per cycle can translate into meaningful time 
+savings network-wide.
+Pedestrian-safety perspective – Directional foot traffic (e.g., school-side surges) is often 
+ignored; poorly timed signals may compress walk windows and increase unsafe 
+crossings.
+Need for Balance
+A controller must achieve shorter vehicle queues without starving pedestrians or 
+oscillating phases so frequently that lost time cancels any benefit.
+Gap in current research
+Most papers celebrate AI/ML or fully adaptive control in CBD grids; almost none 
+compare a basic rule set with fixed-time control under detector-poor, low-volume 
+suburban conditions. Prior studies also favour mean delay, overlooking worst-case 
+queue spillback. A clear, side-by-side evaluation that includes pedestrian wait is still 
+missing.
+Hypothesis
+If loop detectors feed simple “if-then” rules that extend or truncate green in real time, 
+average vehicle delay and maximum queue length will drop by ≥ 15 % relative to the 
+fixed-time plan under moderate, fluctuating demand. Under perfectly steady flows the 
+Page 4 of 5 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 4 of 5 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+advantage will shrink—or even reverse—because extra phase changes add lost time.
+References (illustrative)
+Papageorgiou, M. Traffic Signal Control: New Directions. Springer, 2023.
+Lowrie, P. “SCATS and the Evolution of Adaptive Control.” ITE Journal, 2021.
+Tanaka, Y., & Li, X. “Rule-Based vs Fixed-Time Control in Suburban Arterials.” 
+Transportation Research Record, 2020.
+SIDRA User Guide v9.0.
+AIMSUN Next 2025 Documentation.
+(Drafted in an informal international-student tone; technical rigour kept light for 
+illustration.)
+Page 5 of 5 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 5 of 5 - AI Writing Submission Submission ID trn:oid:::1:[redacted]

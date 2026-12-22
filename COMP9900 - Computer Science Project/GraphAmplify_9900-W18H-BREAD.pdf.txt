@@ -1,0 +1,438 @@
+GraphAmplify Final Project Report
+COMP9900 Information Technology Project
+UNSW Sydney · Term 3 2026
+Project 124 · GraphAmplify: Robustness Testing for GNN-Based Vulnerability Detection
+Team BREAD · 9900-w18h-bread
+Project proposal submitted 3 October 2026
+Team members and responsibilities
+Member Student ID UNSW email Sprint B responsibility
+Xinyi Ge [redacted] [redacted]
+Project management, scope and
+acceptance review
+Rui Chen [redacted] [redacted]
+Integration checks, regression
+evidence and documentation
+Zichun Guo [redacted] [redacted]
+Prediction import, mappings and
+statistics
+Geng-Jia Huang [redacted] [redacted]
+Scrum coordination, model archive and
+reproduction checks
+Luolin Guo student [redacted]
+Compilation, target coverage and
+semantic review support
+Yi Lu [redacted] [redacted]
+PDG function-body coverage and
+graph evidence
+The table gives the responsibilities recorded for Sprint B (Team BREAD 2026p).
+Team BREAD · 1
+Contents
+Installation manual............................................................................................................................ 3
+System architecture...........................................................................................................................5
+Design evolution and justifications.................................................................................................... 6
+Implementation of complex algorithms..............................................................................................7
+User-driven evaluation...................................................................................................................... 8
+Limitations, future work and handover............................................................................................ 10
+References...................................................................................................................................... 11
+Team BREAD · 2
+Installation manual
+Use the GraphAmplify dashboard in the submitted ZIP to transform either of the two CVEfixes
+functions. You can view the saved graphs and model predictions for each function. The default
+launch needs no .env file, login, API key, database or model weights. Docker supplies the required
+software (Team BREAD 2026).
+On Windows or macOS, install and start Docker Desktop. Select Linux containers on Windows. On
+Linux, install Docker Engine and its Compose plugin. The first build needs internet access to
+download images and dependencies. Windows · macOS · Linux Engine · Linux Compose
+plugin
+Extract the ZIP and open a terminal or PowerShell in the folder containing compose.yaml,
+Dockerfile and run_demo.py. The output from docker version should list both Client and Server. If
+the Server is missing, start the Docker engine and try again.
+docker version
+docker compose version
+From the same folder, build the React interface and start the Python service in the background.
+docker compose up --build -d demo
+docker compose ps demo
+Wait until the demo service shows healthy. If it shows starting, run the status command again. If
+the demo shows unhealthy or is missing from the list, check for stopped containers, then read the
+service log.
+docker compose ps -a demo
+docker compose logs --tail 80 demo
+On the same machine, open a browser and go to http://127.0.0.1:8780/
+The Chinese project overview is at http://127.0.0.1:8780/client.html
+Open http://127.0.0.1:8780/health and check that the status field reads ok. In the dashboard,
+choose CWE-200, open Live experiment and select 1. Generate variants. The result reports two
+edits and highlights the changed code. To test the other function, choose CWE-190 in the CWE
+menu and generate a variant for process_bitmap_updates. The dashboard reports 3 edits and
+shows the inverted condition and swapped branches. Select Saved results to see the two stored
+graph images and the recorded AMPLE predictions.
+The dashboard listens on this machine only. If port 8780 is in use, add the setting below to a plain￾text .env file beside compose.yaml, or update the existing DEMO_PORT entry. Rerun the launch
+command and use port 8781 in each browser URL.
+DEMO_PORT=8781
+Download any results you want to keep, then stop the service.
+docker compose down
+Team BREAD · 3
+System architecture
+Data flows and execution boundaries
+CVEfixes v1.0.8 (Moonen & Vidziunas 2024) links CVE records with fixing commits and source
+code. The sampled functions are grouped by CWE. Figure 1 shows the browser demo alongside
+the offline research workflow. Here, a PDG contains data-dependence (DDG) and control￾dependence (CDG) edges. Each evaluation pair has one original function and one transformed
+variant, so the same original can appear in several pairs.
+Figure 1. GraphAmplify system architecture. The browser communicates with the demo HTTP
+service and accesses saved outputs. Offline, the team extracts CVEfixes functions, applies
+transformations, builds Joern 4 analysis graphs, prepares inputs for each detector, and matches
+results using variant IDs and source hashes (Team BREAD 2026k; Team BREAD 2026m)
+In the browser demo, the HTTP backend assigns a run ID to each supported transformation,
+linking the source pair to its graphs and downloadable files. The dashboard can also show
+previously saved model scores. Loading that view does not rerun the three detectors. Supported
+graph-generation tasks are available through the optional live override (Team BREAD 2026f; Team
+BREAD 2026m).
+The offline work starts with CVEfixes extraction. This step archives the paired source files, edit
+history, and SHA-256 hash values, followed by constructing the joint PDG used for graph analysis.
+AMPLE, ReVeal, and CFExplainer create their individual graph features. The scores are matched
+to a pair based on the variant ID and source hashes.Runs that fail during graph generation or
+detector processing are listed as exclusions (Team BREAD 2026m).
+Joern 4 is used for the shared PDG analysis. In the integrated detector services, AMPLE and
+ReVeal use separately prepared Joern 0.3 representations, whereas CFExplainer follows the
+team's Joern 4/CPG preprocessing setup. Consequently, the PDG edge counts reported for
+analysis are not necessarily the edge counts seen by a detector. The relevant paths are
+documented in compose.yaml and the project source (Team BREAD 2026m).
+Detector inputs
+Detector Training source and inference inputs
+AMPLE (Wen et al. 2023)
+Local FFmpeg + QEMU checkpoint, Joern 0.3 simplified graphs and
+Devign Word2Vec.
+ReVeal (Chakraborty et al. 2020)
+Local FFmpeg + QEMU reproduction, Joern 0.3 statement graphs and
+five representation learners.
+CFExplainer (Chu et al. 2024)
+Authors’ Big-Vul GCN checkpoint, directed Joern 4 graphs and frozen
+GraphCodeBERT token embeddings.
+Team BREAD · 4
+Design evolution and justifications
+Changes from the proposal
+Requirement or feedback Implemented choice and recorded reason
+Proposal. There was only one pure and
+static GNN to be considered. It had to be
+established whether the modification of the
+graph affected the edit and predicted
+results.
+The pairs keep repair provenance, file context, edit positions, and
+hashes of source. The researcher is able to reconstruct both
+inputs and recognize the source modification from mismatch in
+the detection data.
+30 October. Client requested explicit node
+matches and counts of node and typed
+edge modifications.
+The node ids are unique to each Joern export. The comparison
+matches up the nodes before measuring DDG and CDG
+modifications. The modified edge will be detected even though
+the graph sizes pre- and post-modification are the same.
+6 November. The client requested pair￾wise score changes, priority editing on
+candidate weak lines and AMPLE review
+of CVEfixes.
+Score flips along with flips of thresholds were maintained
+continuously by the team. Another region-specific sample had the
+edit places logged. The team announced on November 13 that
+gains were unstable at constant levels of false positives.
+13 November. The client hired CVEfixes
+and asked for additional detectors and
+more accurate structural and lexical
+measurements.
+The comparison used AMPLE, ReVeal and CFExplainer on
+matched pairs. The segregation of typed edges and nodes
+facilitated in identifying text modification irrespective of no change
+in dependency edges.
+Workflow transfer to another machine.
+Different versions of Python, graph library,
+and PyTorch are used in the models.
+The separation of detector services has been achieved by the
+team. Models can assign their own scores to the source pair
+using preprocessing and have a specific detector exclusion in the
+result.
+The proposal prioritised a working core pipeline and left bounded search for a smaller decision-flipping edit optional. The
+team deferred that search. The dated decisions above are recorded in the proposal and three client meetings (Team
+BREAD 2026l; Team BREAD 2026a; Team BREAD 2026b; Team BREAD 2026c).
+An engineering correction
+In the initial version of the graph comparator, parallel DDG labels would get stored in a dictionary
+that could result in the loss of repeated edges. In the improved version, the typed edges and labels
+are being compared as multiset after the nodes are aligned. This allows repeated edges to be
+retained along with any additions, deletions, and changes in the label. Counts for DDG labels have
+been impacted for 30 of the 240 pairs (Team BREAD 2026n).
+Team BREAD · 5
+Implementation of complex algorithms
+A source pair comparison leads to graphs comparison
+Step Input, rule and output
+1 Check applicability
+Starting from the original function, each rule involves scope and type checks to
+determine eligible edits. For each source version, the pipeline logs which rules it
+failed to apply and the reason. Successful edits include location and hash
+information.
+2 Check graph coverage
+Joern generates PDGs for each side within file context. Graph metrics are
+calculated only after checking if the target function body and edit are covered in
+the analysis.
+3 Align nodes
+Joern assigns unique node IDs in each export separately. First, find matches for
+function and return anchors, then use edit-corrected source position and statement
+content for comparison. Leave unsure or non-matching nodes recognizable.
+4 Compare typed edges
+After aligning nodes, compare DDG and CDG edges as multisets, keeping parallel
+edges. Track separate counts for added, removed, and changed DDG-label edges;
+an unchanged total number of edges does not mean no change happened.
+5 Combine model
+outputs
+Match detector rows using the variant ID and the two source hashes. Use the
+detector’s individual threshold for flips. Change score equals variant vulnerability
+class score minus original score. Scores are not calibrated.
+Source change, graph change and locality
+Relative source change = (lines added + lines deleted) / original source lines. Relative graph
+change = (aligned DDG/CDG edges added + aligned DDG/CDG edges removed) / original DDG/
+CDG edges. The amplification ratio is relative graph change divided by relative source change. A
+replacement may count as one deleted line and one added line. If the denominator is zero, or the
+graph metrics are missing, the ratio is undefined. We count edge additions and removals
+separately because they may offset each other in the final edge total (Team BREAD 2026m).
+It is not possible to transport the IDs assigned by Joern from one export to another in Joern.
+Matching starts with functions and their return values, then position of sources with corrections
+made for edits, and finally matching on statement contents. The uncertain matches are marked as
+such. After this step, comparison is done between DDG and CDG edges in typed multisets. The
+rest of the metrics includes Weisfeiler-Lehman neighborhood up to 1 to 3 hops, token edit and
+vector of node edits distance. Lines marked through repair diff could potentially identify a region of
+interest, but not the source of vulnerability (Team BREAD 2026n; Team BREAD 2026m).
+Case C (CWE-190) is provided as an example of source code transformation to PDG. In
+process_bitmap_updates, block_swap transforms compress & 0x400 into its negation and swaps
+if/else branches. The modifications are tracked in the function at lines 48, 49, and 53. The
+correspondence file contains mapping for all 63 original nodes, flags one mapped node as moved,
+and recognizes three additional nodes in the modified portion of the program. The mapping has
+been extracted based on saved modifications and correspondence files and not based on a
+hypothesis of fixed Joern node IDs (Team BREAD 2026m, demo_assets/cases/
+case_C_cwe190_block_swap/meta.json and node_correspondence.json).
+In the case of Case C, the original graph has 208 DDG and 58 CDG edges (total 266). The
+modified graph has 211 DDG and 59 CDG edges (total 270). From the comparison between the
+two aligned graphs, we have 3 DDG edges added, 5 CDG edges added, and 4 CDG edges
+deleted. This results in 12 edge modifications, which is 12/266 = 4.51%, despite the total edge
+number increasing by four. The saved AMPLE scores for the original and the modified graphs are
+0.97321 and 0.95376, respectively, both retaining the positive label. This score is extracted from
+the previous case document and is not validated as a new model run on 18 November (Team
+BREAD 2026m, demo_assets/cases/case_C_cwe190_block_swap/meta.json).
+Team BREAD · 6
+Evaluation by users
+Client’s requirement for research is based on modification of the code within the dependency
+graph and detection results.In addition, the proposal wanted to know if the relative change in the
+graph
+Across 240 graph pairs, branch swaps and Boolean rewrites changed control dependencies, while
+loop exchanges caused slight structural changes. Variable renaming, operand swapping and
+rewriting updates showed a median structural change rate of zero. Their effects on node text
+varied. Variable renaming changed a median of 8% of matched nodes, compared with about 1%
+for operand swaps. However, changes within each edited node were greater for operand swaps
+(median token edit distance of 0.86 compared with 0.26 for renaming). At three hops, the graph
+comparison showed content differences across all six transformations (Team BREAD 2026j).
+Criteria for the researcher’s tasks
+Task Criterion and observed outcome
+Trace a source change
+Retrieve paired codes, change positions and ID. The browser detected both
+the sources, indicated changes and verified the hash value for the used demo
+examples.
+Compare graph outputs
+Examine the PDG and its variants, along with the state. The browser
+verification revealed both images. The two new live samples in the Docker
+verification successfully passed function-body coverage and node alignment.
+Compare model responses
+Comparison should be made of all detectors on the same source pair. There
+are 118 pairs in the frozen summary. Exclusions in the graph and detector
+reduce this coverage to only these pairs.
+Reproduce evidence
+Recover frozen outputs and match fresh scores to tolerance. Frozen replay
+scored to tolerance. Fresh AMPLE and CFExplainer scored to tolerance in four
+pairs, while ReVeal matched labels but was above tolerance.
+Comparison on the shared cohort
+There are 200 sampled originals noted down in the October study. There are 268 variants which
+come from 108 originals and are listed in the variant list of October study. Graph analysis later
+used 240 comparisons. Frozen three detector summary includes 118 pairs coming from 54
+originals, out of which 111 have amplification ratio defined. (Team BREAD 2026i; Team BREAD
+2026j; Team BREAD 2026d).
+Detector Scored pairs¹ With ratio¹ Positive rows on 118 pairs²
+AMPLE 156 149 62 original / 60 variant
+ReVeal (FFmpeg + QEMU) 156 149 118 original / 118 variant
+CFExplainer 118 111 58 original / 53 variant
+¹ Detector-specific availability. ² positive thresholds are > 0.5 for AMPLE and ≥ 0.5 for ReVeal and CFExplainer. All 118
+pair rows on each side have the positive experiment label. In the 118 pairs, AMPLE missed four detections and gained
+two. ReVeal didn’t have any flips. CFExplainer missed eight detections and gained three (Team BREAD 2026d).
+Analysis on the common graphs utilized 111 pairs out of 52 original graphs. Following the
+correction for the absolute change in tokens, the partial Spearman’s correlation coefficient
+between the amplification and absolute score change was 0.239 for AMPLE, 0.145 for ReVeal and
+0.192 for CFExplainer. All three 95% confidence intervals contained zero (Team BREAD 2026d).
+Of the 118 pairs labeled as vulnerable, AMPLE and CFExplainer found two and five fewer variants
+than the originals, respectively, while Reveal correctly identified both the original and the variants
+as vulnerable. (Team BREAD 2026d).
+Team BREAD · 7
+The AMPLE population with local pair records
+From combining all the rows from population.json, there are 156 pairs made up of 67 original. Out
+of the 78 predictions that were made from this, 6 went from positive to negative, while only 2
+flipped from negative to positive. The 8 out of 156 flipping rate is 5.13%. (Team BREAD 2026m).
+Of the 149 AMPLE pairs out of 65 originals, there is a functional level correlation of 0.13 between
+relative edge change and absolute score change (95% cluster bootstrap confidence interval −0.14
+to 0.39). The confidence interval crosses zero; thus, the direction of the correlation with relative
+edge change is unknown.(Team BREAD 2026j).
+On the same set of 65 functions, larger changes made to the tokens in the changed nodes
+corresponded with greater AMPLE score shifts when controlling for the overall token number
+change (partial Spearman ρ = 0.35, 95% CI 0.12 to 0.55). Whole-graph vector distance had a
+corresponding estimate of 0.11 (95% CI −0.14 to 0.35). These outcomes are exploratory due to
+multiple measures being tested in this study without correction for multiple comparisons (Team
+BREAD 2026j).
+Team BREAD · 8
+Interface and reproducibility checks
+Figure 2. The saved Demo B interface shows the original and transformed Joern 4 PDGs together. These are
+analysis graphs for display, while AMPLE uses separately prepared Joern 0.3 inputs (Team BREAD 2026e; Team
+BREAD 2026m).
+By 30 October the client considered the results site understandable when demonstrated using the
+Demo 1 slides and made a suggestion to use a step-by-step approach. It is a comment about the
+walkthrough. The six tests on Windows browsers were successful; they included source editing,
+hash comparison, graph displaying and downloading. Independent user task performance was not
+measured. (Team BREAD 2026a; Team BREAD 2026e).
+On 20 November 2026, we copied the contents of the extracted submission ZIP into an empty
+directory and followed the installation manual on Ubuntu 22.04.5 LTS under WSL2 on Windows 11
+(x86-64). Docker Engine 29.10.0 and Compose 5.8.0 built the demo from scratch with no .env file.
+The container reached healthy status on port 8780. In Chrome, the dashboard and Chinese
+overview both returned HTTP 200, and /health reported ok.
+The live transformation produced two edits for CWE-200 and three for CWE-190. Both passed the
+syntax and source hash checks. For each example, Saved results displayed both graphs and the
+stored AMPLE predictions. The saved label changed from vulnerable to not vulnerable for
+CWE-200 and stayed vulnerable for CWE-190. Both pages and the health check also worked after
+we set DEMO_PORT=8781. At the end of the test, docker compose down removed the container
+and its network.
+Check Result in the 15–16 November validation record
+Fresh small research run
+21/21 recorded stages returned 0. The workflow extracted nine functions and
+generated nine variants from four of them. AMPLE, ReVeal and CFExplainer
+scored 5, 9 and 8 pairs. Five pairs from two functions were common to all three.
+Frozen replay
+118 pairs, 54 originals, 111 ratios. Largest difference from the reference was
+2.78 × 10⁻¹⁷ at a 10⁻¹² tolerance.
+Fresh parity on four pairs
+Hashes and labels matched for all detectors. Maximum score differences were
+7.45 × 10⁻⁸ (AMPLE), 5.96 × 10⁻⁸ (CFExplainer) and 4.45 × 10⁻⁴ (ReVeal).
+ReVeal exceeded the 10⁻⁶ tolerance.
+Linux pipeline tests
+679 tests ran in the final pipeline image. 665 passed, 14 were skipped and none
+failed.
+These results were captured on 15-16 November (Team BREAD 2026g). The frozen replay utilized
+the previously stored predictions. In the limited experiment and four-pair parity check, new
+inferences were drawn. The export and validation logs for the full three-model pair are not included
+in the source snapshot.
+Slide 11 of the final presentation reports a live pipeline run across three CWE groups, with three
+functions in each group (nine original/variant pairs). The graph stage took 39 seconds in total; the
+Team BREAD · 9
+slide gives no timing breakdown for individual pairs (Team BREAD 2026k). The report also refers
+to a separate prototype test on 18 November, said to have produced 22 graph metrics for each of
+three cases, with graph generation taking 3.7–4.3 seconds (Team BREAD 2026q). The repository
+copy available for this review did not contain the corresponding case IDs or execution logs. Those
+figures can therefore be cited as reported results, but could not be checked against individual runs.
+They should be kept separate from the nine-pair presentation result.
+Testing the client’s location requirement
+There were 344 pairs from 211 original functions involved in the handoff process. Out of these 344
+pairs, there were 244 pairs from 152 original functions in which the edit was done to the line
+identified by the repair. Of the remaining 100 pairs, 39 were classified as anchor context only and
+61 as enclosing construct only (Team BREAD 2026b; Team BREAD 2026o).
+A different analysis calculated the proximity of graph transformations to the candidate fix lines in
+208 of 240 graph pairs. The median distance to the closest change was found to be between one
+and two dependency hops. This indicates that a change is likely to take place near the fix in the
+graph. However, distance alone can not determine whether the detector relied on that specific
+section of the code (Team BREAD 2026j).
+Team BREAD · 10
+Limitations, future work and handover
+Limits of the evaluation
+The common comparison includes the vulnerable labeled original functions taken from the study
+sample of ten functions in each of the 20 CWE categories chosen. CFExplainer filtered out 24
+pairs with dangling edges and 14 pairs with clipped code text. The 118 common pairs test the
+prediction stability on positive labeled inputs. The 111 pairs with valid graph metrics and
+amplification ratio enable the analysis of the graph association. The false positives require
+negative labels; these results do not prove the performance on all CWE categories. (Team BREAD
+2026i; Team BREAD 2026d).
+The authors found localisation in 208 out of 240 pairs of graphs. In 20 instances, potential repair
+line candidates were outside covered nodes while 12 did not have a change in the graphs. The
+repair lines only serve as a proxy. Proof of behavioral equivalence is not ensured by rule checking
+and compilation. Variants that are related have an original too.(Team BREAD 2026j).
+Regarding the study conducted in October, the compile check analyzed the target code of 212 out
+of 268 vulnerable variants. In 17 cases, the target code was not analyzed by the compile check;
+however, the data is inconclusive for the rest of the 39 cases. The reviewers analyzed 15
+vulnerable functions and four fixed functions. All 19 functions were deemed to be similar in
+behavior to their base functions.(Team BREAD 2026i).
+These control conditions put the flips in context. Byte-identical inputs resulted in 0/67 flips; blank
+padding in 8/67. The controls and the 156 transformations used have different denominators. The
+flips by themselves are not sufficient to determine a vulnerability-specific impact. ReVeal’s four-pair
+parity failure also limits conclusions that depend on exact cross-platform scores (Team BREAD
+2026j; Team BREAD 2026g).
+Future work and resources
+Candidate Benefit and required resources
+Extend the negative-class
+evaluation
+A separate repaired pair experiment achieved a score of 419 out of 420.
+Out of 210 pairs requested, 170 showed overlap with model B training or
+validation. Held-out split, overlap audit, and inference need to be conducted
+on all three models for comparable false positives.
+Extend semantic review
+Solve problems regarding doubtful behavior or location. The reviewers will
+require the original document along with its edits and graphs.
+Agree graph-action weights
+The combining of changes for both typed nodes and edges should take
+place after the researchers agree on what the cost of performing each
+change will be.
+The repaired-pair experiment and its overlap audit are separate from the positive-only three-model cohort (Team BREAD
+2026h; Team BREAD 2026d).
+Client handover
+The 30 October minutes consist of a progress report and results delivered to the client via
+WeChat. There are also records of internal models transfer and GitLab integration. The final kit
+comprises the source, Docker runbook, configuration template, asset list and validation record.
+Final handover requires an assessment of the access to the release and external files,
+communication about the delivery information and registration of the receipt. Handover e-mail was
+sent to the client on 20 November 2026. It contained the link to the source code, Docker runbook,
+project results, presentation slides and minutes. Nevertheless, no response was received from the
+client by the time of submission. Follow-up e-mail will be sent to the client after submission (Team
+BREAD 2026a; Team BREAD 2026f; Team BREAD 2026g).
+Team BREAD · 11
+Figure 3. Handover email sent to the client on 20 November 2026.
+Team BREAD · 12
+References
+Chakraborty, S, Krishna, R, Ding, Y & Ray, B 2020, Deep learning based vulnerability detection: Are we there
+yet?, arXiv:2009.07235, https://doi.org/10.48550/arXiv.2009.07235.
+Chu, Z, Wan, Y, Li, Q, Wu, Y, Zhang, H, Sui, Y, Xu, G & Jin, H 2024, ‘Graph neural networks for vulnerability
+detection: a counterfactual explanation’, Proceedings of the 33rd ACM SIGSOFT International Symposium on
+Software Testing and Analysis, pp. 389–401, https://doi.org/10.1145/3650212.3652136.
+Moonen, L & Vidziunas, L 2024, CVEfixes Dataset: Automatically Collected Vulnerabilities and Their Fixes from
+Open-Source Software, v1.0.8, Zenodo, https://doi.org/10.5281/zenodo.13118970.
+Team BREAD 2026a, Client meeting minutes, 30 October, pp. 1–3,
+COMP9900_Meeting_Minutes_2026-10-30.pdf.
+Team BREAD 2026b, Client meeting minutes, 6 November, pp. 1–3,
+COMP9900_Meeting_Minutes_2026-11-06.pdf.
+Team BREAD 2026c, Client meeting minutes, 13 November, pp. 1–2,
+COMP9900_Meeting_Minutes_2026-11-13.pdf.
+Team BREAD 2026d, CVEfixes detector baseline comparison, frozen study results, variant_pipeline/docs/
+baseline_comparison.md, pair_comparison.csv, transformation_summary.csv and association.json.
+Team BREAD 2026e, Demo B Windows interface checks, browser_checks.json and pdg-comparison.png,
+DemoB_Windows evidence set.
+Team BREAD 2026f, Docker runbook for the final submission, docs/DOCKER_RUNBOOK.md and deploy/
+env.example.
+Team BREAD 2026g, Docker validation record, 15–16 November, docs/docker/VALIDATION_20261115.md.
+Team BREAD 2026h, Fixed-negative A/B model evaluation, 11 November, coverage and case overlap in
+metrics.json and case_overlap.csv.
+Team BREAD 2026i, Frozen CVEfixes variant study, 21 October, experiment_status.md and variant_features.csv.
+Team BREAD 2026j, Graph change and detector response, frozen study of 13 November, variant_pipeline/docs/
+graph_change.md.
+Team BREAD 2026k, GraphAmplify final presentation, GraphAmplify_Final_Presentation(1).pptx, slides 4 and 9–
+12; nine-pair live-demo workflow on slide 11.
+Team BREAD 2026l, GraphAmplify project proposal, 3 October, §§1.1.5 and 2.1.
+Team BREAD 2026m, GraphAmplify project source, project-main. Case C files: demo_assets/cases/
+case_C_cwe190_block_swap/meta.json, transformation.diff, original_pdg.json, variant_pdg.json and
+node_correspondence.json.
+Team BREAD 2026n, PDG node correspondence and unit actions, variant_pipeline/docs/graph_matching.md,
+correction to the historical comparison.
+Team BREAD 2026o, Region-pool model handoff, November, group counts in summary.json, individual pair
+scores in pair_scores.csv and model results in pair_summary.json.
+Team BREAD 2026p, Sprint B retrospective, member responsibilities and sprint outcomes,
+graphamplify_retrospective_b.docx.
+Team BREAD 2026q, Final presentation live prototype validation, 18 November, presentation README and case
+execution records.
+Wen, X-C, Chen, Y, Gao, C, Zhang, H, Zhang, JM & Liao, Q 2023, ‘Vulnerability detection with graph simplification
+and enhanced graph representation learning’, Proceedings of the 45th IEEE/ACM International Conference on
+Software Engineering, pp. 2275–2286, https://doi.org/10.1109/ICSE48619.2023.00191.
+Team BREAD · 13

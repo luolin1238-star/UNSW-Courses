@@ -1,0 +1,54 @@
+GraphAmplify Retrospective B
+COMP9900  Team 9900-W18H-BREAD  Sprint 2
+Sprint period: 14 October - 4 November 2026
+Submission date: 7/11/2026
+Retrospective meeting date and time: 17:00 - 18:00 6/11/2026
+Members present: Geng-Jia Huang, Xinyi Ge, Luolin Guo, Yi Lu, Zichun Guo and Rui Chen
+Members absent: None
+Scrum Master: Geng-Jia Huang
+Sprint purpose
+Sprint 2 focused on making the GraphAmplify comparisons traceable. We completed the eight selected tasks, covering code and graph coverage checks, review of the eight candidate prediction flips, AMPLE result integration, model handoff and final verification. Scope and coordination work supported these tasks. The main process gains were clearer evidence and more reliable handovers; late input checks and delayed Jira updates still caused extra work.
+Team responsibilities
+
+
+Effectiveness of actions from Retrospective A
+1 Scope and acceptance criteria. Partly effective. The client meeting clarified two approaches to selecting transformation locations: transforming the vulnerable lines themselves, or transforming lines related to the vulnerability through data or control dependencies. We will start with the first approach and consider the second if too few samples support the existing transformation rules. 
+2 Dependencies and usable handovers. Partly effective. Small-batch checks exposed input problems before full inference, but feature reconstruction and identifier matching still caused rework. We should record integration time to assess whether A's proposed 20% buffer is enough.
+3 Configuration and validation records. Effective for the final handoff. Model and Word2Vec hashes, node order, seed, edge mapping and runtime are recorded. Collecting these details before a batch would avoid having to recover them during integration.
+4 Metric and interface checks. Effective for reproducibility. Imported results reproduce the balanced 0/48, paired 8/156 and separate label-filtered 7/139 flip totals. Function-level and pair-weighted measures remain separate. These checks confirm consistent reporting, but do not establish the detector’s performance on CVEfixes. We also need to record probability changes when predictions do not flip. 
+5 Checks on other platforms. Partly effective. Docker and Windows checks passed, and a smoke run reproduced model outputs in the matched environment. Apple Silicon setup has not yet been verified, so A's platform check remains open.
+What went well
+1 Checking what the tools actually tested. Compile and PDG checks now distinguish a successful tool run from coverage of the target function. This prevents weak evidence from being treated as proof of a valid comparison.
+2 Reviewing prediction flips together. The eight candidates received recorded assessments with input links and review outcomes. Sharing code, graph and model evidence made the reviews easier to check. A pending outcome is kept separate from confirmed preservation.
+3 Making the result handoff repeatable. The import preserves received files and rejects duplicate, missing or mismatched records. Repeated imports reproduce the frozen totals, so another member can check the same comparisons.
+4 Bringing the evidence into one demo. The integrated view connects code, graphs and saved predictions. The tutor responded positively to the interface, and the questions gave us specific points to improve before the final demonstration.
+What did not go so well
+1 Input agreements came late. Some feature settings and mappings needed reconstruction during integration. The final handoff is complete, but checking one full record earlier would have reduced repeated work between members.
+2 Jira lagged behind the work. All eight Sprint 2 tasks were completed, but their statuses had not been updated. The board therefore gave an inaccurate view of progress and made handovers harder to follow.
+3 The opening explanation was too short. We moved into the implementation before explaining why the client cares about detector stability. The tutor asked for more background. Questions about dynamic data and custom C uploads also exposed unclear descriptions of the demo's scope.
+4 Setup and sharing needed extra coordination. The CUDA model runtime required matched dependencies, and asset delivery moved from GitLab to Google Drive. Versioned links and checksums resolved the handoff, but we should test access and setup earlier.
+5 Research checks came late. Our CVEfixes experiment used only vulnerable samples, so it did not provide a complete classification evaluation. We also needed clearer criteria for selecting transformation locations. The next step is to evaluate the current AMPLE model on CVEfixes and use the results to decide whether retraining or parameter tuning is needed. 
+Things to try over the next sprint
+Workshop reflection
+Rui attended both workshops. All six members attended the retrospective and course sessions, with no absences. Tutor check-ins and Demo B feedback helped us identify what needed clearer explanation. Next sprint, each member will attend a workshop and share a short note at the team check-in.
+
+Member | Responsibility
+Geng-Jia Huang | Scrum Master; model archive and reproduction checks 
+Xinyi Ge | Project Manager; flip reviews, scope and acceptance 
+Luolin Guo | Compile and target coverage checks; semantic review support 
+Yi Lu | PDG function-body coverage and graph evidence 
+Zichun Guo | Prediction import, mappings and statistics 
+Rui Chen | Integration checks, regression evidence and documentation
+Action | Lead owner | Timing and evidence of improvement
+1 Test two approaches to transformation selection Approach 1 restricts transformations to vulnerable lines. Approach 2 allows transformations at vulnerability-related locations identified through data or control dependencies. Start with Approach 1, skipping inapplicable samples; investigate Approach 2 if coverage is too limited.  | Rui Chen; Luolin supports  | Before expanding the next batch. Record the approach used, selected locations, reasons for selection and skipped cases. 
+2 Evaluate and improve AMPLE on CVEfixes Evaluate the current model on a shuffled sample of about 10% of eligible CVEfixes data, including positive and negative labels. Report precision, recall and F1. If performance is poor, consider retraining AMPLE or tuning its parameters using CVEfixes, with separate training, validation and test data.  | Zichun Guo; Geng-Jia supports  | Complete the baseline evaluation before choosing retraining or parameter tuning. Record the chosen approach and compare results under a consistent evaluation protocol. 
+3 Verify graph alignment and define change measures Explain and check node correspondence using source locations, attributes and structure. Do not assume that equal Joern IDs identify the same node. Extend existing statistics to record edge additions/deletions and node additions/deletions/modifications, separating structural and text-feature changes.  | Yi Lu; Rui supports  | Before accepting new graph comparisons. Keep checked examples and consistent measurement definitions. 
+4 Record model responses and findings as work progresses Save the original and variant vulnerability probabilities, their signed difference and whether the label changes. Include cases without flips. Add findings, limitations and explanations to the report draft as results become available.  | Zichun Guo and Rui Chen; all members contribute  | After each batch. Results can be traced to their inputs, and the report reflects the latest findings. 
+5 Check handovers and keep task records current Accept one complete sample before scaling. Attach the result and review evidence, then update Jira. Continue setup and access checks, recording unresolved platform issues and their owners.  | Geng-Jia Huang; module owners support  | At each handover and before release. Acceptance records, Jira status and delivered results agree. 
+Workshop and attendee | Learning | Application and next action
+Week 7
+Industry Insights into Agile
+Attendee: Rui Chen | Early feedback and a shared definition of done help teams finish usable work. Jira should reflect accepted work, and blockers need a named owner and next action. | Small-batch checks helped, but completed tasks remained To Do in Jira. Geng-Jia will check status updates at accepted handovers and review blockers weekly. Module owners will agree the checks for one sample before expanding a batch.
+Week 8
+Software Quality in Practice
+Attendee: Rui Chen | Quality includes meeting requirements, readable code, useful tests and a repeatable setup. Code review and tests at module boundaries help prevent defects reaching the demo. | Coverage and import tests now check real failures, including missing function bodies and broken mappings. Zichun and Yi will keep these checks with changes. Rui will arrange a clean setup check and a named reviewer for each release MR.

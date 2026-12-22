@@ -1,0 +1,447 @@
+School of Computer Science and 
+Engineering (CSE)
+COMP9900 Information Technology Project
+COMP3900 Computer Science Project
+2026 Term 3
+Week 1 Lecture
+Dr Rachid Hamadi
+Course Convenor and Lecturer in Charge
+Outline
+• Course Introduction
+• Tutors and Labs
+• Projects and Clients
+• Assessment Tasks Overview
+• Generative AI
+• User Stories and Acceptance Criteria
+• Jira Software
+• Week 1 Lab Tasks
+• Q & A
+2
+Course Introduction
+3
+Course Introduction
+• Moodle Course Website
+• Lectures: Tuesday 18:00 - 20:00
+Location: Livestreamed and Recorded, see Lectures 
+Livestreaming/Recording on Moodle
+Weeks 1-5, 7-10 (Week 6 is Flexi Week)
+• Labs : 2 hours per week, Wednesday to Friday
+Location: on campus, six (6) labs are online. Check the timetable
+in Moodle
+Weeks 1-5, 7-10 (Week 6 is Flexi Week)
+4
+5
+Teaching Team
+• Dr Rachid Hamadi, course convenor and lecturer in charge
+• An admin team composed of Peter Tran, Manhua Lu, Mike 
+So, Daniel Guardiano Gotilla, Louis Nguyen, and Dylan 
+Sanusi-Goh
+• 39 tutors (see next slide and Moodle)
+• Main Course Contact: Peter Tran 
+([redacted]), put COMP3900
+or COMP9900 in the subject
+6
+Teaching Team (cont’d)
+Course Summary
+• A software project capstone course
+• Students work in teams to define, implement and evaluate
+a real-world software system
+• Most of the work in this course is team-based project work
+• There are some introductory lectures on software project 
+management techniques and teamwork strategies
+7
+Course Summary (cont’d)
+• Project teams meet weekly with project mentors to 
+report on the progress of the project
+• Assessment is based on a project proposal, 
+progressive demonstrations and retrospectives, a 
+final project demonstration and report, and on the 
+quality of the software system itself
+• Students are also required to reflect on their work and 
+to provide peer assessment of their teammates' 
+contributions to the project
+8
+Labs (or Mentoring Sessions)
+• Weekly project progress meeting with tutor/mentor
+• Two progressive demos to mentor in Weeks 5 and 8 and 
+final demo/presentation in Week 10
+• Two retrospectives right after progressive demos and 
+report due Saturday Weeks 5 and 8 resp.
+• Attendance to labs is then mandatory
+• Regular group meetings (more than once per week) among 
+team members 
+9
+10
+Tutors and Labs
+• 49 labs this term, 24 COMP3900 and 25 COMP9900
+• Labs run Wednesday to Friday, Weeks 1 to 5 and 7 to 10
+• Your tutor is your mentor and your first point of contact
+• Most labs are on campus, 6 are online (3 COMP3900 and 
+3 COMP9900)
+• Last day to swap labs through myUNSW is Week 1 
+Sunday, 20th September 11.59pm
+11
+12
+Workshops
+• Online workshops start in Week 2
+• They will run on Mondays 6pm-8pm (except in Week 4 
+they will run Tuesday 4pm-6m just before the lecture)
+• The schedule/topics will be announced on Moodle and 
+Discourse soon
+• Attendance is expected, what you learn there is applied in 
+your assessments
+13
+Contacting Us
+• Discourse first, that is where announcements and questions live
+• Public post when the answer helps everyone, private post for anything 
+personal
+• Your tutor for anything about your team, your project, or your client
+• Main Course Contact Peter Tran
+([redacted]), put COMP3900 or COMP9900 in 
+the subject
+• ELP and Special Consideration Louis Nguyen
+([redacted]), put COMP3900 or 
+COMP9900 in the subject
+• Moodle carries the specs, the links and the submissions
+Readings
+• No textbook
+• Slides will be provided in the course website (Moodle)
+• Online resources may be provided from time to time (e.g., 
+in lectures or via the tutor/mentor in the lab) and may be 
+uploaded to Moodle
+• For Project Management part of the course, the following 
+text is highly recommended:
+Kathy Schwalbe. Information Technology Project 
+Management. 9th Edition. Cengage. 2018
+14
+Assumed Knowledge
+Before commencing this course, students should be able to:
+• produce correct software programs in Python, Java or 
+C/C++, i.e., compilation, running, testing, debugging, etc.
+• produce readable code with clear documentation
+• have basic knowledge of database programming, Web 
+programming and/or script programming (such as Python, 
+PHP, and JavaScript)
+15
+Assumed Knowledge (cont’d)
+For COMP9900, students must:
+• Be in their final term of study, and
+• Have completed at least 78 UOC or 13 Courses 
+(at 6 UOC) towards MIT program 8543
+16
+Assumed Knowledge (cont’d)
+For COMP3900, students must:
+• Have successfully completed COMP1531 and 
+COMP2521 (or the old equivalent COMP1927)
+• Be enrolled in a BSc in Computer Science major 
+• Have completed at least 102 UOC or 17 Courses 
+(at 6 UOC) 
+17
+Learning outcomes
+1. work from a set of requirements, elaborate them, and produce a 
+specification
+2. design and build a correct, efficient and robust software system from 
+specification
+3. use software development and software project management tools
+4. validate the correctness and robustness of software
+5. work effectively in a project team, and lead when required
+6. manage their time effectively, and make reasoned trade-offs over 
+competing demands
+7. communicate technical information clearly, both verbally and in writing
+18
+COMP9900 – IT Project
+COMP3900 – CS Project 
+19
+Projects and Clients
+20
+Projects and Clients
+21
+• Projects proposed by clients (project owners) – real-life project experience
+• Project description
+• Client, project specialization, background, requirements and scope, required knowledge 
+and skills, expected outcomes 
+• Projects focus – development work and discipline-specific if agreed
+• Traditional software/system development and interdisciplinary 
+• Web/software/mobile application, AI-based development, cybersecurity, computer vision
+• Teams to select project based on knowledge and skills – important!
+Projects and Clients
+22
+• Teams to work with project client 
+• Project stakeholders – (e.g., industry partners, research assistants)
+• Requirements elicitation and scope – by Week 3 Saturday @ 9 PM
+• Sprint demos, deliverables/outcomes, handover/documentation 
+• Bi-weekly/milestone meetings (e.g., demos) and communication – efficient and effective
+• Early feedback and changes (Sprint review)
+• Team lead (product owner) – act on the client’s behalf 
+• Be creative – suggest/lead novel ideas 
+• Projects coordinator to facilitate with clients 
+• Project’s structure 
+• One big project and sub-projects (big team and sub-teams)
+• Same project carried out by multiple teams 
+• Coordination and communication among teams and the client
+Projects and Clients
+23
+• Project’s timeline
+• Week 2-3: meet/communicate with your client (lead/product owner)
+• Week 3: proposal due (clear requirements and scope, project plan)
+• Week 4-10: development work and major milestones/demos
+communicate with client (meeting, communication channels)
+• Week 5: Sprint 1 demo 
+• Week 8: Sprint 2 demo 
+• Week 10: Sprint 3 (final) demo, project document, and handover 
+24
+How to Select a Project
+• Read the project list on Moodle as a team, more projects are still being 
+added
+• Pick 7 preferences in order of interest, plus 3 project categories
+• For each preference, say what knowledge and skills the team brings
+• One submission per team, the questionnaire closes Week 1 Sunday, 
+20th September @ 10 PM
+• Allocation is based on your skills, your statements and your 
+preferences
+• Your client's contact details come to you once the allocation is out
+25
+Client Relationship
+• Plenty of people can write code, far fewer can handle a client well
+• Working with a real client is what makes this a capstone course
+• You own the relationship, do not wait for the client to hand you 
+what you need
+• Guidance on communicating with your client is on Moodle
+• You get your client's contact details after the allocation, not before
+26
+Your Client
+• Your client is giving their own time to this course
+• A good working relationship can lead to industry contacts 
+and real impact
+• Some clients will ask you to sign an agreement before they 
+share material
+• Treat commercially sensitive information the way you 
+would at work
+27
+When Things Go Wrong with a Client
+• If your client goes quiet, send a polite email asking for a time to meet
+• Still nothing, raise it in your lab and on Discourse, your tutor takes it 
+to the admin team
+• Requirements too easy, propose more and agree the extra scope with 
+the client
+• Requirements too large, agree a smaller version that fits ten weeks
+• Your work is marked against the standards of this course
+• The product owner balances the client and the team
+Assessment Tasks Overview
+28
+Assessment Tasks Overview
+• No final exam
+• A team-based project
+• Each team has six (6) members, and five (5) is 
+acceptable if lab not full. All members are in the 
+same lab
+29
+30
+Assessment Summary
+Assessment Type Weight Due
+Project Proposal Group 10% Saturday Week 3 @ 9 PM
+Progressive Demo A Group 5% Week 5 lab, recording Saturday Week 5 @ 
+9 PM
+Retrospective A Group 2.5% Saturday Week 5 @ 9 PM
+Progressive Demo B Group 5% Week 8 lab, recording Saturday Week 8 @ 
+9 PM
+Retrospective B Group 2.5% Saturday Week 8 @ 9 PM
+Final Project Demo Group 20% Week 10 lab, recording Saturday Week 10 
+@ 9 PM
+Project Report Group 15% Saturday Week 10 @ 9 PM
+Software Quality Group 20% Saturday Week 10 @ 9 PM
+Individual Contributions and Teamwork Individual 20% Peer assessments Weeks 5, 8 and 10, 
+Teamwork and Collaboration in the Week 9 
+lab
+Summary of Assessment Tasks
+31
+32
+Project Proposal
+• Project Proposal, group work, 10%
+• Due Saturday of Week 3 @ 9 PM, submit on Moodle
+• Problem, scope, requirements, early design and architecture, 
+development plan
+• Include a Sprint 1 board in Jira with story points and assignees
+• Discuss the scope with your client before you submit
+• Your plan will change every week, that is normal on an agile 
+project
+33
+Progressive Checkpoints
+• Progressive Demo A, group, 5%, live in your Week 5 lab
+• Retrospective A, group, 2.5%, due Saturday of Week 5 @ 9 PM
+• Progressive Demo B, group, 5%, live in your Week 8 lab
+• Retrospective B, group, 2.5%, due Saturday of Week 8 @ 9 PM
+• Demo recordings go to Moodle by 9 PM the Saturday of the 
+same week
+• A retrospective is the team's own review of how it is working
+34
+Final Deliverables
+• Final Project Demo, group, 20%, live in your Week 10 lab, recording 
+due Saturday of Week 10 @ 9 PM
+• Project Report, group, 15%, due Saturday of Week 10 @ 9 PM
+• Software Quality, group, 20%, due Saturday of Week 10 @ 9 PM
+• Software Quality covers completeness, robustness, code quality, user 
+interface and deployment
+• The system must run in a container, your tutor can agree other testing 
+arrangements before the end of Week 10 if a project cannot 
+reasonably be containerised
+• Everyone presents in the final demo
+35
+Individual Contributions and Teamwork
+• Individual Contributions and Teamwork, individual work, 
+20%
+• Interim Peer Assessment 1, Sunday of Week 5, 2%
+• Interim Peer Assessment 2, Sunday of Week 8, 2%
+• Teamwork and Collaboration, Week 9 lab, 6%
+• Final Peer Assessment, Sunday of Week 10, 10%
+• No late submissions on the peer assessments
+36
+How Your Contribution Is Judged
+• Your tutor records what you report each week in the lab
+• Be ready to talk about your own technical work, design and 
+development
+• Your Jira board, your commits and your team's records are 
+all evidence
+• Try to sort out contribution problems inside the team first
+• If that does not work, tell your tutor during the term, not at 
+the end
+37
+GenAI Level
+• This course sits at the AI assistance for inspiration only level
+• The full UNSW scale is in the course outline
+38
+GenAI, What Is Allowed
+• You can use generative AI for early ideas, possible structures and 
+outlines
+• You must develop those ideas yourself and produce your own work
+• Do not use it to generate, rewrite or paraphrase text, code or anything 
+else you submit
+• If we have concerns about a submission, you may be asked to 
+account for your work
+• If you cannot show you understand what you submitted, the matter 
+goes to the UNSW Conduct and Integrity Office
+39
+GenAI in Practice
+• Generative AI also leads to poor code quality, which is penalised 
+on submission
+• Software: no code generation, no code auto completion, no 
+code reviews
+• Styling, linting and debugging assistance are fine
+• Report writing: no generated text, no paraphrasing or translating 
+existing text
+• We may ask to see your commit history or your document history
+• Everyone in your team is liable for work the team submits
+User Stories and Acceptance Criteria
+40
+• A user story helps agile software development teams capture a 
+simplified and high-level description of a requirement from an end 
+user perspective
+• A user story often follows the following Connextra format/template:
+As a [who] I want to [what] so that [why]
+• Example:
+As an online shopper, I want to add an item to my cart, so that I can 
+purchase it
+Lecture 1 [insert lecture title]
+User Stories 
+41
+• As a <type of user> – this is the WHO
+• Who are we building this for? Who is the user?
+• I want <some feature> – this is the WHAT
+• What are we building? What is the intention?
+• So that <some reason> – this is the WHY
+• Why are we building this? What is the value for the 
+customer?
+Lecture 1 [insert lecture title] User Stories (cont’d) 
+42
+User Stories Checklist
+• Keep them short
+• Keep them simple
+• Write them from the user perspective
+• Make the reason/value/benefit of the story clear
+• Describe only one piece of functionality
+• Write stories as a team
+• Use acceptance criteria to show a Minimum Viable 
+Product (MVP), that is, is a working and usable product
+User Stories (cont’d)
+43
+• Acceptance criteria, also called satisfaction conditions, provide a 
+detailed scope of end users requirements
+• Help the development team understand the value of the user story 
+and set expectations as to when a team should consider something 
+done
+• Acceptance Criteria Goals
+• clarify what the team should build before they start
+• ensure everyone has a common understanding of the problem
+• help the team members know when the story is complete
+• help verify the story via automated tests
+Acceptance Criteria
+44
+Example:
+• As an online banking customer, I want a strong password, 
+so that my credit card information is secure
+Acceptance Criteria:
+• The password must be at least eight (8) characters
+• The password must contain at least one character from 
+each of the following groups:
+• lower case alphabet
+• upper case alphabet
+• digit
+• special characters (!, @, #, $, %, ^, &, *)
+Acceptance Criteria (cont’d)
+45
+Acceptance criteria should include:
+• Negative scenarios of the functionality
+• Functional and non-functional use cases
+• Performance concerns and guidelines
+• What the system/feature intends to do
+• The impact of a user story to other features
+• User experience concerns
+Acceptance Criteria (cont’d)
+46
+Jira Software 
+47
+• Jira Software is an agile project management tool
+• Jira Software supports any agile project 
+management methodology such as Scrum and 
+Kanban
+• From agile boards to reports, you can plan, track, 
+and manage all your agile software development 
+projects from a single tool
+• See https://www.atlassian.com/software/jira/agile
+for more details
+Jira Software
+48
+Jira Software (cont’d)
+49
+Backlog Lecture 1 [insert lecture title] Jira Software
+Jira Software (cont’d)
+50
+How to use Jira Software
+• Jira Software Guides and Tutorials
+https://www.atlassian.com/software/jira/guides
+Jira Software (cont’d)
+51
+Week 1 Lab Tasks
+52
+Week 1 Lab Tasks
+• Join or form a team of 6 members within your lab, 5 is acceptable
+• Decide on who will be the Scrum Master
+• Decide on a team name
+• Team Formation closes Week 1 Friday, 18th September @ 8 PM
+53
+Week 1 Lab Tasks (cont’d)
+• Start working on the Proposal assessment due Week 3 
+Saturday @ 9 PM
+54
+55
+Week 1, Key Dates
+When What
+Monday, 14th September @ 12 AM Team Formation opens on Moodle
+Wednesday, 16th to Friday, 18th September Week 1 labs, teams form in the lab
+Friday, 18th September @ 8 PM Team Formation closes. Project Preferences questionnaire opens. Last day for new 
+projects on the list
+Sunday, 20th September @ 10 PM Project Preferences questionnaire closes, one submission per team
+Sunday, 20th September Last day to swap labs through myUNSW
+Week 2 Workshops start
+Q & A
+56

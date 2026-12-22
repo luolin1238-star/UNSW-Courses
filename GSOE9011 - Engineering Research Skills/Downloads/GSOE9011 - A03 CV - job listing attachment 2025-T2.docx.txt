@@ -1,0 +1,33 @@
+A03 CV Development - Job Listing Attachment
+Job Advertisement Summary
+This document summarises the details of the job advertisement you have selected for your CV Development assessment task. Note: your selected job advertisement must be for an engineering and/or research position. This should help you develop a clear understanding of what the role involves and what it requires so that you can effectively communicate your suitability. It will also be used to assess how well your CV meets the requirements of the chosen job listing.
+Please fill out this document and submit it as an attachment along with your CV using the submission tool on Moodle.
+
+
+
+1. Source
+https://www.seek.com.au/job/85588847?type=standard&ref=search-standalone&origin=cardTitle#sol=9742638a7551023f6ed9fe73e9eb2735984b6c8a
+2. Job Title
+Data Scientist
+3. Role Description
+As a Data Scientist at Outcomex, you will 
+  Play a pivotal role in designing and deploying IoT solutions across various use cases.
+  Build predictive models using machine learning techniques to support intelligent decision-making.
+  Enable data-driven insights by analysing cross-domain datasets at scale.
+  Collaborate with both technical and non-technical teams to deliver impactful solutions.
+  Contribute to client engagements through development support, documentation, and demonstrations.
+  Help shape the future of intelligent systems through research and applied innovation.
+  Design and implement robust edge computing frameworks for real-time data collection.
+  Optimise IoT infrastructure to ensure reliable, scalable, and secure performance.
+
+4. Requirements for the position
+Design and deploy IoT solutions with a strong foundation in edge computing and real-time data processing.
+Develop and implement predictive models using Python and ML/AI frameworks such as TensorFlow, PyTorch, and Scikit-learn.
+Analyse large-scale IoT datasets with a focus on anomaly detection, optimisation, and actionable insights.
+Create intuitive dashboards and visualisations using Power BI, Matplotlib, Plotly, and Apache Superset.
+Manage cloud-based production environments using AWS, Azure DevOps, Kubernetes, and ChirpStack.
+Work with SQL (PostgreSQL) and NoSQL databases, and utilise querying tools like Trino.
+Support system integration, data modelling, and architecture design for development and consulting projects.
+Engage in client-facing activities including pre-sales, solution consulting, support, and training.
+Communicate effectively across teams and present findings to diverse stakeholders.
+Maintain current knowledge through certifications in data science, cloud computing, and IoT.

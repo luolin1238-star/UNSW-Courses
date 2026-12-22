@@ -1,0 +1,437 @@
+1
+COMP9511 Human Computer Interaction
+Assignment 1 Term 1, 2026
+User Interface Analysis & Critique
+Name: Luolin Guo
+Student number: student
+Tutor: Peter Tran
+Tutorial time:11am-1am, Tuesday
+2
+1 Introduction
+The UK citizen advice website https://www.citizensadvice.org.uk/ offers free legal and debt advice to the British public. It provides 
+information on a variety of topics, including social security, housing, employment, liability, immigration, and debt management. It aims to help 
+people understand their rights and find solutions to legal or economic problems in their daily lives. The site aims to support a diverse group of 
+users, including lawyers and digitally savvy individuals, as well as those with limited legal knowledge or experience with digital technologies. 
+Therefore, usability and accessibility are particularly important to the site, ensuring users can easily find reliable information and complete their 
+tasks effectively.
+2 Issue table
+Refe
+renc
+e
+Seve
+rity
++/- Principle Description Effects on
+usability 
+goals
+Effects on the 
+user 
+experience 
+goals
+Screenshot
+3
+1 2 Negative Aesthetic 
+and 
+minimalist 
+design 
+(Heuristics
+)
+On a first visit to a 
+website, a pop-up 
+window requesting 
+cookie consent 
+occupies most of the 
+screen, obscuring the 
+main page and 
+disrupting the user's 
+initial interaction with 
+the site. This can hinder 
+navigation and distract 
+from important tasks, 
+such as searching for 
+legal advice or 
+information.
+Efficiency Annoying
+Frustrating
+2 2 Negative Structure 
+and layout 
+(Design 
+Principles)
+The homepage contains 
+a large amount of 
+information, including 
+navigation menus, 
+search fields, 
+advertisements, and 
+sections of popular 
+content. There is 
+insufficient white 
+space, making it 
+difficult to quickly find 
+Learnability
+Memorabili
+ty
+Frustrating
+Boring
+4
+the most important 
+tasks or content.
+3 2 positive Flexibility 
+and 
+Efficiency 
+of Use 
+(Heuristics
+)
+The main page features 
+a convenient search 
+field, allowing users to 
+quickly find the advice 
+or information they 
+need. This feature 
+allows them to bypass 
+complex navigation 
+menus and find the 
+information they need 
+directly.
+Efficiency
+Utility
+Helpful
+Satisfying
+4 2 positive Match 
+between 
+system 
+and the 
+real world 
+(Heuristics
+)
+The navigation menu 
+uses clear and familiar 
+categories, such as 
+"Benefits" and "works," 
+to make it easy for 
+users to find the 
+information they need, 
+even without prior 
+knowledge of the 
+system.
+Learnability Helpful
+5
+5 3 Negative Consistenc
+y and 
+Standards 
+(Heuristics
+); 
+Recognitio
+n rather 
+than recall 
+(Heuristics
+)
+The homepage have
+two separate search 
+bars, but their 
+functional differences 
+are not clearly 
+explained. This makes it 
+difficult to determine 
+whether they serve the 
+same function or 
+different purposes, 
+reducing the clarity and 
+effectiveness of the 
+homepage.
+Learnability
+Efficiency
+Frustrating
+Annoying
+6 2 Negative Aesthetic 
+and 
+minimalist 
+design 
+(Heuristics
+)
+This page displays a 
+large number of links—
+almost 20 on a single 
+page. Such a long list 
+can make navigation 
+difficult and make it 
+difficult to find the 
+information you need. 
+Users may feel 
+overwhelmed by the 
+sheer number of links.
+Learnability
+Efficiency
+Frustrating
+Boring
+6
+7 1 positive Visibility 
+(Design 
+Principles)
+The text in the footer 
+has a strong contrast 
+with the background 
+color and reach AA 
+level, making the 
+content easy to read. 
+This is particularly 
+beneficial for 
+accessibility and for 
+users with visual 
+impairments.
+Effectivenes
+s
+Learnability
+Helpful
+Satisfying
+8 2 Negative Flexibility 
+and 
+efficiency 
+of use 
+(Heuristics
+)
+The article page is very 
+long and requires 
+significant scrolling to 
+reach different sections 
+of the content. There is 
+no quick navigation, 
+sidebar anchor, or 
+“back to top” button to 
+help users move 
+between sections 
+efficiently. Users who 
+want to revisit previous 
+sections must scroll 
+manually through large 
+amounts of text.
+Efficiency Frustrating
+Boring
+7
+9 1 Positive Flexibility 
+and 
+efficiency 
+of use 
+(Heuristics
+)
+The text of this article 
+includes various 
+hyperlinks .These links 
+allow users to quickly 
+navigate to relevant 
+materials or support 
+pages without the need 
+for manual searching. 
+Efficiency
+Effectivenes
+s
+Helpful
+Satisfying
+10 1 positive Recognitio
+n rather 
+than recall 
+(Heuristics
+)
+The page uses 
+expandable accordion￾style sections to 
+organize detailed 
+information. Users can 
+expand only the 
+sections they need, 
+reducing visual clutter 
+and helping them find 
+the content they need 
+faster.
+Efficiency
+Learnability
+Helpful
+Satisfying
+8
+11 2 negative Flexibility 
+and
+efficiency 
+of use 
+(Heuristics
+)
+The search results page 
+offers very limited 
+filtering options ("Filter 
+- Advice"). Further 
+refinement of results by 
+category (topic, date, 
+relevance, etc.) is not 
+possible. As a result, 
+searching becomes 
+more difficult when 
+many similar results 
+appear.
+Efficiency
+Effectivenes
+s
+Frustrating
+12 2 negative Error 
+preventio
+n 
+(Heuristics
+)
+The postcode search 
+field doesn't provide 
+any indication of the 
+required input format 
+before submitting a 
+query. For example, if 
+the user enters 
+"London," the system 
+only displays an error 
+message after clicking 
+the search button.
+Efficiency
+Effectivenes
+s
+Frustrating
+9
+13 2 negative Aesthetic 
+and 
+minimalist 
+design 
+(Heuristics
+)
+Important information, 
+such as the national 
+phone number and 
+contact information, 
+only appears after 
+scrolling down the 
+page. Users may have 
+to read several 
+paragraphs to find key 
+contacts, which can 
+slow down the 
+information search 
+process.
+Efficiency
+Learnability
+Frustrating
+10
+3. Analysis of negative Issues
+Issue 1 – Cookie consent popup
+When a user first visits the Citizen Advice website, a large cookie consent pop-up window 
+appears, occupying most of the screen. This design can disrupt the initial interaction 
+between the user and the website, preventing the user from accessing important 
+information immediately.
+This issue relates to the heuristics of aesthetics and minimalist design. Interfaces should not 
+display unnecessary information that could distract users from performing their main 
+tasks .This issue could negatively impact user-friendliness goals (e.g., efficiency), as users 
+must first close the pop-up window before they can proceed with their task. It could also be 
+an experience that frustrates users.
+One possible solution is to display a smaller, less noticeable cookie notification bar at the top 
+of the page, allowing users to continue browsing while making a choice.
+Issue 2 – Homepage information overload
+The homepage includes a navigation menu, search box, announcements, and popular 
+content sections, but the page layout displays too many elements at once, which may 
+confuse users when quickly identifying key functions.
+This issue is closely related to the Aesthetic and Minimalist Design heuristic. The interface 
+should display only the most essential information to the user, allowing them to focus on the 
+primary task. Too many elements can disrupt the visual hierarchy and hinder the 
+achievement of interface goals such as learning and usability. New users may be unsure 
+where to start, which could increase the time required to locate essential information.
+To address this issue, the website can be customized by emphasizing the search function and 
+reducing the prominence of supported content.
+11
+Issue 5 – Two search bars on the homepage
+Homepage has two separate search boxes located in different parts of the page. However, 
+the user has not clearly defined the functional differences between these search boxes.
+The problem involves heuristic methods that are linked to groups, standards, and preferred 
+as opposed to pleasant perceptual experiences. If the purposes of such elements are unclear, 
+users may become confused about which choice to use.The issue may affect the user 
+attention strategy's objectives, such as learning impact and efficiency, as the user may spend 
+additional time determining which search tool is suitable for their work.
+One possible solution is to leave only one main search function on the homepage.
+Issue 6 – Too many links on a page
+Some sections of web pages display numerous links to separate subcategories. In some 
+cases, a single list may contain around 20 link locations.
+This is related to the heuristics of aesthetics and minimalism. Additionally, displaying too 
+many links can cause users to feel anxious and make it difficult to quickly find meaning.
+This can negatively impact usability goals such as effectiveness and learning ease. Users may 
+spend more time searching for links and could miss important information.
+To address this issue, you can use grouping by related link categories or validated segments 
+to reduce visual clutter.
+Issue 8 – Long article pages
+Many article pages on a citizen advice website are very long, so it takes a lot of scrolling to 
+read the entire content. However, this page does not offer quick navigation tools such as a
+table of contents, an anchor link or a back to top button.
+12
+This problem is related to the evolutionary principles of flexibility and utilization efficiency. 
+Navigation support and scroll most of the text manually to find specific information without 
+going back to the top. This can reduce efficiency and lead to a depressed user experience.
+A potential solution is to include a directory with an anchor link at the beginning of the 
+article and provide a back to top button for navigation.
+Issue 11 – Limited filtering options
+The search results page offers only limited filter options . You cannot use other categories 
+such as topic, date or relevance to detail your search results.
+This problem is related to the development of flexibility and utilization efficiency. Users 
+should be able to quickly find relevant information by breaking down the results. When 
+filtering options are limited, users may have to manually navigate many results, which can 
+reduce efficiency and increase cognitive effort.
+You can improve the problem by introducing advanced filtering options such as topic 
+categories, post dates.
+Issue 12 – Lack of input guidance
+There are no clear instructions on the format to enter in the postcode search field before a 
+user submits a query. Users may enter incorrect information and have to click the search 
+button to display an error message.
+This issue is related to the error prevention development formula. The interface should 
+provide a clear explanation before performing a task to help the user avoid errors. Failure to 
+enter instructions may result in unnecessary execution errors when the user tries to 
+complete the search.
+A possible solution is to guide the user before submitting, including example input text such 
+as "Example: EC1A 4HD" under the search field.
+13
+Issue 13 – Important information hidden
+Important information, such as national phone numbers and contacts, is displayed further 
+down the page, and users can scroll to find some parts.
+This issue relates to structural and layout design principles. Important information should be 
+placed in a prominent location so that users can easily access it.When it is difficult to find 
+important contacts, users can spend unnecessary time searching for profiles, which can 
+reduce efficiency.
+A possible solution is to highlight important contact information near the top of the page or 
+place it in a prominent part.
+4. Adaptive Interface Analysis
+The mobile version of the Citizens Advice website presents several adaptive interface 
+usability issues.
+First, the mobile interface does not have a clear return page button, to return to the previous 
+page or section. Users must rely on the browser's back function, so that navigation efficiency 
+may decrease.
+Secondly, the search function of the mobile interface is shown only with small icons. With 
+small touch screens, this icon can be prominent or precisely clickable, especially for users 
+with limited accuracy of electric machines.
+Third, the mobile interface still shows several navigation items on the top bar. This layout 
+involves valuable screen space, Therefore, it may not be optimized for small screens.
+These issues can affect accessibility goals such as efficiency and ease of learning. Possible 
+improvements include expands the touch targets of interactive elements, provides clearer 
+navigation control and the introduction of the Hamburg menu, which allows navigation.
+14
+5. Accessibility Analysis
+The Citizens Advice website also presents some accessibility issues that may affect users with 
+different needs.
+One accessibility issue relates to touch target size. Using Chrome Dev Tools inspection, the 
+clickable search button was measured as approximately 60.69 × 24.8 pixels. According to 
+WCAG 2.5.5 Target Size, interactive elements should have a minimum touch target size of 44 
+pixels to ensure they are easy to tap on touch devices. The smaller height may make it 
+difficult for users to accurately select the button.
+Another accessibility issue involves the visibility of the focus indicator when navigating with a 
+keyboard. According to WCAG 2.4.7 Focus Visible. When pressing Tab to move between 
+elements, the selection outline appears yellow. However, in some areas, this outline blends 
+with the orange background, making it difficult to identify the selected element.
+To improve accessibility, consider increasing the tap target for interactive elements and using 
+a higher-contrast selection indicator, such as dark blue, to ensure optimal visibility when 
+navigating with a keyboard.
+6 Sketch 
+6.1 sketch of improved negative issue
+15
+16
+17
+18
+19
+6.2 sketch of improved Adaptive interface
+20
+6.3 sketch of improved Accessibility issue
+21

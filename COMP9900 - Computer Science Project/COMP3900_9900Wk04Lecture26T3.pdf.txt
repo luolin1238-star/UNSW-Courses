@@ -1,0 +1,446 @@
+School of Computer Science and Engineering (CSE)
+COMP9900 Information Technology Project
+COMP3900 Computer Science Project
+2026 Term 3
+Week 4 Lecture
+Dr Rachid Hamadi
+Course Convenor and Lecturer in Charge
+Outline
+• Introduction to Project Management
+• Progressive Demo A
+• Retrospective A
+• Week 4 Lab Tasks
+• Week 5 Industry Lecture – CI/CD from Atlassian
+• Q & A
+Introduction to Project Management
+What is a Project?
+Definition of a Project
+• "A project is a temporary endeavour undertaken to create a unique
+product, service or result" (PMI, 2018)
+• "... a unique endeavour that has a beginning and an end" (Baca, 2007) 
+• "A project is an endeavour to accomplish a specific objective through 
+a unique set of interrelated tasks and the effective utilization of 
+resources" (Gido & Clements, 2003) 
+4
+What is a Project?
+Project Attributes
+• Projects come in all shapes and sizes, and it is important to 
+distinguish between organisational operations and projects
+• The following attributes help to identify projects 
+➢ objective
+➢ temporary
+➢ unique
+➢ interdependent tasks
+➢ resources
+➢ customer
+➢ uncertainty
+5
+What is a Project?
+Examples of Projects
+• Projects can be large or small and involve one person or 
+thousands of people. They can be done in one day or take years
+to complete
+• Examples of projects
+➢ staging a theatrical production
+➢ developing and introducing a new product
+➢ planning a wedding
+➢ designing and implementing a computer system 
+➢ modernising a factory
+➢ rebuilding a town after a natural disaster (Gido & Clements, 2003)
+6
+The Triple Constraint
+Definition of the Triple Constraint
+• Every project is constrained in different ways by its scope, 
+time, and cost goals
+• The scope constraint refers to what must be done to produce 
+the project's end result 
+• The time constraint refers to the amount of time available to 
+complete a project
+• The cost constraint refers to the budgeted amount available 
+for the project 
+• These limitations are sometimes referred to in project 
+management as the triple constraint
+7
+The Triple Constraint
+The Triple Constraint
+(Schwalbe, 2018)
+8
+The Triple Constraint
+Quadruple Constraint
+• Quality is often a key factor in projects, as is customer or 
+sponsor satisfaction
+• Some people, in fact, refer to the quadruple constraint of project 
+management, including quality along with scope, time and cost
+• Others believe that quality considerations, including customer 
+satisfaction, must be part of setting the scope, time and cost 
+goals of a project
+• A project team may meet scope, time and cost goals but fail to 
+meet quality standards or satisfy their sponsor, if they have not 
+adequately addressed these concerns
+9
+What is Project Management?
+Definition of Project Management
+• Project management is the application of knowledge, skills, 
+tools and techniques to project activities to meet project 
+requirements (PMI, 2018) 
+• Project managers must not only endeavour to meet specific 
+scope, time, cost, and quality goals of projects, they must 
+also organize the entire process to meet the needs and 
+expectations of the people involved in or affected by project 
+activities (Schwalbe, 2018)
+10
+What is Project Management?
+Advantages of Project Management
+• Project management is an advanced and specialised branch of management
+• Benefits include:
+• improved customer relations
+• shorter development times
+• lower costs and higher profits
+• produces higher quality and increased reliability
+• improves productivity
+• facilitates better internal coordination
+• informs stakeholders
+• provides assurance and reduces risk
+• provides tools and environment to plan, monitor, track, and manage schedules, 
+resources, costs, and quality
+• sets up a history or metrics base for future planning as well as good 
+documentation
+• fosters an environment where team members learn and grow
+11
+What is Project Management?
+The PMI and PMBOK
+• The Project Management Institute (PMI) http://www.pmi.org/ is 
+the world’s leading not-for-profit association for the project 
+management profession (PMI, 2018) 
+• Primary goal is to advance the practice, science and profession in a 
+conscientious and proactive manner
+• Membership supports all project professionals to pursue a new 
+balance of global and local best practices, relationship building and 
+sharing resources
+• The PMI is the world leader in the production of project 
+management literature in particular the PMBOK® guide
+12
+What is Project Management?
+The Project Management Framework (Schwalbe, 2018)
+13
+Project Management Skills
+Project Management Job Functions
+• Tasks include:
+➢ define scope
+➢ identify stakeholders
+➢ develop detailed task list
+➢ estimate time requirements 
+➢ identify resources and budget 
+➢ evaluate project requirements 
+➢ identify and evaluate risks 
+➢ contingency plan 
+➢ identify interdependencies 
+➢ identify and track critical milestones 
+➢ participate in project phase review 
+➢ secure needed resources
+➢ manage the change control process 
+➢ report project status
+14
+Project Management Skills
+Suggested Skills
+• PMI (2018) requires the following:
+• project management body of knowledge (PMBOK) guide
+• application area knowledge, standards and regulations 
+• understanding the project environment
+• general knowledge and skills
+• interpersonal skills
+• Project management authors suggest:
+• communicator, analyst, strategist, coordinator, documenter, 
+problem solver, manager, and leader (Baca, 2007)
+• personal characteristics (Nicholas, 2001)
+15
+Project Management Skills
+Profile of a complete project manager (Burke & Barron, 2014)
+16
+Process Groups
+Project Processes
+• Project management is integrative and viewed as a number of related processes
+• Projects are composed of processes 
+• Process is
+➢ a series of actions bringing about a result 
+➢ concerned with describing and organising the work of the project
+➢ performed by people 
+➢ fall into major categories of project management and product-oriented processes
+17
+Process Groups
+• Grouped into five categories known as process groups
+• Processes are interlinked
+• Groups
+• initiating
+• planning
+• executing
+• controlling
+• closing
+18
+Process Groups
+Level of activity and overlap of process groups over time (Schwalbe, 2018; PMI, 2018)
+19
+Process Groups
+Project Initiation
+• Purpose
+• main goal is to formally select and start of projects or phase
+• some use a pre-initiation phase (business case)
+• Key outputs
+• assign project manager
+• identify key stakeholders
+• project charter 
+20
+Process Groups
+Project Planning
+• Overview
+• to guide execution
+• every knowledge area includes planning information
+• Key outputs
+• team contract 
+• scope statement
+• work breakdown structure (WBS) 
+• project schedule (Gantt chart)
+• cost management plan
+21
+Process Groups
+Project Executing
+• Overview
+• takes most time and most resources
+• important output of execution is work results
+• PMs use leadership skills to handle challenges
+• Key outputs include
+• work results
+• deliverables
+• baseline changes
+22
+Process Groups
+Project Monitoring and Controlling
+• Overview
+• measuring progress toward objectives, monitoring deviation from plan, and 
+corrections
+• affects all process groups and occurs during all phases of the project life 
+cycle
+• Key outputs include
+• work results
+• change requests
+• schedule updates
+• budget updates
+• risk updates
+• status reports
+23
+Process Groups
+Project Closing
+• Overview
+• gain stakeholder and customer acceptance of product and 
+bring project or phase, to an end
+• unfinished projects should be closed out to learn from the 
+past
+• Key outputs include
+• lessons learned report
+• project archives
+• project final report
+• formal acceptance and closure
+24
+25
+In Week 7
+Project 
+Management 
+Process Groups
+(Schwalbe, 2018)
+In Week 7
+In Week 8
+Progressive Demo A
+• Progressive Demo A provide an opportunity to showcase 
+Sprint 1 user stories and how well your team has 
+developed functionality to support these
+• The completed user stories to be demonstrated are shown 
+in Jira and described, with these user stories having the 
+correct status “Done” (or “In Progress” if acceptance 
+criteria not yet satisfied or not yet completed) in Jira
+• Your team should demonstrate the functionality used to 
+support each completed user story
+Progressive Demo A
+27
+One way to conduct the demo is described below:
+• Use Jira and your developed system so far (from your 
+team GitLab repo) to do the demo
+• For each user story:
+• show, read, and describe the completed user story from 
+Jira, also showing its ideally ‘Done’ status in Jira
+• walk-through and demonstrate the completed functionality 
+described in the user story using your developed software
+Progressive Demo A
+28
+• The progressive demonstration should not go 
+beyond 12 minutes and no less than 10 minutes
+• Team members absent for a progressive demo will 
+receive zero (0) mark for that demo
+• Not necessarily all team members speak during the 
+progressive demo (at least 2-3 members with roughly 
+equal time)
+• However, all team members should be involved in 
+preparing it and being present
+Progressive Demo A
+29
+• Progressive Demo A is in your Week 5 lab and is 
+worth 5%
+• Submit the demo recording to Moodle by 
+Week 5 Saturday 17/10/26 @ 9pm
+• Record your live demo in the lab. Do not edit it or 
+record it again
+• In person, record your screen and audio. Online, 
+also record the speaker’s video
+Progressive Demo A
+30
+• After the lab demo, demo Sprint 1 to your client as 
+soon as possible and record their feedback in 
+meeting minutes
+• Your Product Owner sends the minutes to your client 
+and tutor before the end of Week 5
+• Progressive Demo B is in Week 8, and the Final 
+Project Demo is in Week 10
+Progressive Demo A
+31
+Progressive Demo A: from the Moodle specification
+32
+Source: Moodle, Progressive Demo A Specification
+Retrospective A
+• Retrospective A is a reflective activity where team members 
+meet to think about their teamwork process over Sprint 1
+• The team will discuss:
+• What went well
+• What did not go so well
+• What the team members should try over the next sprint to improve
+their teamwork process
+• How the workshop sessions so far are helping you with your project
+Retrospective A
+34
+• This meeting should follow soon after the Sprint 1 
+demo (usually in the same day)
+• At least one team member should be assigned
+responsibility for attempting to enforce or follow up on 
+each action on the ‘to try’ list
+• Team members absent for the retrospective meeting, 
+as per the brief document’s members present/absent 
+list, will receive zero (0) mark out of 2.5 for 
+Retrospective A
+Retrospective A
+35
+• One team member submits the brief retrospective report
+to Moodle. The Scrum Master runs the meeting
+• The retrospective report (usually 2-3 pages) includes:
+• A title page: submission date, meeting date and time, members 
+present and absent
+• A section describing what went well
+• A section describing what did not go so well
+• A section describing actions 'to try' next sprint
+• Actions must be concrete and measurable
+• Each 'to try' action has a person responsible for it
+• A section reflecting on workshop sessions so far
+Retrospective A
+36
+• Retrospective A is worth 2.5%
+• Submit the retrospective report to Moodle by 
+Week 5 Saturday 17/10/26 @ 9pm
+• Late submissions lose 5% per day
+• Retrospective B is in Week 8, right after 
+Progressive Demo B
+Retrospective A
+37
+Week 5 deadlines
+38
+Source: Moodle, Assessments Summary Table
+Week 4 Lab Tasks
+Week 4 Lab Tasks
+• Your proposal is being marked. Feedback will be given as 
+comments in the Moodle rubric
+• Get a quick feedback during Week 4 lab from your 
+tutor/mentor about your proposal if there are obvious concerns 
+so that you can take them into account for your Progressive 
+Demo A in your Week 5 lab
+• Note that we will not be accepting any new/improved version of 
+the proposal. We will mark the version you submitted to 
+Moodle
+• The feedback, if any, should be taken into consideration in Jira
+40
+Week 4 Lab Tasks (cont’d)
+• Discuss Progressive Demo A with your tutor/mentor
+• It is in your Week 5 lab (worth 5%). Submit the recording to 
+Moodle by Week 5 Saturday 17/10/26 @ 9pm
+• See the requirements on the Progressive Demo A page in 
+Moodle
+• Each progressive demo should take no more than 12 
+minutes and no less than 10 minutes
+• A group member absent for the progressive demo cannot 
+receive a mark for that demo
+41
+Week 4 Lab Tasks (cont’d)
+• Not necessarily all team members speak during the 
+progressive demo. However, all team members must be 
+involved in preparing it and being present
+• Discuss Retrospective A requirements with your 
+tutor/mentor
+• See the requirements on the Retrospective A page in 
+Moodle
+• Teams need to hold their retrospective meeting as soon as 
+possible after the demo (preferably the same day)
+• Submit your Retrospective A report (worth 2.5%) to 
+Moodle by Week 5 Saturday 17/10/26 @ 9pm
+42
+Week 4 Lab Tasks (cont’d)
+• Discuss your Sprint 1 progress with your tutor/mentor 
+using your Jira board and team GitLab repo
+• All team members must contribute, and their work 
+must show in Jira and GitLab
+• Include discussion about what user stories you plan to 
+present in your Week 5 Progressive Demo A if different 
+from what is in the proposal
+• More importantly, keep having meetings regularly with 
+your client and get feedback from them
+43
+Week 4 Lab Tasks (cont’d)
+• Interim Peer Assessment 1 (worth 2%) is due by 
+Week 5 Sunday 18/10/26 @ 9pm
+• It counts towards Individual Contributions and 
+Teamwork (worth 20%)
+• Late submissions are not accepted for the peer 
+assessments
+• If you are experiencing any group issues, please do let 
+your tutor/mentor know as early as possible
+44
+References
+45
+• Baca, C.M. (2007). Project management for mere mortals. Addison￾Wesley.
+• Blake, R., & Mouton, J. (1964). The managerial grid. Gulf.
+• Burke, R., & Barron, S. (2014). Project management leadership: Building 
+creative teams (2nd ed.). John Wiley & Sons.
+• Gido, J., & Clements, J.P. (2003). Successful project management (3rd 
+ed.). Thomson. 
+• Davidson, P., Simon, A., Gottschalk, L., Hunt, J., Wood, G., & Griffin, R. 
+(2006). Management - Core concepts and skills. John Wiley.
+• Kerzner, H. (2006). Project management - A system approach to 
+planning, scheduling and controlling (9th ed.). Hoboken, NJ: Wiley. 
+• Larson, E. W., & Gray, C. F. (2021). Project management: the managerial 
+process, 8th edition, McGraw-Hill.
+• Nicholas, J.M. (2001). Project management for business and 
+technology (2nd ed.). Upper Saddle River, NJ: Pearson/Prentice Hall.
+• Pinto, J. (2010). Project management - Achieving competitive advantage. 
+Pearson.
+• PMI (2018). Guide to the Project Management Body of Knowledge. Project 
+Management Institute.
+• Posner, B. (1986). What's all the fighting about? Conflicts in project 
+management. IEEE Transactions on Engineering Management, 33, 207-211.
+• Robbins, S. P., Millett, B., Cacioppe, R., & Waters-Marsh, T. (1998). 
+Organisational behaviour - Leading and managing in Australia and New 
+Zealand (2nd ed.). Prentice Hall.
+• Saeed, T., Almas, S., Anis-ul-Haq, M., & Niazi, G. (2014). Leadership styles: 
+Relationship with conflict. International Journal of Conflict Management, 
+25(3), 214 - 225.
+• Schwalbe, K. (2018). Information technology project management (9th ed.). 
+Cengage Learning.
+UNSW E-Book:
+https://ebookcentral.proquest.com/lib/unsw/reader.action?docID=[redacted]
+References (cont’d)
+46
+Week 5 Industry Lecture – CI/CD from Atlassian
+Q & A

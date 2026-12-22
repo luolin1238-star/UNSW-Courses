@@ -1,0 +1,534 @@
+[redacted].docx
+a01 user
+Document Details
+Submission ID
+trn:oid:::1:[redacted]
+Submission Date
+Mar 13, 2026, 3:27 PM GMT+8
+Download Date
+Mar 13, 2026, 3:31 PM GMT+8
+File Name
+[redacted].docx
+File Size
+966.1 KB
+21 Pages
+2,040 Words
+11,432 Characters
+Page 1 of 23 - Cover Page Submission ID trn:oid:::1:[redacted]
+Page 1 of 23 - Cover Page Submission ID trn:oid:::1:[redacted]
+Turnitin
+No Repository
+No Repository
+*% detected as AI
+AI detection includes the possibility of false positives. Although some text in 
+this submission is likely AI generated, scores below the 20% threshold are not 
+surfaced because they have a higher likelihood of false positives.
+Caution: Review required.
+It is essential to understand the limitations of AI detection before making decisions 
+about a student’s work. We encourage you to learn more about Turnitin’s AI detection 
+capabilities before using the tool.
+Disclaimer
+Our AI writing assessment is designed to help educators identify text that might be prepared by a generative AI tool. Our AI writing assessment may not always be accurate (i.e., our AI models 
+may produce either false positive results or false negative results), so it should not be used as the sole basis for adverse actions against a student. It takes further scrutiny and human 
+judgment in conjunction with an organization's application of its specific academic policies to determine whether any academic misconduct has occurred.
+Frequently Asked Questions
+How should I interpret Turnitin's AI writing percentage and false positives?
+The percentage shown in the AI writing report is the amount of qualifying text within the submission that Turnitin’s AI writing 
+detection model determines was either likely AI-generated text from a large-language model or likely AI-generated text that was 
+likely revised using an AI paraphrase tool or word spinner.
+False positives (incorrectly flagging human-written text as AI-generated) are a possibility in AI models.
+AI detection scores under 20%, which we do not surface in new reports, have a higher likelihood of false positives. To reduce the 
+likelihood of misinterpretation, no score or highlights are attributed and are indicated with an asterisk in the report (*%).
+The AI writing percentage should not be the sole basis to determine whether misconduct has occurred. The reviewer/instructor 
+should use the percentage as a means to start a formative conversation with their student and/or use it to examine the submitted 
+assignment in accordance with their school's policies.
+What does 'qualifying text' mean?
+Our model only processes qualifying text in the form of long-form writing. Long-form writing means individual sentences contained in paragraphs that make up a 
+longer piece of written work, such as an essay, a dissertation, or an article, etc. Qualifying text that has been determined to be likely AI-generated will be 
+highlighted in cyan in the submission, and likely AI-generated and then likely AI-paraphrased will be highlighted purple.
+Non-qualifying text, such as bullet points, annotated bibliographies, etc., will not be processed and can create disparity between the submission highlights and the 
+percentage shown.
+Page 2 of 23 - AI Writing Overview Submission ID trn:oid:::1:[redacted]
+Page 2 of 23 - AI Writing Overview Submission ID trn:oid:::1:[redacted]
+1 
+COMP9511 Human Computer InteracƟon
+Assignment 1 Term 1, 2026 
+User Interface Analysis & CriƟque
+Name: Luolin Guo 
+Student number: student 
+Tutor: Peter Tran 
+Tutorial Ɵme:11am-1am, Tuesday 
+ 
+ 
+Page 3 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 3 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+2 
+1 IntroducƟon
+The UK ciƟzen advice website hƩps://www.ciƟzensadvice.org.uk/ offers free legal and debt advice to the BriƟsh public. It provides 
+informaƟon on a variety of topics, including social security, housing, employment, liability, immigraƟon, and debt management. It aims to help 
+people understand their rights and find soluƟons to legal or economic problems in their daily lives. The site aims to support a diverse group of 
+users, including lawyers and digitally savvy individuals, as well as those with limited legal knowledge or experience with digital technologies. 
+Therefore, usability and accessibility are parƟcularly important to the site, ensuring users can easily find reliable informaƟon and complete their 
+tasks effecƟvely.
+2 Issue table 
+Refe
+renc
+e 
+Seve
+rity 
++/- Principle DescripƟon Effects on 
+usability 
+goals 
+Effects on the 
+user 
+experience 
+goals 
+Screenshot 
+Page 4 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 4 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+3 
+1 2 NegaƟve AestheƟc 
+and 
+minimalist 
+design 
+(HeurisƟcs
+) 
+On a first visit to a 
+website, a pop-up 
+window requesƟng 
+cookie consent 
+occupies most of the 
+screen, obscuring the 
+main page and 
+disrupƟng the user's 
+iniƟal interacƟon with 
+the site. This can hinder 
+navigaƟon and distract 
+from important tasks, 
+such as searching for 
+legal advice or 
+informaƟon.
+Efficiency Annoying 
+FrustraƟng
+2 2 NegaƟve Structure 
+and layout 
+(Design 
+Principles) 
+The homepage contains 
+a large amount of 
+informaƟon, including 
+navigaƟon menus, 
+search fields, 
+adverƟsements, and 
+secƟons of popular 
+content. There is 
+insufficient white 
+space, making it 
+difficult to quickly find 
+Learnability
+Memorabili
+ty 
+FrustraƟng
+Boring 
+Page 5 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 5 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+4 
+the most important 
+tasks or content. 
+3 2 posiƟve Flexibility 
+and 
+Efficiency 
+of Use 
+(HeurisƟcs
+) 
+The main page features 
+a convenient search 
+field, allowing users to 
+quickly find the advice 
+or informaƟon they 
+need. This feature 
+allows them to bypass 
+complex navigaƟon 
+menus and find the 
+informaƟon they need 
+directly. 
+Efficiency 
+UƟlity
+Helpful 
+SaƟsfying
+4 2 posiƟve Match 
+between 
+system 
+and the 
+real world 
+(HeurisƟcs
+) 
+The navigaƟon menu 
+uses clear and familiar 
+categories, such as 
+"Benefits" and "works," 
+to make it easy for 
+users to find the 
+informaƟon they need, 
+even without prior 
+knowledge of the 
+system. 
+Learnability Helpful 
+Page 6 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 6 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+5 
+5 3 NegaƟve Consistenc
+y and 
+Standards 
+(HeurisƟcs
+); 
+RecogniƟo
+n rather 
+than recall 
+(HeurisƟcs
+) 
+The homepage have 
+two separate search 
+bars, but their 
+funcƟonal differences 
+are not clearly 
+explained. This makes it 
+difficult to determine 
+whether they serve the 
+same funcƟon or 
+different purposes, 
+reducing the clarity and 
+effecƟveness of the 
+homepage. 
+Learnability
+Efficiency 
+FrustraƟng
+Annoying 
+6 2 NegaƟve AestheƟc 
+and 
+minimalist 
+design 
+(HeurisƟcs
+) 
+This page displays a 
+large number of links—
+almost 20 on a single 
+page. Such a long list 
+can make navigaƟon 
+difficult and make it 
+difficult to find the 
+informaƟon you need. 
+Users may feel 
+overwhelmed by the 
+sheer number of links. 
+Learnability
+Efficiency 
+FrustraƟng
+Boring 
+Page 7 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 7 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+6 
+7 1 posiƟve Visibility 
+(Design 
+Principles)
+The text in the footer 
+has a strong contrast 
+with the background 
+color and reach AA 
+level, making the 
+content easy to read. 
+This is parƟcularly 
+beneficial for 
+accessibility and for 
+users with visual 
+impairments.
+EffecƟvenes
+s
+Learnability
+Helpful
+SaƟsfying
+8 2 NegaƟve Flexibility 
+and 
+efficiency 
+of use 
+(HeurisƟcs
+)
+The arƟcle page is very 
+long and requires 
+significant scrolling to 
+reach different secƟons 
+of the content. There is 
+no quick navigaƟon, 
+sidebar anchor, or 
+“back to top” buƩon to 
+help users move 
+between secƟons 
+efficiently. Users who 
+want to revisit previous 
+secƟons must scroll 
+manually through large 
+amounts of text.
+Efficiency FrustraƟng
+Boring
+Page 8 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 8 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+7 
+9 1 PosiƟve Flexibility 
+and 
+efficiency 
+of use 
+(HeurisƟcs
+) 
+The text of this arƟcle 
+includes various 
+hyperlinks .These links 
+allow users to quickly 
+navigate to relevant 
+materials or support 
+pages without the need 
+for manual searching. 
+Efficiency 
+EffecƟvenes
+s 
+Helpful 
+SaƟsfying
+10 1 posiƟve RecogniƟo
+n rather 
+than recall 
+(HeurisƟcs
+) 
+The page uses 
+expandable accordion￾style secƟons to 
+organize detailed 
+informaƟon. Users can 
+expand only the 
+secƟons they need, 
+reducing visual cluƩer 
+and helping them find 
+the content they need 
+faster. 
+Efficiency 
+Learnability 
+Helpful 
+SaƟsfying
+Page 9 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 9 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+8 
+11 2 negaƟve Flexibility 
+and 
+efficiency 
+of use 
+(HeurisƟcs
+) 
+The search results page 
+offers very limited 
+filtering opƟons ("Filter 
+- Advice"). Further 
+refinement of results by 
+category (topic, date, 
+relevance, etc.) is not 
+possible. As a result, 
+searching becomes 
+more difficult when 
+many similar results 
+appear. 
+Efficiency 
+EffecƟvenes
+s 
+FrustraƟng
+12 2 negaƟve Error 
+prevenƟo
+n 
+(HeurisƟcs
+) 
+The postcode search 
+field doesn't provide 
+any indicaƟon of the 
+required input format 
+before submiƫng a 
+query. For example, if 
+the user enters 
+"London," the system 
+only displays an error 
+message aŌer clicking 
+the search buƩon.
+Efficiency 
+EffecƟvenes
+s 
+FrustraƟng
+Page 10 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 10 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+9 
+13 2 negaƟve AestheƟc 
+and 
+minimalist 
+design 
+(HeurisƟcs
+) 
+Important informaƟon, 
+such as the naƟonal 
+phone number and 
+contact informaƟon, 
+only appears aŌer 
+scrolling down the 
+page. Users may have 
+to read several 
+paragraphs to find key 
+contacts, which can 
+slow down the 
+informaƟon search 
+process. 
+Efficiency 
+Learnability 
+FrustraƟng
+ 
+Page 11 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 11 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+10 
+3. Analysis of negaƟve Issues
+Issue 1 – Cookie consent popup 
+When a user first visits the CiƟzen Advice website, a large cookie consent pop-up window 
+appears, occupying most of the screen. This design can disrupt the iniƟal interacƟon 
+between the user and the website, prevenƟng the user from accessing important 
+informaƟon immediately.
+This issue relates to the heurisƟcs of aestheƟcs and minimalist design. Interfaces should not 
+display unnecessary informaƟon that could distract users from performing their main 
+tasks .This issue could negaƟvely impact user-friendliness goals (e.g., efficiency), as users 
+must first close the pop-up window before they can proceed with their task. It could also be 
+an experience that frustrates users. 
+One possible soluƟon is to display a smaller, less noƟceable cookie noƟficaƟon bar at the top 
+of the page, allowing users to conƟnue browsing while making a choice.
+Issue 2 – Homepage informaƟon overload
+The homepage includes a navigaƟon menu, search box, announcements, and popular 
+content secƟons, but the page layout displays too many elements at once, which may 
+confuse users when quickly idenƟfying key funcƟons.
+This issue is closely related to the AestheƟc and Minimalist Design heurisƟc. The interface 
+should display only the most essenƟal informaƟon to the user, allowing them to focus on the 
+primary task. Too many elements can disrupt the visual hierarchy and hinder the 
+achievement of interface goals such as learning and usability. New users may be unsure 
+where to start, which could increase the Ɵme required to locate essenƟal informaƟon.
+To address this issue, the website can be customized by emphasizing the search funcƟon and 
+reducing the prominence of supported content. 
+Page 12 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 12 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+11 
+Issue 5 – Two search bars on the homepage 
+Homepage has two separate search boxes located in different parts of the page. However, 
+the user has not clearly defined the funcƟonal differences between these search boxes.
+The problem involves heurisƟc methods that are linked to groups, standards, and preferred 
+as opposed to pleasant perceptual experiences. If the purposes of such elements are unclear, 
+users may become confused about which choice to use.The issue may affect the user 
+aƩenƟon strategy's objecƟves, such as learning impact and efficiency, as the user may spend 
+addiƟonal Ɵme determining which search tool is suitable for their work.
+One possible soluƟon is to leave only one main search funcƟon on the homepage.
+Issue 6 – Too many links on a page 
+Some secƟons of web pages display numerous links to separate subcategories. In some 
+cases, a single list may contain around 20 link locaƟons.
+This is related to the heurisƟcs of aestheƟcs and minimalism. AddiƟonally, displaying too 
+many links can cause users to feel anxious and make it difficult to quickly find meaning. 
+This can negaƟvely impact usability goals such as effecƟveness and learning ease. Users may 
+spend more Ɵme searching for links and could miss important informaƟon.
+To address this issue, you can use grouping by related link categories or validated segments 
+to reduce visual cluƩer.
+Issue 8 – Long arƟcle pages
+Many arƟcle pages on a ciƟzen advice website are very long, so it takes a lot of scrolling to 
+read the enƟre content. However, this page does not offer quick navigaƟon tools such as a
+table of contents, an anchor link or a back to top buƩon.
+Page 13 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 13 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+12 
+This problem is related to the evoluƟonary principles of flexibility and uƟlizaƟon efficiency. 
+NavigaƟon support and scroll most of the text manually to find specific informaƟon without 
+going back to the top. This can reduce efficiency and lead to a depressed user experience. 
+A potenƟal soluƟon is to include a directory with an anchor link at the beginning of the 
+arƟcle and provide a back to top buƩon for navigaƟon.
+Issue 11 – Limited filtering opƟons
+The search results page offers only limited filter opƟons . You cannot use other categories 
+such as topic, date or relevance to detail your search results. 
+This problem is related to the development of flexibility and uƟlizaƟon efficiency. Users 
+should be able to quickly find relevant informaƟon by breaking down the results. When 
+filtering opƟons are limited, users may have to manually navigate many results, which can 
+reduce efficiency and increase cogniƟve effort.
+You can improve the problem by introducing advanced filtering opƟons such as topic 
+categories, post dates. 
+Issue 12 – Lack of input guidance 
+There are no clear instrucƟons on the format to enter in the postcode search field before a 
+user submits a query. Users may enter incorrect informaƟon and have to click the search 
+buƩon to display an error message.
+This issue is related to the error prevenƟon development formula. The interface should 
+provide a clear explanaƟon before performing a task to help the user avoid errors. Failure to 
+enter instrucƟons may result in unnecessary execuƟon errors when the user tries to 
+complete the search. 
+A possible soluƟon is to guide the user before submiƫng, including example input text such 
+as "Example: EC1A 4HD" under the search field. 
+Page 14 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 14 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+13 
+Issue 13 – Important informaƟon hidden
+Important informaƟon, such as naƟonal phone numbers and contacts, is displayed further 
+down the page, and users can scroll to find some parts. 
+This issue relates to structural and layout design principles. Important informaƟon should be 
+placed in a prominent locaƟon so that users can easily access it.When it is difficult to find 
+important contacts, users can spend unnecessary Ɵme searching for profiles, which can 
+reduce efficiency. 
+A possible soluƟon is to highlight important contact informaƟon near the top of the page or 
+place it in a prominent part. 
+4. AdapƟve Interface Analysis
+The mobile version of the CiƟzens Advice website presents several adapƟve interface 
+usability issues. 
+First, the mobile interface does not have a clear return page buƩon, to return to the previous 
+page or secƟon. Users must rely on the browser's back funcƟon, so that navigaƟon efficiency 
+may decrease. 
+Secondly, the search funcƟon of the mobile interface is shown only with small icons. With 
+small touch screens, this icon can be prominent or precisely clickable, especially for users 
+with limited accuracy of electric machines. 
+Third, the mobile interface sƟll shows several navigaƟon items on the top bar. This layout 
+involves valuable screen space, Therefore, it may not be opƟmized for small screens.
+These issues can affect accessibility goals such as efficiency and ease of learning. Possible 
+improvements include expands the touch targets of interacƟve elements, provides clearer 
+navigaƟon control and the introducƟon of the Hamburg menu, which allows navigaƟon.
+Page 15 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 15 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+14 
+5. Accessibility Analysis 
+The CiƟzens Advice website also presents some accessibility issues that may affect users with 
+different needs. 
+One accessibility issue relates to touch target size. Using Chrome Dev Tools inspecƟon, the 
+clickable search buƩon was measured as approximately 60.69 × 24.8 pixels. According to 
+WCAG 2.5.5 Target Size, interacƟve elements should have a minimum touch target size of 44 
+pixels to ensure they are easy to tap on touch devices. The smaller height may make it 
+difficult for users to accurately select the buƩon.
+Another accessibility issue involves the visibility of the focus indicator when navigaƟng with a 
+keyboard. According to WCAG 2.4.7 Focus Visible. When pressing Tab to move between 
+elements, the selecƟon outline appears yellow. However, in some areas, this outline blends 
+with the orange background, making it difficult to idenƟfy the selected element.
+To improve accessibility, consider increasing the tap target for interacƟve elements and using 
+a higher-contrast selecƟon indicator, such as dark blue, to ensure opƟmal visibility when 
+navigaƟng with a keyboard.
+6 Sketch 
+6.1 sketch of improved negaƟve issue
+Page 16 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 16 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+15 
+Page 17 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 17 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+16 
+Page 18 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 18 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+17 
+Page 19 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 19 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+18 
+Page 20 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 20 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+19 
+6.2 sketch of improved AdapƟve interface
+Page 21 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 21 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+20 
+6.3 sketch of improved Accessibility issue 
+Page 22 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 22 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+21 
+Page 23 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]
+Page 23 of 23 - AI Writing Submission Submission ID trn:oid:::1:[redacted]

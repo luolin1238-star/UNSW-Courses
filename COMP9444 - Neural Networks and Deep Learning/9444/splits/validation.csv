@@ -1,0 +1,352 @@
+path,class,label
+train/Blueberry leaf/blueberry-chlorotic-leaves_2.jpg,Blueberry leaf,5
+train/Tomato Septoria leaf spot/Septoria_Leaf_Spot_of_Tomato2241-450x300.jpg,Tomato Septoria leaf spot,18
+train/Potato leaf late blight/Late_blight_on_potato_leaf_3-58bcf5055f9b58af5c27bf74.jpg,Potato leaf late blight,12
+train/Corn Gray leaf spot/22-broders-CR-Gray-leaf-spot-corn.jpg,Corn Gray leaf spot,7
+train/Potato leaf early blight/36-early-blight-concentric-rings.jpg,Potato leaf early blight,11
+train/Tomato leaf late blight/Late_blight_on_tomato_leaf_%287871756748%29.jpg,Tomato leaf late blight,21
+train/Bell_pepper leaf spot/IMG_6029-001_1500x1500%253E.JPG_1403119544.jpg,Bell_pepper leaf spot,4
+train/Bell_pepper leaf spot/bacterialCanker08-129kre6-on-pepper-50-QUALITY-1tzxf2r.jpg,Bell_pepper leaf spot,4
+train/Squash Powdery mildew leaf/hqdefault.jpg,Squash Powdery mildew leaf,15
+train/Potato leaf early blight/potato-blight-leaf.jpg,Potato leaf early blight,11
+train/grape leaf/grape-leaves-up-close.jpg,grape leaf,25
+train/grape leaf/IMG_20150511_095517.jpg,grape leaf,25
+train/grape leaf black rot/Concord-Grapes.jpg,grape leaf black rot,26
+train/Apple Scab Leaf/Apple-Scab-Mulrooney.jpg,Apple Scab Leaf,0
+train/Tomato Septoria leaf spot/septoria-tomato-leaf.jpg,Tomato Septoria leaf spot,18
+train/Raspberry leaf/raspberry-leaf-ingredient-photo.jpg,Raspberry leaf,13
+train/Squash Powdery mildew leaf/pm-squash-big.jpg,Squash Powdery mildew leaf,15
+train/Corn rust leaf/pu_polysora.jpg,Corn rust leaf,9
+train/Potato leaf early blight/potato-blight-phytophthora-infestans-close-up-of-upper-surface-of-bmmrxd.jpg,Potato leaf early blight,11
+train/Squash Powdery mildew leaf/powderymildewcucurb-jallen.jpg,Squash Powdery mildew leaf,15
+train/Tomato Septoria leaf spot/bigseptoria01.jpg,Tomato Septoria leaf spot,18
+train/Squash Powdery mildew leaf/_1030395.JPG.jpg,Squash Powdery mildew leaf,15
+train/Soyabean leaf/IMG_1138.jpg,Soyabean leaf,14
+train/Corn leaf blight/corn_gray_leaf_spot.jpg,Corn leaf blight,8
+train/grape leaf black rot/Black_rot_on_grape_leaves5.jpg,grape leaf black rot,26
+train/Tomato Septoria leaf spot/Septoria%2Bleaf%2Bspot.tomato.JPG.jpg,Tomato Septoria leaf spot,18
+train/Apple rust leaf/stock-photo-apple-leaf-damaged-by-apple-rust-mite-a-common-arthropod-in-european-apple-orchards-galls-698959369.jpg,Apple rust leaf,2
+train/Tomato leaf mosaic virus/mosaic-virus-foliage.jpg,Tomato leaf mosaic virus,22
+train/Corn leaf blight/28430_web.jpg,Corn leaf blight,8
+train/Tomato mold leaf/tomato_leaf-mold_02_zoom.jpg,Tomato mold leaf,24
+train/Tomato leaf yellow virus/5146.jpg,Tomato leaf yellow virus,23
+train/Corn leaf blight/stock-photo-northern-corn-leaf-blight-nclb-is-a-foliar-disease-of-corn-maize-caused-by-exserohilum-turcicum-592778861.jpg,Corn leaf blight,8
+train/Tomato leaf bacterial spot/bc34aec4ea7f60a64e380fda44c2f380.jpg,Tomato leaf bacterial spot,20
+train/grape leaf black rot/guignardia-bidwellii-05.jpg,grape leaf black rot,26
+train/Tomato leaf/2013-08-20-03.jpg,Tomato leaf,19
+train/Tomato leaf mosaic virus/stock-photo-tomato-mosaic-virus-disease-on-tomato-559799668.jpg,Tomato leaf mosaic virus,22
+train/Apple rust leaf/quince5_600px.jpg,Apple rust leaf,2
+train/Blueberry leaf/blueberry-bushes-clipart-16.jpg,Blueberry leaf,5
+train/Corn leaf blight/corn1.jpg,Corn leaf blight,8
+train/Bell_pepper leaf/seeding-peppers-a-1024x768.jpg,Bell_pepper leaf,3
+train/Potato leaf early blight/IMG_0022.jpg,Potato leaf early blight,11
+train/Tomato mold leaf/Fig.%2016_opt.jpg,Tomato mold leaf,24
+train/Tomato mold leaf/leaf_mold1.jpg,Tomato mold leaf,24
+train/Corn leaf blight/rsz0731northernleafblightcigarshapedlesionsfig5.jpg,Corn leaf blight,8
+train/Cherry leaf/RAx1iE.jpg,Cherry leaf,6
+train/Corn rust leaf/SCR-2015.jpg,Corn rust leaf,9
+train/Apple Scab Leaf/Apple_scab.jpg_t=1473441220256&width=300&height=200&name=Apple_scab.jpg,Apple Scab Leaf,0
+train/Raspberry leaf/imgp9968.jpg,Raspberry leaf,13
+train/Peach leaf/P1010703.JPG.jpg,Peach leaf,10
+train/Tomato mold leaf/TomatoLeafMold1-50QUALITY-16lgkq6.jpg,Tomato mold leaf,24
+train/Cherry leaf/15%20CHOKE%20CHERRY.jpg,Cherry leaf,6
+train/Squash Powdery mildew leaf/pmild1_600px.jpg,Squash Powdery mildew leaf,15
+train/Raspberry leaf/1029980206_21e73f8c57.jpg,Raspberry leaf,13
+train/Raspberry leaf/18183295-H.jpg,Raspberry leaf,13
+train/Corn rust leaf/IMG_1360-1.jpg,Corn rust leaf,9
+train/Tomato leaf late blight/late_blight_drought_leaves1x1200.jpg,Tomato leaf late blight,21
+train/Raspberry leaf/IMG_1982.jpg,Raspberry leaf,13
+train/Strawberry leaf/green-strawberry-leaf-isolated-white-single-background-78801845.jpg,Strawberry leaf,16
+train/Raspberry leaf/Raspberry41.JPG.jpg,Raspberry leaf,13
+train/Apple leaf/stock-photo-apple-leaves-isolated-on-a-white-background-leaf-from-an-apple-tree-cut-from-background-520909219.jpg,Apple leaf,1
+train/Peach leaf/stock-photo-peach-leaf-isolated-on-white-background-198744794.jpg,Peach leaf,10
+train/Squash Powdery mildew leaf/Powdery_Mildew_Squash.jpg,Squash Powdery mildew leaf,15
+train/Tomato leaf/tomato-leaf-26180166.jpg,Tomato leaf,19
+train/Tomato Early blight leaf/tomato_blight_early.jpg,Tomato Early blight leaf,17
+train/Soyabean leaf/IMG_fig-4.jpg,Soyabean leaf,14
+train/Peach leaf/Peach-Leaf.jpg,Peach leaf,10
+train/Corn leaf blight/N.-Corn-Leaf-Blight-20lx3t9.jpg,Corn leaf blight,8
+train/Apple Scab Leaf/Scab+close-up5846.jpg,Apple Scab Leaf,0
+train/grape leaf/grape-leaf-isolated-cut-out-on-white-background-picture-id172320164_s=612x612.jpg,grape leaf,25
+train/Tomato leaf late blight/late_blight1.jpg,Tomato leaf late blight,21
+train/Corn rust leaf/Corn-southern-rust-advanced-F1b-8-7-15.jpg,Corn rust leaf,9
+train/Apple Scab Leaf/image0002.jpg,Apple Scab Leaf,0
+train/Corn leaf blight/Northern-Corn-Leaf-Blight-in-Sweet-Corn.jpg,Corn leaf blight,8
+train/Tomato leaf late blight/2017-08-27%2B-%2BLate%2BBlight%2Bon%2BGypsy%2B1.jpg,Tomato leaf late blight,21
+train/Peach leaf/0052.jpg,Peach leaf,10
+train/grape leaf black rot/Black_Rot_of_Grapes1168.jpg,grape leaf black rot,26
+train/Tomato Early blight leaf/tomato-blight-phytophthora-infestans-early-stages-on-tomato-plant-b5n952.jpg,Tomato Early blight leaf,17
+train/Tomato Early blight leaf/1576389-early%20blight%20symptoms.jpg,Tomato Early blight leaf,17
+train/Corn leaf blight/06c.jpg,Corn leaf blight,8
+train/Blueberry leaf/IMG_2003.JPG.jpg,Blueberry leaf,5
+train/Tomato Early blight leaf/p1020083cs.jpg,Tomato Early blight leaf,17
+train/Bell_pepper leaf spot/bacterialspot3_600px.jpg,Bell_pepper leaf spot,4
+train/Tomato Septoria leaf spot/SeptoriaTomato-B.jpg,Tomato Septoria leaf spot,18
+train/Tomato mold leaf/607-155-1.jpg,Tomato mold leaf,24
+train/Potato leaf early blight/blighted-potatoe-leave.jpg,Potato leaf early blight,11
+train/Apple leaf/appleleaf+trial+007.JPG.jpg,Apple leaf,1
+train/grape leaf/grape-leaves-3368435.jpg,grape leaf,25
+train/Tomato mold leaf/Leaf+Mold+lower+leaf+surface+spores+%28conidia%29.jpg,Tomato mold leaf,24
+train/Raspberry leaf/slide10.jpg,Raspberry leaf,13
+train/Corn Gray leaf spot/grayspot.jpg,Corn Gray leaf spot,7
+train/Tomato mold leaf/Leaf-mold3.jpg,Tomato mold leaf,24
+train/Apple rust leaf/1-Cedar-apple-rust-infections-and-rust-induced-leafspot-on-Ginger-Gold-4-Jun-08-2d4hi2k.jpg,Apple rust leaf,2
+train/Blueberry leaf/dscf9033.jpg,Blueberry leaf,5
+train/Corn rust leaf/Corn-southern-rust-early-F1a-8-7-15.jpg,Corn rust leaf,9
+train/Tomato Septoria leaf spot/tomato_septoria_alternaria_1.jpg,Tomato Septoria leaf spot,18
+train/Cherry leaf/cherry+tree.jpg,Cherry leaf,6
+train/Corn Gray leaf spot/0796.16graylspot.jpg,Corn Gray leaf spot,7
+train/Corn leaf blight/gray-leaf-spot-lesions-F4.jpg,Corn leaf blight,8
+train/Bell_pepper leaf/pepper.jpg,Bell_pepper leaf,3
+train/Corn rust leaf/IMG_1841.jpg,Corn rust leaf,9
+train/Tomato Early blight leaf/20020531-early%20blight%20%20starts%20on%20lower%20leaves.jpg,Tomato Early blight leaf,17
+train/Tomato leaf late blight/LBleaf2INIA_0.jpg,Tomato leaf late blight,21
+train/Strawberry leaf/depositphotos_1090254-Strawberry-leaves.jpg,Strawberry leaf,16
+train/Raspberry leaf/c-204-raspberry.jpg,Raspberry leaf,13
+train/Tomato leaf yellow virus/TYLCV4.jpg,Tomato leaf yellow virus,23
+train/Apple Scab Leaf/apple-scab-venturia-inaequalis-germinated-from-a-spore-shower-on-an-apple-leaf-X31BGG.jpg,Apple Scab Leaf,0
+train/Peach leaf/stock-photo-peach-leaf-isolated-on-white-background-254975221.jpg,Peach leaf,10
+train/Tomato Septoria leaf spot/septoria_tom_seedlings2x1200.jpg,Tomato Septoria leaf spot,18
+train/Raspberry leaf/Black%20raspberry%20late%20leaf%20rust%2008F.JPG.jpg,Raspberry leaf,13
+train/Corn Gray leaf spot/GLS-pic-1-1-225x300.jpg,Corn Gray leaf spot,7
+train/Raspberry leaf/groovy-raspberry4.jpg,Raspberry leaf,13
+train/Soyabean leaf/soybean-21357451.jpg,Soyabean leaf,14
+train/Corn rust leaf/southern-rust-upper-side-576x1024.jpg,Corn rust leaf,9
+train/Bell_pepper leaf spot/Habanero1.jpg,Bell_pepper leaf spot,4
+train/Tomato Septoria leaf spot/6336392950972416.jpeg.jpg,Tomato Septoria leaf spot,18
+train/Strawberry leaf/IMG_4056.JPG.jpg,Strawberry leaf,16
+train/Apple rust leaf/C11.11.jpg,Apple rust leaf,2
+train/Apple Scab Leaf/12-20_apple_scab1.jpg,Apple Scab Leaf,0
+train/Corn leaf blight/Fig1_Northern_corn_leaf_blight.JPG.jpg,Corn leaf blight,8
+train/Potato leaf late blight/potato_late-blight_05_zoom.jpg,Potato leaf late blight,12
+train/Apple rust leaf/rust-0450.jpg,Apple rust leaf,2
+train/Tomato Septoria leaf spot/septoria_tom_leaves1x1200.jpg,Tomato Septoria leaf spot,18
+train/Strawberry leaf/stock-photo-strawberry-leaf-isolated-on-the-white-background-255533380.jpg,Strawberry leaf,16
+train/grape leaf/depositphotos_6812535-stock-photo-grape-leaves.jpg,grape leaf,25
+train/Tomato leaf/CTG514794.jpg,Tomato leaf,19
+train/Tomato Early blight leaf/droppedImage_3-1.jpg,Tomato Early blight leaf,17
+train/Bell_pepper leaf spot/TCSV_Pepper%20%286%29.jpg,Bell_pepper leaf spot,4
+train/Corn rust leaf/disease1.jpg,Corn rust leaf,9
+train/Potato leaf late blight/late_blight_potato_leaf_500.jpg,Potato leaf late blight,12
+train/Tomato leaf late blight/7262-drought.jpg,Tomato leaf late blight,21
+train/Peach leaf/17558-peach-and-leaves.jpg,Peach leaf,10
+train/Apple leaf/green-leaf-apple-tree-14300049.jpg,Apple leaf,1
+train/Tomato leaf yellow virus/tomato-yellow-leaf-curl-virus-pdf-78kb.jpg,Tomato leaf yellow virus,23
+train/Apple rust leaf/2-Rust-induced-leaf-scorch-1fpa6c3.jpg,Apple rust leaf,2
+train/Tomato leaf late blight/late-blight-tomato.jpg,Tomato leaf late blight,21
+train/Strawberry leaf/13400strawberry_leaves.jpg,Strawberry leaf,16
+train/Apple rust leaf/Cedar-Apple-Rust-aecia-on-leaf-pic-by-NC-State.jpg,Apple rust leaf,2
+train/Tomato leaf/tomato-vine-ripe-leaves-isolated-against-white-34863029.jpg,Tomato leaf,19
+train/Tomato leaf late blight/IMG_2254.JPG.jpg,Tomato leaf late blight,21
+train/Strawberry leaf/depositphotos_6598542-Single-green-strawberry-leaf-isolated-on-white.jpg,Strawberry leaf,16
+train/Corn leaf blight/Figure%202%20Foliar%20symptoms%20of%20similar%20diseases%20to%20Goss.jpg,Corn leaf blight,8
+train/Apple leaf/bright-red-crab-apple-fruit-malus-john-downie-on-the-tree-in-late-KH3WRX.jpg,Apple leaf,1
+train/Potato leaf late blight/gcp_A-2_Late_Blight_of_potatoes_callout1.jpg,Potato leaf late blight,12
+train/Peach leaf/dsc06413.jpg,Peach leaf,10
+train/Squash Powdery mildew leaf/Powdery1.jpg,Squash Powdery mildew leaf,15
+train/Squash Powdery mildew leaf/Aug+22+052.jpg,Squash Powdery mildew leaf,15
+train/Soyabean leaf/glma4_leaf_001.jpg,Soyabean leaf,14
+train/Potato leaf early blight/potato-early-blight-alternaria-alternata-lesions-on-potato-leaf-XDF64E.jpg,Potato leaf early blight,11
+train/Tomato Septoria leaf spot/xgray-leaf-spot.jpg.pagespeed.ic.ltF8KfKtQ1.jpg,Tomato Septoria leaf spot,18
+train/Apple Scab Leaf/appscab.jpg,Apple Scab Leaf,0
+train/Blueberry leaf/bilberry-blueberry-vaccinium-myrtillus-leaf-herboristerie.jpg,Blueberry leaf,5
+train/Corn rust leaf/Southern%20rust.jpg,Corn rust leaf,9
+train/Tomato leaf/IMG_3011.jpg,Tomato leaf,19
+train/Corn leaf blight/bacterial-leaf-streak-of-corn.jpg,Corn leaf blight,8
+train/Tomato leaf bacterial spot/Tomato%20bacterial%20canker.JPG.jpg,Tomato leaf bacterial spot,20
+train/Potato leaf late blight/lateblightlesions_1.jpg,Potato leaf late blight,12
+train/Squash Powdery mildew leaf/3761.400x400_0_0.jpeg.jpg,Squash Powdery mildew leaf,15
+train/Peach leaf/300117_1.jpg,Peach leaf,10
+train/Apple Scab Leaf/apple-scab-venturia-inaequalis-germinated-from-a-spore-shower-on-an-aw08hw.jpg,Apple Scab Leaf,0
+train/Peach leaf/stock-photo-peach-fresh-peach-with-green-leaf-isolated-on-white-background-548680618.jpg,Peach leaf,10
+train/Tomato leaf bacterial spot/05-069f12.jpg,Tomato leaf bacterial spot,20
+train/Soyabean leaf/SOYBEANS_2_1500x1500%253E.JPG_1474027789.jpg,Soyabean leaf,14
+train/Tomato leaf/fpls-08-01602-g001.jpg,Tomato leaf,19
+train/Apple leaf/stock-photo-green-apple-leaves-on-the-white-background-796491496.jpg,Apple leaf,1
+train/Tomato Early blight leaf/IMG_2436w.jpg,Tomato Early blight leaf,17
+train/Tomato leaf bacterial spot/tomato_bacterial-speck_03_zoom.jpg,Tomato leaf bacterial spot,20
+train/Strawberry leaf/Fragaria-virginiana-6.jpg,Strawberry leaf,16
+train/Potato leaf late blight/lb7_l.jpg,Potato leaf late blight,12
+train/Corn rust leaf/ppth-friskop-1-corn-rust.png.jpg,Corn rust leaf,9
+train/Soyabean leaf/IMG_4780.jpg,Soyabean leaf,14
+train/Strawberry leaf/strawberry-plant-leaves-the-distorted-wrinkled-leaves-are-showing-signs-of-cold-damage-the-older-and-younger-leaves-around-them-are-normal-looking-strawberry-plant-leaves-turn-red.jpg,Strawberry leaf,16
+train/Tomato Early blight leaf/12July_mwnews_3-C.jpg,Tomato Early blight leaf,17
+train/Raspberry leaf/fresh-green-raspberry-leaf-isolated-on-white-background-with-clipping-KH37NJ.jpg,Raspberry leaf,13
+train/Tomato leaf bacterial spot/my-plant-has-brown-spots-leaf-spot-and-canker-on-dogwood.jpg,Tomato leaf bacterial spot,20
+train/Tomato leaf mosaic virus/tomato-mosaic-virus.jpg,Tomato leaf mosaic virus,22
+train/Tomato Septoria leaf spot/46-Septoria-leaf-spot.jpg,Tomato Septoria leaf spot,18
+train/Blueberry leaf/stock-photo-blueberry-leaves-isolated-on-white-background-collection-569223157.jpg,Blueberry leaf,5
+train/Tomato leaf yellow virus/8226402609_62d16884a7_b.jpg,Tomato leaf yellow virus,23
+train/Tomato leaf/Bacterial-leaf-spot-transplants1.jpg,Tomato leaf,19
+train/Bell_pepper leaf/b085c28357a5f7839c2dcf582acc9e52.jpg,Bell_pepper leaf,3
+train/Corn leaf blight/corn-large-wavy-Xanth-lesions-f3.jpg,Corn leaf blight,8
+train/Apple rust leaf/Rust--CA.jpg,Apple rust leaf,2
+train/Tomato leaf late blight/late_blight_2013_longisland2x1200.jpg,Tomato leaf late blight,21
+train/Strawberry leaf/guttation-on-the-leaves-of-a-strawberry-plant-leaf-guttation-BN3DM8.jpg,Strawberry leaf,16
+train/Corn leaf blight/Corn-disease-small-NCLB-lesions-A-Nelson-6-16-2015-F2.jpg,Corn leaf blight,8
+train/Corn leaf blight/Northern-corn-leaf-blight-NM-F1a.jpg,Corn leaf blight,8
+train/Tomato mold leaf/23601051_1572608349449262_2029169498_o.jpg,Tomato mold leaf,24
+train/Tomato Septoria leaf spot/early-blight-septoria-ls-fig-3.jpg,Tomato Septoria leaf spot,18
+train/Raspberry leaf/img_0509.jpg,Raspberry leaf,13
+train/Apple Scab Leaf/scab-disease-small.jpg,Apple Scab Leaf,0
+train/Corn leaf blight/Northern-Corn-Leaf-Blight.jpg,Corn leaf blight,8
+train/Corn rust leaf/37356969601_4208f8bb7f_b.jpg,Corn rust leaf,9
+train/Tomato leaf bacterial spot/b-speck.jpg,Tomato leaf bacterial spot,20
+train/Corn leaf blight/corn-bacterial-leaf-streak-V4-AdamsCnty-THartman-F1a.jpg,Corn leaf blight,8
+train/Peach leaf/stock-photo-fresh-peach-fruits-with-green-leaves-isolated-on-white-background-59305621.jpg,Peach leaf,10
+train/Potato leaf late blight/IMG_5358.jpg,Potato leaf late blight,12
+train/Corn Gray leaf spot/rsz0803Figure5.jpg,Corn Gray leaf spot,7
+train/Strawberry leaf/berry-strawberry-leaf-flower-set-isolated-white-background-47595687.jpg,Strawberry leaf,16
+train/Raspberry leaf/5944718_f1024.jpg,Raspberry leaf,13
+train/Tomato leaf/img_1028.jpg,Tomato leaf,19
+train/grape leaf black rot/Guignardia-vigne44.jpg,grape leaf black rot,26
+train/Tomato Septoria leaf spot/Tomato+leaf+spot2.jpg,Tomato Septoria leaf spot,18
+train/Bell_pepper leaf/004-10.jpg,Bell_pepper leaf,3
+train/Tomato leaf mosaic virus/tmv-tomato-16.jpg,Tomato leaf mosaic virus,22
+train/Tomato leaf bacterial spot/Bacterial-Spot-of-Tomato-Img-2.jpg,Tomato leaf bacterial spot,20
+train/Tomato leaf bacterial spot/Tomato-Canker-Marginal-Necrosis-Leaf-GH-Guat-50-QUALITY-10e6dzu.jpg,Tomato leaf bacterial spot,20
+train/Corn leaf blight/24154194959_fd4b42edde_b.jpg,Corn leaf blight,8
+train/Tomato leaf yellow virus/tomato-plant-virus-tomato-yellow-leaf-curl-virus-tomato-plant-disease-mosaic-virus.jpg,Tomato leaf yellow virus,23
+train/Apple leaf/20130519yellowingappleleaves.jpg,Apple leaf,1
+train/Cherry leaf/CHERRY_CHOKE_leaves.jpg,Cherry leaf,6
+train/Potato leaf early blight/87A_Pot_Early.jpg,Potato leaf early blight,11
+train/Tomato leaf yellow virus/TYLCV1.jpg,Tomato leaf yellow virus,23
+train/Tomato mold leaf/tomato-leaf-mold-2.jpg,Tomato mold leaf,24
+train/Soyabean leaf/soy-964327_960_720.jpg,Soyabean leaf,14
+train/Tomato Early blight leaf/Tomato-Early-Blight-Leaves-Cornell-University.jpg,Tomato Early blight leaf,17
+train/Blueberry leaf/Red-Blueberry-Leaves.jpg,Blueberry leaf,5
+train/Squash Powdery mildew leaf/Powdery+Mildew_00.JPG.jpg,Squash Powdery mildew leaf,15
+train/Bell_pepper leaf/dscf1776.jpg,Bell_pepper leaf,3
+train/Apple rust leaf/car-apple1.jpg,Apple rust leaf,2
+train/Tomato Septoria leaf spot/20100824septoria.jpg,Tomato Septoria leaf spot,18
+train/Tomato Early blight leaf/early_blight_spots_l.jpg,Tomato Early blight leaf,17
+train/Blueberry leaf/vaccinium-angustifolium-634789-1.jpg,Blueberry leaf,5
+train/Corn leaf blight/20140826_131630.jpg,Corn leaf blight,8
+train/Blueberry leaf/blueberry-leaf-isolated-white-background-clipping-path-87355538.jpg,Blueberry leaf,5
+train/grape leaf black rot/br-ocw-dm.jpg,grape leaf black rot,26
+train/Raspberry leaf/P1110947+Rubus+idaeus+fr+St.+Joe+River.JPG.jpg,Raspberry leaf,13
+train/Strawberry leaf/stock-photo-strawberry-leaf-isolated-on-white-background-572055775.jpg,Strawberry leaf,16
+train/Tomato Septoria leaf spot/IMG_0863_1500x1500%253E.jpg,Tomato Septoria leaf spot,18
+train/Potato leaf early blight/21-late%20blight-early%20symptoms%20potato.jpg,Potato leaf early blight,11
+train/Corn leaf blight/Henrycorn1.jpg,Corn leaf blight,8
+train/Bell_pepper leaf/xKh6iInh.jpg,Bell_pepper leaf,3
+train/Potato leaf late blight/Potato-late-blight-008.jpg,Potato leaf late blight,12
+train/Squash Powdery mildew leaf/mold_web12.16.14.jpg,Squash Powdery mildew leaf,15
+train/Tomato Septoria leaf spot/MPC105550.jpg.rendition.largest.550.jpg,Tomato Septoria leaf spot,18
+train/Potato leaf late blight/39-late-blight-mold.jpg,Potato leaf late blight,12
+train/Tomato leaf late blight/LateBlt09_05.jpg,Tomato leaf late blight,21
+train/Corn rust leaf/rust1_600px-2emtnhc.jpg,Corn rust leaf,9
+train/Bell_pepper leaf/leaves.jpg,Bell_pepper leaf,3
+train/Tomato leaf yellow virus/tylcv.jpg,Tomato leaf yellow virus,23
+train/Corn leaf blight/corn-bacterial-leaf-streak-zoomed.jpg,Corn leaf blight,8
+train/Potato leaf early blight/18028_1.jpg,Potato leaf early blight,11
+train/Tomato leaf bacterial spot/Leaf%2Bsymptoms%2BMDA.jpg,Tomato leaf bacterial spot,20
+train/Potato leaf early blight/20080710-early%2Bblight%2Blesions%2Bwith%2Byellow%2Bhaloes.jpg,Potato leaf early blight,11
+train/Tomato Septoria leaf spot/septorialeafspot2.jpg,Tomato Septoria leaf spot,18
+train/Corn rust leaf/Figure%201%20early%20southern%20rust.JPG.jpg,Corn rust leaf,9
+train/Corn leaf blight/IMG_20140601_143928_0711.jpg,Corn leaf blight,8
+train/Peach leaf/stock-photo-peach-leaf-isolated-on-white-background-207823156.jpg,Peach leaf,10
+train/Apple leaf/apple-tree-leaf-curl-apple-tree-leaf-curl-aphids-apple-tree-leaves-curling-too-much-water.jpg,Apple leaf,1
+train/Corn leaf blight/northern-corn-leaf-blight-exserohilum-turcicum-lesions-on-a-maize-BX3K2K.jpg,Corn leaf blight,8
+train/Potato leaf early blight/3785483636_d888419c98_o.jpg,Potato leaf early blight,11
+train/Potato leaf early blight/00009.jpg,Potato leaf early blight,11
+train/Corn rust leaf/Southern-Corn-Rust1.jpg,Corn rust leaf,9
+train/Corn Gray leaf spot/gray_leaf_spot.jpg,Corn Gray leaf spot,7
+train/Tomato Septoria leaf spot/closeup-of-tomato-leaf-y4af51-1024x768.jpg,Tomato Septoria leaf spot,18
+train/Tomato Early blight leaf/spotonleaf1.jpg,Tomato Early blight leaf,17
+train/Potato leaf late blight/late.jpg,Potato leaf late blight,12
+train/Raspberry leaf/organic-herbal-smoke-tea-raspberry-leaf.jpg,Raspberry leaf,13
+train/Blueberry leaf/blueberry-leaf-set-collection-isolated-white-58283965.jpg,Blueberry leaf,5
+train/Peach leaf/depositphotos_88236122-stock-photo-peach-leaf-isolated-on-white.jpg,Peach leaf,10
+train/Tomato leaf late blight/TomatoLateBlight-3-Underside-2ebj05b-300x225.jpg,Tomato leaf late blight,21
+train/Potato leaf late blight/fi000293.jpg,Potato leaf late blight,12
+train/Corn leaf blight/corn-northern-corn-leaf-blight-f6.jpg,Corn leaf blight,8
+train/Bell_pepper leaf spot/bacterial_leaf_spot_pepper_plant_l.jpg,Bell_pepper leaf spot,4
+train/Tomato Early blight leaf/126689-004-D622CD2F.jpg,Tomato Early blight leaf,17
+train/Tomato leaf bacterial spot/Bacterial-Leaf-Spot-2.jpg,Tomato leaf bacterial spot,20
+train/Peach leaf/peach-leaf-isolated-white-background-42295151.jpg,Peach leaf,10
+train/Tomato leaf mosaic virus/tomato_virus_06_zoom.jpg,Tomato leaf mosaic virus,22
+train/Potato leaf late blight/late-blight-midwest_twitter.jpg,Potato leaf late blight,12
+train/Peach leaf/peach-leaves-isolated-white-background-43668179.jpg,Peach leaf,10
+train/Apple Scab Leaf/scab_large.jpg,Apple Scab Leaf,0
+train/Blueberry leaf/blueberryleaves.jpg,Blueberry leaf,5
+train/Apple rust leaf/a82e389f8b5da4758a747c32ef8af6f9--rust-apples.jpg,Apple rust leaf,2
+train/Tomato leaf mosaic virus/tomato_leaf_curl_ND_on_luffah_KC3701030-3.jpg,Tomato leaf mosaic virus,22
+train/Tomato mold leaf/leaf_mold_tomato1x1200.jpg,Tomato mold leaf,24
+train/Tomato leaf bacterial spot/LyraEDISServlet.jpg,Tomato leaf bacterial spot,20
+train/Potato leaf early blight/fi000294.jpg,Potato leaf early blight,11
+train/grape leaf/p1010008.jpg,grape leaf,25
+train/Tomato leaf bacterial spot/Bacterial_spots562.jpg,Tomato leaf bacterial spot,20
+train/Tomato leaf late blight/tomato-late-blight-conn-2015-137c.jpg,Tomato leaf late blight,21
+train/Corn Gray leaf spot/7176752.jpeg_351.jpg,Corn Gray leaf spot,7
+train/Blueberry leaf/blueberry-plant-unripe-berries-and-leaves-blueberries-vaccinium-corybosum-BNDN04.jpg,Blueberry leaf,5
+train/Tomato Septoria leaf spot/septorialeafspot.jpg,Tomato Septoria leaf spot,18
+train/grape leaf black rot/DSCN1228.jpg,grape leaf black rot,26
+train/Corn leaf blight/helminthosporium-or-turcicum-leaf-stains-on-corn-leaf-disease-of-corn-plant-R5GR3C.jpg,Corn leaf blight,8
+train/Strawberry leaf/wood-strawberry-leaves-700w.jpg,Strawberry leaf,16
+train/Bell_pepper leaf spot/03.jpg,Bell_pepper leaf spot,4
+train/Cherry leaf/CHERRY_CHOKE2_leaves.jpg,Cherry leaf,6
+train/Tomato leaf yellow virus/tomato-yellow-leaf-curl-virus-tylvcv-symptoms-on-a-tomato-plant-under-BMYHXY.jpg,Tomato leaf yellow virus,23
+train/Tomato leaf bacterial spot/photo-764060.JPG.jpg,Tomato leaf bacterial spot,20
+train/Squash Powdery mildew leaf/7e565dd05211332ae896198afc622054.jpg,Squash Powdery mildew leaf,15
+train/Peach leaf/stock-photo-peach-leaves-isolated-on-white-background-298277570.jpg,Peach leaf,10
+train/Tomato leaf late blight/FS547-6-big.jpg,Tomato leaf late blight,21
+train/grape leaf/young-fresh-grape-leaf-picture-id183867740_k=6&m=183867740&s=612x612&w=0&h=Q8_s3Yw7p_VKQjda-mZPl9rN4lDmpVjjbMUk95HtVFk=.jpg,grape leaf,25
+train/Corn leaf blight/northern-corn-leaf-blight-exserohilum-turcicum-lesions-on-a-maize-BBFWRB.jpg,Corn leaf blight,8
+train/Potato leaf early blight/blight-leaf-top.jpg,Potato leaf early blight,11
+train/Bell_pepper leaf/pepper-plant-leaves-green-bell-pepper-seedlings-growing-in-dark-brown-soil-in-the-sunshine-with-a-white-my-pepper-plant-leaves-are-being-eaten.jpg,Bell_pepper leaf,3
+train/Apple leaf/June%2B2010%2B022.JPG.jpg,Apple leaf,1
+train/Strawberry leaf/depositphotos_164701744-stock-photo-closeup-of-strawberry-leaves.jpg,Strawberry leaf,16
+train/Tomato mold leaf/leaf_mold_nightshade1x500.jpg,Tomato mold leaf,24
+train/Tomato leaf yellow virus/IMG_2686.JPG.jpg,Tomato leaf yellow virus,23
+train/Tomato leaf late blight/dsc_8140cs.jpg,Tomato leaf late blight,21
+train/Potato leaf early blight/early-blight-courtesy-Melanson-MS-State-U-Ext-Bugwood.jpg,Potato leaf early blight,11
+train/Apple leaf/Dwarf-Apple-Pink-Lady-2545.jpeg.jpg,Apple leaf,1
+train/Potato leaf late blight/460_1600.jpg,Potato leaf late blight,12
+train/Cherry leaf/black-brazilian-cherry-4988.jpeg.jpg,Cherry leaf,6
+train/Tomato mold leaf/tomato_leaf-mold_04_zoom.jpg,Tomato mold leaf,24
+train/Corn rust leaf/36687400253_a227c2ca28_b.jpg,Corn rust leaf,9
+train/Apple Scab Leaf/11NovMW_W4-A_4b.jpg,Apple Scab Leaf,0
+train/Squash Powdery mildew leaf/pm-001.jpg,Squash Powdery mildew leaf,15
+train/Tomato leaf late blight/IMG_5368.jpg,Tomato leaf late blight,21
+train/Corn leaf blight/img_0099-2.jpg,Corn leaf blight,8
+train/Tomato Septoria leaf spot/bed-4-tomatoes-23jun13.jpg,Tomato Septoria leaf spot,18
+train/Cherry leaf/cherrytree-leaf.jpg,Cherry leaf,6
+train/Squash Powdery mildew leaf/16459846140_4f0a2762e3_z.jpg,Squash Powdery mildew leaf,15
+train/Raspberry leaf/raspberry-leaves-isolated-white-background-15358743.jpg,Raspberry leaf,13
+train/Squash Powdery mildew leaf/dc4cfbd6f94d0435ab166a06acb1cde0.jpg,Squash Powdery mildew leaf,15
+train/Corn Gray leaf spot/1193.jpg,Corn Gray leaf spot,7
+train/Potato leaf late blight/2619_600.jpg,Potato leaf late blight,12
+train/grape leaf black rot/brshoot2_zoom.jpg,grape leaf black rot,26
+train/Blueberry leaf/blueberry-goanp-nps.jpg,Blueberry leaf,5
+train/Apple Scab Leaf/apple-scab-venturia-inaequalis-lesions-mycelium-on-leaves-a8h9nb.jpg,Apple Scab Leaf,0
+train/Apple leaf/apple-tree-leaves.jpg,Apple leaf,1
+train/Tomato mold leaf/B%29-Leafunsidecladosp-envez.jpg,Tomato mold leaf,24
+train/Potato leaf early blight/Potato_Blight_Leaf.jpg,Potato leaf early blight,11
+train/Blueberry leaf/BLUEBERRY-SPARTAN-LEAF-500x500.jpg,Blueberry leaf,5
+train/Squash Powdery mildew leaf/cucurbit-squash_powdery-mildew-2L.jpg,Squash Powdery mildew leaf,15
+train/Blueberry leaf/15rnn8k.jpg,Blueberry leaf,5
+train/Soyabean leaf/Soybean%20oil%20leaf.JPG.jpg,Soyabean leaf,14
+train/Tomato leaf yellow virus/tylcv1-.jpg,Tomato leaf yellow virus,23
+train/Tomato leaf bacterial spot/bacterial-leaf-spot.jpg,Tomato leaf bacterial spot,20
+train/Apple rust leaf/C0258424-Cedar_apple_rust_on_a_leaf-SPL.jpg,Apple rust leaf,2
+train/Tomato Septoria leaf spot/bnX8Q.jpg,Tomato Septoria leaf spot,18
+train/Tomato leaf mosaic virus/tomato-mosaic-virus-1.jpg,Tomato leaf mosaic virus,22
+train/Corn rust leaf/corn-common-rust-f5-R.jpg,Corn rust leaf,9
+train/grape leaf/grape-leaves-picture-id108483523_k=6&m=108483523&s=612x612&w=0&h=hBDI-YPeBffgjjZzbHsAaCfARsflsveT1NbcncLft5Y=.jpg,grape leaf,25
+train/Apple leaf/stock-photo-apple-leaves-isolated-on-white-background-295979933.jpg,Apple leaf,1
+train/Squash Powdery mildew leaf/cucurbit-powdery-mildew-fig-1.jpg,Squash Powdery mildew leaf,15
+train/Corn Gray leaf spot/Gray-leaf-spot.jpg,Corn Gray leaf spot,7
+train/Raspberry leaf/benefits-red-raspberry-leaf.jpg,Raspberry leaf,13
+train/Corn Gray leaf spot/Gray%20Leaf%20SpotCORN039.JPG.jpg,Corn Gray leaf spot,7
+train/Peach leaf/stock-photo-single-peach-with-leaves-on-a-white-background-111042830.jpg,Peach leaf,10
+train/Tomato leaf bacterial spot/leaf-spot3-big.jpg,Tomato leaf bacterial spot,20
+train/Potato leaf late blight/Late+blight+on+potato.jpg,Potato leaf late blight,12
+train/Bell_pepper leaf spot/Septoria-leaf-spot.jpg,Bell_pepper leaf spot,4
+train/Soyabean leaf/stock-photo-green-soy-pods-with-leaves-isolated-on-white-backgraund-310996559.jpg,Soyabean leaf,14
+train/Squash Powdery mildew leaf/7-17-Powdery-mildew-on-zucchini-LINA.jpg,Squash Powdery mildew leaf,15
+train/Apple leaf/stock-photo-apple-leaves-isolated-on-white-collection-197880929.jpg,Apple leaf,1
+train/Bell_pepper leaf spot/image_300x300%2523.jpeg_1472603885.jpg,Bell_pepper leaf spot,4
+train/Tomato leaf yellow virus/psyllid-yellows.jpg,Tomato leaf yellow virus,23
+train/Apple rust leaf/Figure-1.-Typical-cedar-apple-rust-lesions-on-upper-surface-of-apple-leaf.jpg,Apple rust leaf,2
+train/Blueberry leaf/IMG_0017_original.JPG_1500100270.jpg,Blueberry leaf,5

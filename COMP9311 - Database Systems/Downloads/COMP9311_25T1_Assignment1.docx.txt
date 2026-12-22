@@ -1,0 +1,69 @@
+COMP9311 25T1: Assignment 1 
+Deadline: Fri 20:59:59 14th March (Sydney Time) 
+Question 1 (8 marks) 
+An organizer commissioned us to design a database for food delivery system. They provide a summary of requirements as below. 
+A restaurant is identified by its restaurant ID. It is characterized by its name, location, open hour, including open and close times, and cuisine type. Each restaurant has one or more delivery drivers assigned to fulfill orders. A delivery driver may serve multiple restaurants. 
+A delivery driver is identified by their driver ID. We also record their name, phone number, vehicle type, and the spoken languages. Note that a driver may speak multiple languages. 
+A custom                                                                                                                                         er is identified by their customer ID. We also record the name, phone number, address, and payment method. The address is composed of country, city, and postcode. Note that a customer may use multiple payment methods. 
+Every delivery driver is hired by at least one platform, and each platform must have two or more delivery drivers. A delivery platform is identified by its ID, and characterized by its name, website, and number of delivery drivers hired. 
+A restaurant may co-work with mul                                                                                                                                                                                                                                                                                                                                                                                                                                            tiple platforms, but each platform must have at least one long-term co-worked restaurant. Thus, we also need to record the number of restaurants the platform co-works with. 
+A customer can place zero or more orders on different platforms. Each order is identified by its order ID and platform ID. We also record the order’s timestamp, and total price. Each order must be placed by one customer on one platform. And every platform may have multiple orders. 
+An order must contain one or more ordered food items. Thus, we also need to record the number of items in an order. Each food item may be contained in different orders. 
+Every food item in each restaurant is unique. Its food ID and restaurant ID identify a food item. We also record its name, price, available status, and description. The description includes multiple ingredients, total calories, and preparation time.  
+Each food item must be offered at the restaurant. A restaurant may offer multiple food items. The food item may also be displayed on multiple platforms, and each platform must offer two or more food items. Thus, we record the number of food items available at each restaurant for each platform. 
+Every restaurant must hire their chefs, and each chef can service one restaurant only. A chef may prepare multiple food items. Each food item must be prepared by at least one chef. The chef is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         identified by chef ID and restaurant ID. We also record their name and phone number. 
+To ensure that every order is delivered on time and in good condition, each order is assigned to a delivery driver. Every driver can deliver zero or more orders. Each order must be delivered by a single driver.                                                                
+Your task: draw an ER diagram to represent the scenarios, clearly state any reasonable assumptions that you choose to make. Reasonable relation names are acceptable. 
+Please keep to the notations taught in the lecture. 
+ 
+Question 2 (6 marks) 
+ 
+ 
+ 
+Your task: convert the above ER-diagram into a relational data model, and please only keep to the notations/model taught in the lecture. 
+ 
+ 	 
+Question 3 (10 marks) 
+ 
+Consider the following schema for Live Stream Sales System 
+Customer (cusID, cusName, phone, country) 
+Brand (brandID, brandName, foundedYear, country, revenue) 
+Product (prodID, brandID, launchYear, status (available/unavailable), price(original)) 
+Category (prodID, category) 
+Sale (prodID, cusID, salpID, saleYear, discountApplied(%)) 
+Salesperson (salpID, salpName, rating, yearsExperience) 
+Review (prodID, revID, cusID, revYear, revScore, revComment) 
+ 
+ 
+Your task: write the relational algebra expressions for the following queries: 
+Find the category of available products that were launched before 2015 and come from Australia. (1 mark) 
+Find the category and price of available products launched before 2012, made by brands from Germany or Japan with annual revenue exceeding $10 billion, with an average review score above 4.7. (2 marks)  
+Find the names of salespersons who have a rating above 4.6, more than 5 years of experience, an average product sale value exceeding $800, and sold at least 30 products in each category in 2022. (3 marks) 
+Find customers who never bought "Office" product but purchased at least one product from the "Luxury" category and another from the "Electronics" category, where both products were manufactured by brands founded before 1970 and had at least 100 reviews with an average review score above 4.5. (4 marks)   
+Note: Attributes that are not part of the primary key are not unique. Please keep to the operators/notations taught in the lecture. 
+ 
+ 
+ 	 
+Assignment Submission 
+You are required to submit an electronic version of your answers via Moodle. While we accept handwritten submissions, please ensure they are scanned or photographed clearly to ensure legibility. 
+We only accept the .pdf format. Please name your files in the following format: 
+ass1_zID.pdf (e.g., ass1_[redacted].pdf). Note: 
+If you have problems relating to your submission, please email to xingyu.tan@un sw.edu.au. 
+If there are issues with Moodle, send your assignment to the above email with the subject title “<zid> COMP9311 Ass1 Submission”. 
+ 
+Late Submission Penalty 
+5% of the max mark (24 marks) will be deducted for each additional day. 
+Submissions that are more than five days late will not be marked. 
+ 
+Plagiarism 
+The work you submit must be your own work. Submission of work partially or completely derived from any other person or jointly written with any other person is not permitted. The penalties for such an offence may include negative marks, automatic failure of the course and possibly other academic discipline. 
+ 
+All submissions will be checked for plagiarism. The university regards plagiarism as a form of academic misconduct and has very strict rules. Not knowing the rules will not be considered a valid excuse when you are caught. 
+ 
+For UNSW policies, penalties, and information to help avoid plagiarism, please see: https://student.unsw.edu.au/plagiarism. 
+For guidelines in the online ELISE tutorials for all new UNSW students: 
+https://subjectguides.library.unsw.edu.au/elise/plagiarism. 
+ 
+ 
+ 
+ 
